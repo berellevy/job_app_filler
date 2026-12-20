@@ -61,7 +61,6 @@ export const ContextProvider: FC<{
     ;(async () => {
       await editableAnswerState.init()
       await refresh()
-      await handleFill()
     })()
     backend.element.addEventListener(backend.reactMessageEventId, refresh)
     return () => {
