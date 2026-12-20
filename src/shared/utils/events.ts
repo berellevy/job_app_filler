@@ -1,6 +1,6 @@
 export const createKeyboardEvent = (
   type: KeyboardEventTypes,
-  key: KeyName
+  key: KeyName,
 ): KeyboardEvent => {
   return new KeyboardEvent(type, {
     key,
@@ -9,11 +9,11 @@ export const createKeyboardEvent = (
     which: keyCodes[key],
     bubbles: true,
     cancelable: true,
-  })
-}
+  });
+};
 
-type KeyboardEventTypes = 'keydown' | "keyup" | "keypress"
-type KeyName = keyof typeof keyCodes
+type KeyboardEventTypes = 'keydown' | 'keyup' | 'keypress';
+type KeyName = keyof typeof keyCodes;
 const keyCodes = {
   Digit1: 49,
   Digit2: 50,
@@ -113,4 +113,4 @@ const keyCodes = {
   ShiftRight: 16,
   Space: 32,
   Tab: 9,
-}
+};

@@ -5,16 +5,20 @@ import {
   IconButton,
   Tooltip,
   Typography,
-} from '@mui/material'
-import React, { FC } from 'react'
+} from '@mui/material';
+import React, { FC } from 'react';
 
-import { useAppContext } from '../../../AppContext'
-import { CloseIcon, EditIcon, InputIcon } from '@src/shared/utils/icons'
+import { useAppContext } from '../../../AppContext';
+import { CloseIcon, EditIcon, InputIcon } from '@src/shared/utils/icons';
 
 export const AnswerValueSingleBool: FC<{ id: number }> = ({ id }) => {
-  const { editableAnswerState, backend } = useAppContext()
-  const { setEditable, setEditedValue, cancelEdit } = editableAnswerState
-  const { editedAnswer, editable } = editableAnswerState.answers.find((a) => a.id === id)
+  const { editableAnswerState, backend } = useAppContext();
+  const { setEditable, setEditedValue, cancelEdit } = editableAnswerState;
+  const currentAnswer = editableAnswerState.answers.find((a) => a.id === id);
+  if (!currentAnswer) {
+    return null;
+  }
+  const { editedAnswer, editable } = currentAnswer;
 
   return (
     <>
@@ -28,7 +32,7 @@ export const AnswerValueSingleBool: FC<{ id: number }> = ({ id }) => {
           />
           <IconButton
             onClick={() => {
-              setEditedValue(id, backend.currentValue())
+              setEditedValue(id, backend.currentValue());
             }}
           >
             <Tooltip title={`Fill with the current value.`}>
@@ -48,5 +52,5 @@ export const AnswerValueSingleBool: FC<{ id: number }> = ({ id }) => {
         </>
       )}
     </>
-  )
-}
+  );
+};

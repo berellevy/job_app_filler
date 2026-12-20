@@ -1,54 +1,52 @@
-import { createRoot } from 'react-dom/client'
-import { BaseFormInput, isRegistered, isVisible } from '../baseFormInput'
-import { getElement, getElements } from '@src/shared/utils/getElements'
+import { BaseFormInput, isRegistered, isVisible } from '../baseFormInput';
+import { getElement, getElements } from '@src/shared/utils/getElements';
+import { getShallowTextContent } from '@src/inject/utils/dom';
 
 export abstract class GreenhouseBaseInput<
-  AnswerType
+  AnswerType = unknown,
 > extends BaseFormInput<AnswerType> {
-  abstract inputElement(): HTMLInputElement
+  abstract inputElement(): HTMLInputElement | null | undefined | void;
   static async autoDiscover(node: Node = document) {
-    const elements = getElements(node, this.XPATH)
+    const elements = getElements(node, this.XPATH);
     elements.forEach((el) => {
       if (isRegistered(el) || !isVisible(el)) {
-        return
+        return;
       }
-        // @ts-ignore
-        new this(el)
-    })
+      try {
+        new (this as unknown as new (element: HTMLElement) => unknown)(el);
+      } catch (error) {
+        console.warn('JAF failed to register Greenhouse field', error);
+      }
+    });
   }
   /**
    * needed to display the widget before.
    */
-  inputDisplayElement(): HTMLElement {
-    return this.inputElement()
+  inputDisplayElement(): HTMLElement | null {
+    return (this.inputElement() as HTMLElement | null) ?? null;
   }
 
   public get fieldName() {
-    return super.fieldName?.replace("j\n\na\n\nf", "")
+    return getShallowTextContent(this.labelElement) || super.fieldName;
   }
 
-  sectionElement(): HTMLElement {
-    return getElement(
-      this.element,
-      `ancestor::div[@jaf-section]`
-    )
+  sectionElement(): HTMLElement | null {
+    return getElement(this.element, `ancestor::div[@jaf-section]`);
   }
 
   get section(): string {
-    return this.sectionElement()?.getAttribute('jaf-section') || ""
+    return this.sectionElement()?.getAttribute('jaf-section') || '';
   }
   /**
-   * Attach widget between label and field
+   * Attach widget between label and field without wrapping host controls.
    */
-  attachReactApp(app: React.ReactNode, inputContainer: HTMLElement) {
-    const rootElement = document.createElement('div')
-    rootElement.classList.add("jaf-widget")
-    if (this.inputDisplayElement) {
-      this.inputDisplayElement()?.parentElement.insertBefore(
-        rootElement,
-        this.inputDisplayElement()
-      )
-      createRoot(rootElement).render(app)
+  attachReactApp(app: React.ReactNode, _inputContainer: HTMLElement) {
+    const displayElement = this.inputDisplayElement();
+    const parent = displayElement?.parentElement;
+    if (displayElement && parent) {
+      this.mountWidget(app, (host) => {
+        parent.insertBefore(host, displayElement);
+      });
     }
   }
 }

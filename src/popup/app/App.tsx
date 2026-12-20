@@ -1,5 +1,5 @@
-import React, { FC, useState } from 'react'
-import './popup.css'
+import React, { FC, useEffect, useState } from 'react';
+import './popup.css';
 import {
   Box,
   Button,
@@ -11,24 +11,55 @@ import {
   Stack,
   Tooltip,
   Typography,
-} from '@mui/material'
+} from '@mui/material';
 
-import { ThemeProvider } from '@emotion/react'
-import { theme } from '@src/shared/utils/react'
-import { ContentCopyIcon, GitHubIcon, OpenInNewIcon } from '@src/shared/utils/icons'
-import { LogoTitleBar } from '@src/shared/components/LogoTitleBar'
+import { ThemeProvider } from '@emotion/react';
+import { theme } from '@src/shared/utils/react';
+import {
+  ContentCopyIcon,
+  GitHubIcon,
+  OpenInNewIcon,
+} from '@src/shared/utils/icons';
+import { LogoTitleBar } from '@src/shared/components/LogoTitleBar';
+import { JafPageStatus } from '@src/shared/ui/status';
 
-const EMAIL_ADDRESS = 'berellevy+chromeextensions@gmail.com'
+const EMAIL_ADDRESS = 'berellevy+chromeextensions@gmail.com';
 
-export const App: FC<{}> = () => {
-  const [snackbarOpen, setSnackbarOpen] = useState<boolean>(false)
-  const [snackbarMessage, setSnackbarMessage] = useState<string>('')
+export const App: FC = () => {
+  const [snackbarOpen, setSnackbarOpen] = useState<boolean>(false);
+  const [snackbarMessage, setSnackbarMessage] = useState<string>('');
+  const [pageStatus, setPageStatus] = useState<string>(
+    'Checking this tab for a supported job application form…',
+  );
+
   const handleCloseSnackbar = (
-    event: React.SyntheticEvent | Event,
-    reason?: SnackbarCloseReason
+    _event: React.SyntheticEvent | Event,
+    _reason?: SnackbarCloseReason,
   ) => {
-    setSnackbarOpen(false)
-  }
+    setSnackbarOpen(false);
+  };
+
+  useEffect(() => {
+    chrome.tabs.query({ active: true, currentWindow: true }, (tabs) => {
+      const tabId = tabs[0]?.id;
+      if (!tabId) {
+        setPageStatus(
+          'Open a Workday or Greenhouse application to use Job App Filler.',
+        );
+        return;
+      }
+      chrome.tabs.sendMessage(tabId, { type: 'GET_JAF_STATUS' }, (response) => {
+        if (chrome.runtime.lastError || !response) {
+          setPageStatus(
+            'Job App Filler is not active on this tab. Reload a Workday or Greenhouse application page, including embedded Greenhouse forms.',
+          );
+          return;
+        }
+        const status = response as JafPageStatus;
+        setPageStatus(status.message);
+      });
+    });
+  }, []);
 
   return (
     <ThemeProvider theme={theme}>
@@ -37,8 +68,11 @@ export const App: FC<{}> = () => {
       </Box>
       <Box component={'main'}>
         <Container sx={{ my: 2 }}>
-          <Typography variant="h6" sx={{mb: 1}}>
+          <Typography variant="h6" sx={{ mb: 1 }}>
             The Best Autofill Since Sliced Bread.
+          </Typography>
+          <Typography variant="body2" sx={{ mb: 2 }}>
+            {pageStatus}
           </Typography>
           <Stack direction={'row'} spacing={1}>
             <Button
@@ -47,20 +81,29 @@ export const App: FC<{}> = () => {
                 chrome.tabs.query(
                   { active: true, currentWindow: true },
                   (tabs) => {
+                    const tabId = tabs[0]?.id;
+                    if (!tabId) {
+                      setSnackbarMessage(
+                        'Open a supported job application page first.',
+                      );
+                      setSnackbarOpen(true);
+                      return;
+                    }
                     chrome.tabs
-                      .sendMessage(tabs[0].id, {
+                      .sendMessage(tabId, {
                         type: 'SHOW_WHATS_NEW',
                       })
-                      .catch((err) => {
-                        setSnackbarMessage('Only works on workday sites.')
-                        setSnackbarOpen(true)
-                      }),
-                      () => {}
-                  }
-                )
+                      .catch(() => {
+                        setSnackbarMessage(
+                          'Open a Workday or Greenhouse application page first.',
+                        );
+                        setSnackbarOpen(true);
+                      });
+                  },
+                );
               }}
             >
-              what's new?
+              what&apos;s new?
             </Button>
             <Button
               variant="outlined"
@@ -74,12 +117,12 @@ export const App: FC<{}> = () => {
           <Divider sx={{ my: 2 }} />
 
           <Typography variant="h5" sx={{ mt: 2, mb: 1 }}>
-            Feaures
+            Features
           </Typography>
           <Typography mb={1}>Works. Well.</Typography>
           <Typography mb={1}>Completely free, No login required.</Typography>
           <Typography mb={1}>
-            Your data is stored locally, on your browser and isn't sent{' '}
+            Your data is stored locally, on your browser and isn&apos;t sent{' '}
             <em>anywhere</em>.
           </Typography>
           <Divider sx={{ my: 2 }} />
@@ -108,9 +151,9 @@ export const App: FC<{}> = () => {
               <IconButton
                 size={'small'}
                 onClick={() => {
-                  navigator.clipboard.writeText(EMAIL_ADDRESS)
-                  setSnackbarMessage('Copied.')
-                  setSnackbarOpen(true)
+                  navigator.clipboard.writeText(EMAIL_ADDRESS);
+                  setSnackbarMessage('Copied.');
+                  setSnackbarOpen(true);
                 }}
               >
                 <ContentCopyIcon />
@@ -126,5 +169,5 @@ export const App: FC<{}> = () => {
         />
       </Box>
     </ThemeProvider>
-  )
-}
+  );
+};

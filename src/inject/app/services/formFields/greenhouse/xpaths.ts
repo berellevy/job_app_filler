@@ -1,7 +1,7 @@
 export const xpaths = {
   TEXT_FIELD: [
     ".//div[@class='field']",
-    "[(./input[@type='text']) | (./label/input[@type='text']) ]",
+    "[(./input[@type='text' or @type='tel' or @type='email']) | (./label/input[@type='text' or @type='tel' or @type='email']) ]",
   ].join(''),
 
   SINGLE_FILE_UPLOAD: [
@@ -10,7 +10,7 @@ export const xpaths = {
   ].join(''),
 
   ADDRESS_SEARCH_FIELD: [".//div[@class='field']", '[.//auto-complete]'].join(
-    ''
+    '',
   ),
 
   SIMPLE_DROPDOWN: [
@@ -19,7 +19,6 @@ export const xpaths = {
     "[not(.//div[contains(@class, 'select2-container-multi')])]",
     `[.//select]`,
   ].join(''),
-
 
   DROPDOWN_MULTI: [
     ".//div[@class='field']",
@@ -51,4 +50,4 @@ export const xpaths = {
     `[.//input[@type="text"][@placeholder="MM"]]`,
     `[.//input[@type="text"][@placeholder="YYYY"]]`,
   ].join(''),
-}
+};

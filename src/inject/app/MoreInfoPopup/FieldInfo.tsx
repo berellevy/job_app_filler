@@ -1,21 +1,21 @@
-import {
-  Avatar,
-  Breadcrumbs,
-  Chip,
-  Tooltip,
-  Typography,
-} from '@mui/material'
-import React, { FC } from 'react'
+import { Avatar, Breadcrumbs, Chip, Tooltip, Typography } from '@mui/material';
+import React, { FC } from 'react';
 
-import { useAppContext } from '../AppContext'
+import { useAppContext } from '../AppContext';
 
 export const FieldInfo: FC = () => {
-  const { backend } = useAppContext()
+  const { backend } = useAppContext();
   return (
     <>
       {' '}
       <Typography variant="h6">Question Path:</Typography>
-      <Breadcrumbs separator=">">
+      <Breadcrumbs
+        separator=">"
+        sx={{
+          '& .MuiBreadcrumbs-ol': { flexWrap: 'wrap', rowGap: 0.5 },
+          '& .MuiChip-root': { maxWidth: '100%' },
+        }}
+      >
         <Chip
           variant="outlined"
           avatar={
@@ -63,5 +63,5 @@ export const FieldInfo: FC = () => {
         />
       </Breadcrumbs>
     </>
-  )
-}
+  );
+};

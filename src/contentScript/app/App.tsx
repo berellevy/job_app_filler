@@ -1,91 +1,87 @@
 /**
  * invisible app to show popups on the whole page.
  */
+import { Box, Divider } from '@mui/material';
+import Button from '@mui/material/Button';
+import Dialog from '@mui/material/Dialog';
+import DialogActions from '@mui/material/DialogActions';
+import DialogContent from '@mui/material/DialogContent';
+import DialogContentText from '@mui/material/DialogContentText';
+import DialogTitle from '@mui/material/DialogTitle';
+import React, { useState, useRef, useEffect, FC } from 'react';
+import { v4 as uuid4 } from 'uuid';
+import { releases, ReleaseComponent } from './Releases';
+import { LogoTitleBar } from '@src/shared/components/LogoTitleBar';
+import { joinComponents } from '@src/shared/utils/react';
 import {
-  Box,
-  Divider,
-  ThemeProvider,
-} from '@mui/material'
-import Button from '@mui/material/Button'
-import Dialog from '@mui/material/Dialog'
-import DialogActions from '@mui/material/DialogActions'
-import DialogContent from '@mui/material/DialogContent'
-import DialogContentText from '@mui/material/DialogContentText'
-import DialogTitle from '@mui/material/DialogTitle'
-import React, { useState, useRef, useEffect, FC} from 'react'
-import { createRoot } from 'react-dom/client'
-import { v4 as uuid4 } from 'uuid'
-import { releases, ReleaseComponent } from './Releases'
-import { LogoTitleBar } from '@src/shared/components/LogoTitleBar'
-import { theme, joinComponents } from '@src/shared/utils/react'
+  JAF_CONTENT_ROOT_ID,
+  mountReactAppInShadow,
+} from '@src/shared/ui/shadowMount';
 
-
-
-export const EVENT_LISTENER_ID: string = uuid4()
-
+export const EVENT_LISTENER_ID: string = uuid4();
 
 const ContentApp: FC = () => {
+  const [open, setOpen] = useState(false);
+  const descriptionElementRef = useRef<HTMLElement>(null);
+
   useEffect(() => {
-    document.addEventListener(EVENT_LISTENER_ID, () => {
-      setOpen(true)
-    })
-  })
-  const [open, setOpen] = useState(false)
+    const onShow = () => setOpen(true);
+    document.addEventListener(EVENT_LISTENER_ID, onShow);
+    return () => document.removeEventListener(EVENT_LISTENER_ID, onShow);
+  }, []);
 
-  const handleClose = () => {
-    setOpen(false)
-  }
-
-  const descriptionElementRef = useRef<HTMLElement>(null)
   useEffect(() => {
     if (open) {
-      const { current: descriptionElement } = descriptionElementRef
-      if (descriptionElement !== null) {
-        descriptionElement.focus()
-      }
+      descriptionElementRef.current?.focus();
     }
-  }, [open])
+  }, [open]);
+
+  const handleClose = () => {
+    setOpen(false);
+  };
 
   return (
-    <ThemeProvider theme={theme}>
-      <Dialog
-        open={open}
-        onClose={handleClose}
-        scroll={'paper'}
-        aria-labelledby="scroll-dialog-title"
-        aria-describedby="scroll-dialog-description"
-      >
-        <DialogTitle id="scroll-dialog-title" sx={{ p: 1 }}>
-          <LogoTitleBar>
-            What's New
-          </LogoTitleBar>
-        </DialogTitle>
-        <DialogContent>
-          <DialogContentText
-            id="scroll-dialog-description"
-            ref={descriptionElementRef}
-            tabIndex={-1}
-            component={Box}
-          >
-            {joinComponents(
-              releases.map((release, index) => {
-                return (<ReleaseComponent key={index} release={release} />)
-              }), <Divider sx={{ my: 1 }} />
-            )}
-          </DialogContentText>
-        </DialogContent>
-        <DialogActions>
-          <Button onClick={handleClose}>Close</Button>
-        </DialogActions>
-      </Dialog>
-    </ThemeProvider>
-  )
-}
+    <Dialog
+      open={open}
+      onClose={handleClose}
+      scroll={'paper'}
+      aria-labelledby="scroll-dialog-title"
+      aria-describedby="scroll-dialog-description"
+    >
+      <DialogTitle id="scroll-dialog-title" sx={{ p: 1 }}>
+        <LogoTitleBar>What&apos;s New</LogoTitleBar>
+      </DialogTitle>
+      <DialogContent>
+        <DialogContentText
+          id="scroll-dialog-description"
+          ref={descriptionElementRef}
+          tabIndex={-1}
+          component={Box}
+        >
+          {joinComponents(
+            releases.map((release, index) => {
+              return <ReleaseComponent key={index} release={release} />;
+            }),
+            <Divider sx={{ my: 1 }} />,
+          )}
+        </DialogContentText>
+      </DialogContent>
+      <DialogActions>
+        <Button onClick={handleClose}>Close</Button>
+      </DialogActions>
+    </Dialog>
+  );
+};
 
 export const loadApp = () => {
-  const rootel = document.createElement('div')
-  document.body.appendChild(rootel)
-
-  const root = createRoot(rootel)
-  root.render(<ContentApp />)
-}
+  if (document.getElementById(JAF_CONTENT_ROOT_ID)) {
+    return;
+  }
+  mountReactAppInShadow(
+    <ContentApp />,
+    (host) => {
+      document.body.appendChild(host);
+    },
+    { id: JAF_CONTENT_ROOT_ID, overlay: true },
+  );
+};

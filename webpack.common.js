@@ -1,17 +1,17 @@
-const path = require('path')
-const CopyPlugin = require('copy-webpack-plugin')
-const HtmlWebpackPlugin = require('html-webpack-plugin')
-const { CleanWebpackPlugin } = require('clean-webpack-plugin')
-const webpack = require('webpack')
-const uuid = require('uuid')
+const path = require('path');
+const CopyPlugin = require('copy-webpack-plugin');
+const HtmlWebpackPlugin = require('html-webpack-plugin');
+const { CleanWebpackPlugin } = require('clean-webpack-plugin');
+const webpack = require('webpack');
+const uuid = require('uuid');
 
 const envKeys = {
   'process.env.CONTENT_SCRIPT_URL': `"${uuid.v4()}"`,
-}
+};
 
 module.exports = {
   entry: {
-    popup: path.resolve("src/popup/popup.tsx"),
+    popup: path.resolve('src/popup/popup.tsx'),
     inject: path.resolve('src/inject/inject.ts'),
     background: path.resolve('src/background/background.ts'),
     contentScript: path.resolve('src/contentScript/contentScript.ts'),
@@ -51,7 +51,15 @@ module.exports = {
   resolve: {
     extensions: ['.tsx', '.ts', '.js'],
     alias: {
-      "@src": path.resolve(__dirname, "src"),
+      '@src': path.resolve(__dirname, 'src'),
+      '@emotion/react': path.resolve(__dirname, 'node_modules/@emotion/react'),
+      '@emotion/styled': path.resolve(
+        __dirname,
+        'node_modules/@emotion/styled',
+      ),
+      '@emotion/cache': path.resolve(__dirname, 'node_modules/@emotion/cache'),
+      react: path.resolve(__dirname, 'node_modules/react'),
+      'react-dom': path.resolve(__dirname, 'node_modules/react-dom'),
     },
   },
   output: {
@@ -66,7 +74,7 @@ module.exports = {
   //     },
   //   },
   // },
-}
+};
 
 function getHtmlPlugins(chunks) {
   return chunks.map(
@@ -75,6 +83,6 @@ function getHtmlPlugins(chunks) {
         title: 'React Extension',
         filename: `${chunk}.html`,
         chunks: [chunk],
-      })
-  )
+      }),
+  );
 }

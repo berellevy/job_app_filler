@@ -8,35 +8,22 @@
     "default_title": "Autofill Job Applications - JobAppFiller",
     "default_popup": "popup.html"
   },
-
+  "background": {
+    "service_worker": "background.js"
+  },
   "content_scripts": [
     {
-      "js": [
-        "contentScript.js"
-      ],
-      "matches": [
-        "https://*.myworkdayjobs.com/*",
-        "https://*.myworkdaysite.com/*",
-        "https://*.greenhouse.io/*"
-      ],
-      "all_frames": true
+      "js": ["contentScript.js"],
+      "matches": ["https://*/*", "http://*/*"],
+      "all_frames": true,
+      "run_at": "document_idle"
     }
   ],
   "web_accessible_resources": [
     {
-      "resources": [
-        "inject.js"
-      ],
-      "matches": [
-        "https://*.myworkdayjobs.com/*",
-        "https://*.myworkdaysite.com/*",
-        "https://*.greenhouse.io/*"
-      ],
-      "all_frames": true
+      "resources": ["inject.js"],
+      "matches": ["https://*/*", "http://*/*"]
     }
   ],
-  "permissions": [
-    "storage",
-    "unlimitedStorage"
-  ]
+  "permissions": ["storage", "unlimitedStorage"]
 }

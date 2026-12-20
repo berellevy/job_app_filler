@@ -1,7 +1,7 @@
-# Job App Filler 2.1.2
+# Job App Filler 2.1.3
 
 Job App Filler is a chrome extension that autofills fields properly
-on tedious job sites such as workday, icims, etc. 
+on tedious job sites such as workday, icims, etc.
 
 [Download](https://chromewebstore.google.com/detail/job-app-filler/gdballabidaicjchgomokfmalodbkeoc)
 
@@ -21,6 +21,14 @@ npm start
 ```
 
 This will create a **dist** folder in the project root.
+
+For live QA, prefer a production build so `inject.js` is ASCII-safe when Chrome loads it as a classic script:
+
+```bash
+npm run build
+```
+
+`npm start` also emits ASCII-only bundles, but `npm run build` is the QA path.
 
 Install the extension locally by going to your chrome extensions page by pasting **chrome://extensions/** in your address bar
 and clicking the **Load unpacked** button on the top left of the page, choosing the **dist**
@@ -66,7 +74,7 @@ For a complete description of every field [see here](https://docs.google.com/spr
 #### Form Field Discovery
 
 The `BaseFormInput` has a static method called `autoDiscover` which references a static property called `XPATH`. Each subclass needs to override `XPATH` and then call `autoDiscover` to automatically register any fields that match that `XPATH`.
-Since fields are grouped by site, the formFields directory will have a separate subdirectory for each website, which will have an index.js with an autoDiscover 
+Since fields are grouped by site, the formFields directory will have a separate subdirectory for each website, which will have an index.js with an autoDiscover
 method that collects all the fields.
 
 When is autoDiscover called? Upon loading the extension, a MutationObserver starts watching for any time elements are added or removed from the dom. Every time, we scan the dom for new fields and register them.
@@ -83,13 +91,13 @@ Path: see [video](https://youtu.be/mXEDv9PpdGs)
 
 #### Answer Filling
 
-Each field usually requuires it's own field filling logic. Workday, for example, 
-is a React site with controlled form fields. To fill a field, you have to find the 
+Each field usually requuires it's own field filling logic. Workday, for example,
+is a React site with controlled form fields. To fill a field, you have to find the
 correct method which updates the fields state. For example, for text fields it's onChange, but for text fields that have frontend validation, it's onBlur.
 
 #### Saving Current Values as an answer.
 
-When you want to save or update an answer, the simple way is to take the current value and save it. this works well for text fields, because the current answer can be the exact same format as stored answer. For single dropdowns, however, you need to store more that one answer, in case the current dropdown doesn't have your stored 
+When you want to save or update an answer, the simple way is to take the current value and save it. this works well for text fields, because the current answer can be the exact same format as stored answer. For single dropdowns, however, you need to store more that one answer, in case the current dropdown doesn't have your stored
 answer. Then you need a different method which has not yet been implemented.
 
 #### React App
@@ -115,25 +123,24 @@ major.site.field.fix
 - site: Increment each time a site is completed
 - field: Increment each time fields are added.
 - fix: Fixes
-  Version 1.0.2
+  Version 2.1.3
 
 ## Contributing
 
 Contributors are welcome!
-
 
 ## Roadmap
 
 This is a rough outlook of what's to come. For more specifics, see issues.
 
 ### Milestones
-* Complete functionality for workday job applications.
-* Add startswith matching for answers
-* add UI for advanced answer saving
-* Complete functionality for icims job applications.
-* Profiles for for tailored inputs.
 
+- Complete functionality for workday job applications.
+- Add startswith matching for answers
+- add UI for advanced answer saving
+- Complete functionality for icims job applications.
+- Profiles for for tailored inputs.
 
-## Changelog 
+## Changelog
 
 See CHANGELOG.md

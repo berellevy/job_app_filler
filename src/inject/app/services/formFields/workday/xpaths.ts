@@ -73,4 +73,4 @@ export const xpaths = {
     "[starts-with(@data-automation-id, 'formField-')]",
     "[count(.//input[@type='radio']) = 2]",
   ].join(''),
-}
+};

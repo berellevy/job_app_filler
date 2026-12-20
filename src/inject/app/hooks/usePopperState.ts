@@ -6,103 +6,115 @@ import {
   useRef,
   useState,
   useEffect,
-} from 'react'
-import { AppContextType } from '../AppContext'
-
+} from 'react';
+import { AppContextType } from '../AppContext';
 
 export type PopperState = {
-  anchorRef: MutableRefObject<any>
-  popperRef: MutableRefObject<any>
-  anchorEl: HTMLElement
-  setAnchorEl: Dispatch<SetStateAction<HTMLElement>>
-  isOpen: boolean
-  close: () => void
-  open: () => void
-  handleToggleButtonClick: (e: MouseEvent<HTMLElement>) => void
-  handleRefreshButtonClick: () => Promise<void>
-  isRefreshing: boolean
-  fieldType: string
-}
+  anchorRef: MutableRefObject<HTMLDivElement | null>;
+  popperRef: MutableRefObject<HTMLDivElement | null>;
+  anchorEl: HTMLElement | null;
+  setAnchorEl: Dispatch<SetStateAction<HTMLElement | null>>;
+  isOpen: boolean;
+  close: () => void;
+  open: () => void;
+  handleToggleButtonClick: (e: MouseEvent<HTMLElement>) => void;
+  handleRefreshButtonClick: () => Promise<void>;
+  isRefreshing: boolean;
+  fieldType: string;
+};
 
 function isInRect(
   x: number,
   y: number,
-  rects: DOMRect[],
-  margin: number = 0
+  rects: Array<DOMRect | undefined>,
+  margin: number = 0,
 ): boolean {
   return rects.some((rect) => {
     return (
-      rect &&
-      x >= rect.left - margin &&
-      x <= rect.right + margin &&
-      y >= rect.top - margin &&
-      y <= rect.bottom + margin
-    )
-  })
+      Boolean(rect) &&
+      x >= rect!.left - margin &&
+      x <= rect!.right + margin &&
+      y >= rect!.top - margin &&
+      y <= rect!.bottom + margin
+    );
+  });
 }
 
-const handleEscape = (e: KeyboardEvent) => {
-  if (e.key === 'Escape') {
-    e.preventDefault()
-    close()
-    document.removeEventListener('keyup', handleEscape)
-  }
-}
+export const usePopperState = ({
+  init,
+  backend,
+}: Pick<AppContextType, 'init' | 'backend'>): PopperState => {
+  const [anchorEl, setAnchorEl] = useState<null | HTMLElement>(null);
+  const anchorRef = useRef<HTMLDivElement | null>(null);
+  const popperRef = useRef<HTMLDivElement | null>(null);
+  const isOpen = Boolean(anchorEl);
+  const [isRefreshing, setIsRefreshing] = useState<boolean>(false);
 
-export const usePopperState = ({init, backend}: Pick<AppContextType, "init" | "backend">): PopperState => {
-  const [anchorEl, setAnchorEl] = useState<null | HTMLElement>(null)
-  const anchorRef = useRef(null)
-  const popperRef = useRef(null)
-  const isOpen = Boolean(anchorEl)
-  const [isRefreshing, setIsRefreshing] = useState<boolean>(false)
-  
   const handleRefreshButtonClick = async () => {
-    setIsRefreshing(true)
-    await init()
-    setIsRefreshing(false)
-  }
-
-  const handleClickAway = (e: PointerEvent) => {
-    const { x, y } = e
-    const rects = [,
-      popperRef.current?.getBoundingClientRect(),
-    ]
-    const isInModal = () => e.composedPath().some((el: HTMLElement) => {
-      return el?.classList?.contains("MuiModal-root")
-    })
-    const isInside = isInRect(x, y, rects) || backend.clickIsInFormfield(e) || isInModal()
-    if (!isInside) {
-      document.removeEventListener('click', handleClickAway)
-      close()
-    }
-  }
-
-  const open = () => {
-    setAnchorEl(anchorRef.current)
-  }
+    setIsRefreshing(true);
+    await init();
+    setIsRefreshing(false);
+  };
 
   const close = () => {
-    setAnchorEl(null)
-  }
+    setAnchorEl(null);
+  };
+
+  const open = () => {
+    setAnchorEl(anchorRef.current);
+  };
+
+  const handleEscape = (e: KeyboardEvent) => {
+    if (e.key === 'Escape') {
+      e.preventDefault();
+      close();
+    }
+  };
+
+  const handleClickAway = (e: PointerEvent) => {
+    const { x, y } = e;
+    const rects = [popperRef.current?.getBoundingClientRect()];
+    const path = e.composedPath();
+    const isInModal = () =>
+      path.some((el) => {
+        return (
+          el instanceof HTMLElement && el.classList?.contains('MuiModal-root')
+        );
+      });
+    const clickedWidget = path.some(
+      (el) =>
+        el instanceof HTMLElement &&
+        (el.hasAttribute('data-jaf-host') ||
+          el.classList.contains('jaf-widget')),
+    );
+    const isInside =
+      isInRect(x, y, rects) ||
+      backend.clickIsInFormfield(e) ||
+      isInModal() ||
+      clickedWidget;
+    if (!isInside) {
+      close();
+    }
+  };
 
   useEffect(() => {
     if (isOpen) {
-      document.addEventListener('keyup', handleEscape)
-      document.addEventListener('click', handleClickAway)
+      document.addEventListener('keyup', handleEscape);
+      document.addEventListener('click', handleClickAway);
     }
     return () => {
-      document.removeEventListener('keyup', handleEscape)
-      document.removeEventListener('click', handleClickAway)
-    }
-  }, [isOpen])
+      document.removeEventListener('keyup', handleEscape);
+      document.removeEventListener('click', handleClickAway);
+    };
+  }, [isOpen]);
 
   const handleToggleButtonClick = (e: MouseEvent<HTMLElement>) => {
     if (!isOpen) {
-      open()
+      open();
     } else if (e.currentTarget.contains(e.target as Node)) {
-      close()
+      close();
     }
-  }
+  };
 
   return {
     anchorEl,
@@ -115,6 +127,6 @@ export const usePopperState = ({init, backend}: Pick<AppContextType, "init" | "b
     handleToggleButtonClick,
     handleRefreshButtonClick,
     isRefreshing,
-    fieldType: backend.fieldType
-  }
-}
+    fieldType: backend.fieldType,
+  };
+};

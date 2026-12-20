@@ -1,15 +1,18 @@
 export const xpaths = {
   TEXT_INPUT: [
-    `.//div[@class="text-input-wrapper"]`,
-    `[.//input[@type="text"]]`,
+    `.//div[contains(@class,"text-input-wrapper")]`,
+    `[.//input[@type="text" or @type="tel" or @type="email"]]`,
   ].join(''),
 
   NUMBER_INPUT: [
-    `.//div[@class="text-input-wrapper"]`,
+    `.//div[contains(@class,"text-input-wrapper")]`,
     `[.//input[@type="number"]]`,
   ].join(''),
 
-  TEXTAREA: [`.//div[@class="text-input-wrapper"]`, `[.//textarea]`].join(''),
+  TEXTAREA: [
+    `.//div[contains(@class,"text-input-wrapper")]`,
+    `[.//textarea]`,
+  ].join(''),
 
   FILE: [`.//div[@class="file-upload"]`].join(''),
 
@@ -31,7 +34,7 @@ export const xpaths = {
     `.//div`,
     `[@class="select"]`,
     `[not(.//button[@aria-label="Toggle flyout"])]`,
-  ].join(""),
+  ].join(''),
 
   DROPDOWN_MULTI_SEARCHABLE: [
     `.//div`,
@@ -51,4 +54,4 @@ export const xpaths = {
     `[@class="checkbox"]`,
     `[count(.//input[@type="checkbox"]) = 1]`,
   ].join(''),
-}
+};

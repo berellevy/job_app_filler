@@ -1,57 +1,63 @@
+type QueueTask<T> = () => Promise<T>;
+
+type QueueEntry<T> = {
+  task: QueueTask<T>;
+  resolve: (value: T | PromiseLike<T>) => void;
+  reject: (reason?: unknown) => void;
+};
+
 class AsyncQueue<T> {
-  private static instance: AsyncQueue<any>
-  private queue: [() => Promise<T>, any][]
-  private running: boolean
+  private static instance: AsyncQueue<unknown>;
+  private queue: QueueEntry<T>[];
+  private running: boolean;
 
   private constructor() {
-    this.queue = []
-    this.running = false
+    this.queue = [];
+    this.running = false;
   }
 
-  // Singleton instance accessor
-  public static getInstance(): AsyncQueue<any> {
+  public static getInstance(): AsyncQueue<unknown> {
     if (!AsyncQueue.instance) {
-      AsyncQueue.instance = new AsyncQueue()
+      AsyncQueue.instance = new AsyncQueue();
     }
-    return AsyncQueue.instance
+    return AsyncQueue.instance;
   }
 
-  // Add a task to the queue
-  public enqueue(task: () => Promise<T>): Promise<void> {
-    let taskComplete: () => void
-    const promise = new Promise<void>((resolve) => {
-      taskComplete = resolve
-    })
-    this.queue.push([task, taskComplete])
-    this.runNext()
-    return promise
+  /** Test-only: drop pending work and release the singleton lock. */
+  public static resetForTests(): void {
+    AsyncQueue.instance = new AsyncQueue();
   }
 
-  // Run the next task in the queue
+  public enqueue(task: QueueTask<T>): Promise<T> {
+    return new Promise<T>((resolve, reject) => {
+      this.queue.push({ task, resolve, reject });
+      void this.runNext();
+    });
+  }
+
   private async runNext(): Promise<void> {
     if (this.running || this.queue.length === 0) {
-      return
+      return;
     }
 
-    this.running = true
+    this.running = true;
 
-    const [task, taskComplete] = this.queue.shift()
-    if (task) {
+    const entry = this.queue.shift();
+    if (entry) {
       try {
-        await task()
-        taskComplete()
+        const result = await entry.task();
+        entry.resolve(result);
       } catch (error) {
-        console.error('Task failed', error)
+        console.error('Task failed', error);
+        entry.reject(error);
       }
     }
 
-    this.running = false
-
-    // Run the next task
-    this.runNext()
+    this.running = false;
+    void this.runNext();
   }
 }
 
-// Get the singleton instance
-const fieldFillerQueue = AsyncQueue.getInstance()
-export default fieldFillerQueue
+const fieldFillerQueue = AsyncQueue.getInstance();
+export { AsyncQueue };
+export default fieldFillerQueue;

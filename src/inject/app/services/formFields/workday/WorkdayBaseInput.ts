@@ -1,51 +1,39 @@
-import { createRoot } from 'react-dom/client'
-import { getElement } from '@src/shared/utils/getElements'
-import { BaseFormInput } from '../baseFormInput'
+import { getElement } from '@src/shared/utils/getElements';
+import { BaseFormInput } from '../baseFormInput';
 
 export abstract class WorkdayBaseInput<
-  AnswerType
+  AnswerType = unknown,
 > extends BaseFormInput<AnswerType> {
-
-  attachReactApp(
-    app: React.ReactNode,
-    inputContainer: HTMLElement
-  ) {
-    // cant just append the react app to the root element...
-    // it makes the element disappear
-    const rootElement = document.createElement('div')
-    inputContainer.insertBefore(rootElement, inputContainer.lastChild)
-    createRoot(rootElement).render(app)
+  attachReactApp(app: React.ReactNode, inputContainer: HTMLElement) {
+    this.mountWidget(app, (host) => {
+      inputContainer.insertBefore(host, inputContainer.lastChild);
+    });
   }
-
 
   get sectionLabelXpath(): string {
     const primaryXpath = [
-      'ancestor::fieldset', // get the nearest ancestor fieldset element
-      '/parent::div', // get parent div element of above fieldset element
-      `[.//div[@job-app-filler='${this.uuid}']]`, // the above div/fieldset element must contain this forminput's main element.
-      '[1]', // first (nearest) div/fieldset to match this criteria
-      '//h4', // get the h4 child of the above div/fieldset. 
-    ].join('')
+      'ancestor::fieldset',
+      '/parent::div',
+      `[.//*[@job-app-filler='${this.uuid}']]`,
+      '[1]',
+      '//h4',
+    ].join('');
 
-    /**
-     * different method found occasionally
-     */
-    const secondaryXpath = [ 
-      'ancestor::div[@role="group"][1]', // nearest ancestor div roll group
-      `[.//div[@job-app-filler='${this.uuid}']]`, // the above div/fieldset element must contain this forminput's main element.
-      "[1]",
-      "//h4[@id]" // h4 needs an id attribute because repeating sections will reference that id, but non-repeating sections with h4s won't.
-    ].join("")
+    const secondaryXpath = [
+      'ancestor::div[@role="group"][1]',
+      `[.//*[@job-app-filler='${this.uuid}']]`,
+      '[1]',
+      '//h4[@id]',
+    ].join('');
 
-    return `(${primaryXpath} | ${secondaryXpath})`
+    return `(${primaryXpath} | ${secondaryXpath})`;
   }
 
-  get sectionLabelElement(): HTMLElement {
-    return getElement(this.element, this.sectionLabelXpath)
+  get sectionLabelElement(): HTMLElement | null {
+    return getElement(this.element, this.sectionLabelXpath);
   }
-  
+
   public get section(): string {
-    // must always return a string, even a blank one.
-    return this.sectionLabelElement?.innerText || ''
+    return this.sectionLabelElement?.innerText || '';
   }
 }

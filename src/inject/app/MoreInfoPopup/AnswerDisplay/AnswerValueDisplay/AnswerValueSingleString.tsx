@@ -5,18 +5,22 @@ import {
   TextField,
   Tooltip,
   Typography,
-} from '@mui/material'
-import React, { FC } from 'react'
+} from '@mui/material';
+import React, { FC } from 'react';
 
-import { CloseIcon, EditIcon, InputIcon } from '@src/shared/utils/icons'
-import { useAppContext } from '../../../AppContext'
+import { CloseIcon, EditIcon, InputIcon } from '@src/shared/utils/icons';
+import { useAppContext } from '../../../AppContext';
 
 export const AnswerValueSingleString: FC<{ id: number }> = ({ id }) => {
   const {
     editableAnswerState: { setEditable, setEditedValue, cancelEdit, answers },
     backend,
-  } = useAppContext()
-  const { editedAnswer, editable } = answers.find((a) => a.id === id)
+  } = useAppContext();
+  const currentAnswer = answers.find((a) => a.id === id);
+  if (!currentAnswer) {
+    return null;
+  }
+  const { editedAnswer, editable } = currentAnswer;
   return (
     <>
       <Divider sx={{ mb: 1 }} />
@@ -34,7 +38,7 @@ export const AnswerValueSingleString: FC<{ id: number }> = ({ id }) => {
                 <>
                   <IconButton
                     onClick={() => {
-                      setEditedValue(id, backend.currentValue())
+                      setEditedValue(id, backend.currentValue());
                     }}
                   >
                     <Tooltip title={`Fill with the current value.`}>
@@ -58,5 +62,5 @@ export const AnswerValueSingleString: FC<{ id: number }> = ({ id }) => {
         </>
       )}
     </>
-  )
-}
+  );
+};

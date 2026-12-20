@@ -1,43 +1,49 @@
-import { RegisterInputs as workday } from './app/services/formFields/workday'
-import { RegisterInputs as greenhouse } from './app/services/formFields/greenhouse'
-import { RegisterInputs as greenhouseReact } from './app/services/formFields/greenhouseReact'
+import { startPageScanner } from './pageScanner';
+import { writePageStatus } from '@src/shared/ui/status';
 
-type InputSetup = (node: Node) => Promise<void>
-const inputRegistrars: [string, InputSetup][] = [
-  ['myworkdayjobs.com', workday],
-  ['myworkdaysite.com', workday],
-  ['job-boards.greenhouse.io', greenhouseReact],
-  ['boards.greenhouse.io', greenhouse],
-  ['boards.eu.greenhouse.io', greenhouse],
-]
-const getRegisterInput = (domain: string): InputSetup => {
-  return inputRegistrars.find((site) => {
-    return domain.endsWith(site[0])
-  })[1]
-}
+let started = false;
 
 const run = async () => {
-  const RegisterInputs = getRegisterInput(window.location.host)
-  const observer = new MutationObserver(async (_) => {
-    RegisterInputs(document)
-  })
-  observer.observe(document.body, {
-    childList: true,
-    subtree: true,
-  })
-  RegisterInputs(document)
-}
+  if (started) {
+    return;
+  }
+  started = true;
+
+  if (!document.body) {
+    await new Promise<void>((resolve) => {
+      document.addEventListener('DOMContentLoaded', () => resolve(), {
+        once: true,
+      });
+    });
+  }
+
+  startPageScanner();
+};
+
+const start = () => {
+  run().catch((error) => {
+    console.error('JAF failed to start', error);
+    writePageStatus({
+      active: false,
+      supported: false,
+      site: null,
+      host: window.location.host,
+      message: 'Job App Filler failed to start on this page.',
+      error: error instanceof Error ? error.message : String(error),
+    });
+  });
+};
 
 /**
  * Prevent the injected script from running until the tab is revealed.
  * For example, when you open multiple tabs at once.
  */
 if (!document.hidden) {
-  run()
+  start();
 } else {
-  const f = () => {
-    run()
-    document.removeEventListener('visibilitychange', f)
-  }
-  document.addEventListener('visibilitychange', f)
+  const onVisible = () => {
+    start();
+    document.removeEventListener('visibilitychange', onVisible);
+  };
+  document.addEventListener('visibilitychange', onVisible);
 }

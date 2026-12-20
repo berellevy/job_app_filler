@@ -5,12 +5,12 @@ import {
   TextField,
   Tooltip,
   Typography,
-} from '@mui/material'
-import React, { FC } from 'react'
+} from '@mui/material';
+import React, { FC } from 'react';
 
-import { useAppContext } from '../../../AppContext'
-import { joinComponents } from '@src/shared/utils/react'
-import { CloseIcon, EditIcon, InputIcon } from '@src/shared/utils/icons'
+import { useAppContext } from '../../../AppContext';
+import { joinComponents } from '@src/shared/utils/react';
+import { CloseIcon, EditIcon, InputIcon } from '@src/shared/utils/icons';
 
 /**
  * The Value is stored as an array of strings.
@@ -19,11 +19,15 @@ export const AnswerValueSingleDate: FC<{ id: number }> = ({ id }) => {
   const {
     editableAnswerState: { setEditable, setEditedValue, cancelEdit, answers },
     backend,
-  } = useAppContext()
+  } = useAppContext();
+  const currentAnswer = answers.find((a) => a.id === id);
+  if (!currentAnswer) {
+    return null;
+  }
   const {
     editedAnswer: { value },
     editable,
-  } = answers.find((a) => a.id === id)
+  } = currentAnswer;
 
   const editFields =
     editable &&
@@ -35,12 +39,12 @@ export const AnswerValueSingleDate: FC<{ id: number }> = ({ id }) => {
           inputProps={{ size: part.length }}
           value={part}
           onChange={(e) => {
-            value[index] = e.target.value
-            setEditedValue(id, structuredClone(value))
+            value[index] = e.target.value;
+            setEditedValue(id, structuredClone(value));
           }}
         />
-      )
-    })
+      );
+    });
 
   return (
     <>
@@ -52,11 +56,11 @@ export const AnswerValueSingleDate: FC<{ id: number }> = ({ id }) => {
             editFields,
             <Typography mx={1} variant="h6" display={'inline-flex'}>
               /
-            </Typography>
+            </Typography>,
           )}
           <IconButton
             onClick={() => {
-              setEditedValue(id, backend.currentValue())
+              setEditedValue(id, backend.currentValue());
             }}
           >
             <Tooltip title={`Fill with the current value.`}>
@@ -76,5 +80,5 @@ export const AnswerValueSingleDate: FC<{ id: number }> = ({ id }) => {
         </>
       )}
     </>
-  )
-}
+  );
+};

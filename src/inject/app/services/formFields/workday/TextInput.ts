@@ -1,28 +1,28 @@
-import fieldFillerQueue from '@src/shared/utils/fieldFillerQueue'
-import { getElement } from '@src/shared/utils/getElements'
-import { fillReactTextInput, getReactProps } from '../utils'
-import { WorkdayBaseInput } from './WorkdayBaseInput'
-import { xpaths } from './xpaths'
+import fieldFillerQueue from '@src/shared/utils/fieldFillerQueue';
+import { getElement } from '@src/shared/utils/getElements';
+import { getReactProps } from '../utils';
+import { WorkdayBaseInput } from './WorkdayBaseInput';
+import { xpaths } from './xpaths';
 
 export class TextInput extends WorkdayBaseInput<string | null> {
-  static XPATH = xpaths.TEXT_INPUT
-  fieldType = 'TextInput'
+  static XPATH = xpaths.TEXT_INPUT;
+  fieldType = 'TextInput';
 
   listenForChanges() {
-    this.element.addEventListener('input', () => this.triggerReactUpdate())
-    this.inputElement.addEventListener('blur', () => this.triggerReactUpdate())
+    this.element.addEventListener('input', () => this.triggerReactUpdate());
+    this.inputElement.addEventListener('blur', () => this.triggerReactUpdate());
   }
 
   get inputElement(): HTMLInputElement {
-    return getElement(this.element, './/input') as HTMLInputElement
+    return getElement(this.element, './/input') as HTMLInputElement;
   }
 
   public currentValue(): string | null {
-    return this.inputElement.value
+    return this.inputElement.value;
   }
 
   public isFilled(current: any, stored: any[]): boolean {
-    return current === stored[0]
+    return current === stored[0];
   }
 
   /**
@@ -38,24 +38,24 @@ export class TextInput extends WorkdayBaseInput<string | null> {
    */
   async fill() {
     await fieldFillerQueue.enqueue(async () => {
-      const answers = await this.answer()
+      const answers = await this.answer();
       if (
         answers.length > 0 &&
         !this.isFilled(
           this.currentValue(),
-          answers.map((a) => a.answer)
+          answers.map((a) => a.answer),
         )
       ) {
-        const firstAnswer = answers[0]
-        const reactProps = getReactProps(this.inputElement)
-        this.inputElement.value = firstAnswer.answer
-        if (reactProps.onChange) {
-          reactProps.onChange({ target: this.inputElement })
+        const firstAnswer = answers[0];
+        const reactProps = getReactProps(this.inputElement);
+        this.inputElement.value = firstAnswer.answer;
+        if (reactProps?.onChange) {
+          reactProps.onChange({ target: this.inputElement });
         }
-        if (reactProps.onBlur) {
-          reactProps.onBlur({ target: this.inputElement })
+        if (reactProps?.onBlur) {
+          reactProps.onBlur({ target: this.inputElement });
         }
       }
-    })
+    });
   }
 }

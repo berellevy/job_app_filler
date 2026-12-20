@@ -5,46 +5,47 @@ import {
   IconButton,
   Tooltip,
   Typography,
-} from '@mui/material'
-import React, { FC } from 'react'
+} from '@mui/material';
+import React, { FC } from 'react';
 
-import { useAppContext } from '../../../AppContext'
-import {
-  DeleteIcon,
-  UploadFileIcon,
-} from '@src/shared/utils/icons'
-import { VisuallyHiddenInput } from '../../../components/VisuallyHiddenInput'
+import { useAppContext } from '../../../AppContext';
+import { DeleteIcon, UploadFileIcon } from '@src/shared/utils/icons';
+import { VisuallyHiddenInput } from '../../../components/VisuallyHiddenInput';
 import {
   downloadFile,
   fileToLocalStorage,
   LocalStorageFile,
   localStorageToFile,
-} from '@src/shared/utils/file'
-import InsertDriveFile from '@mui/icons-material/InsertDriveFile'
+} from '@src/shared/utils/file';
+import InsertDriveFile from '@mui/icons-material/InsertDriveFile';
 
 export const AnswerValueMultiFileUpload: FC<{ id: number }> = ({ id }) => {
-  const { editableAnswerState, backend } = useAppContext()
-  const { setEditable, setEditedValue, } = editableAnswerState
-  const { editedAnswer } = editableAnswerState.answers.find((a) => a.id === id)
-  
-  const deleteAnswerValue = (answerValueId) => {
-    const { value } = editedAnswer
-    delete value[answerValueId]
-    setEditedValue(id, structuredClone(value.filter(Boolean)))
-    setEditable(id, true)
+  const { editableAnswerState } = useAppContext();
+  const { setEditable, setEditedValue } = editableAnswerState;
+  const currentAnswer = editableAnswerState.answers.find((a) => a.id === id);
+  if (!currentAnswer) {
+    return null;
   }
+  const { editedAnswer } = currentAnswer;
+
+  const deleteAnswerValue = (answerValueId: number) => {
+    const { value } = editedAnswer;
+    delete value[answerValueId];
+    setEditedValue(id, structuredClone(value.filter(Boolean)));
+    setEditable(id, true);
+  };
 
   const handleUpload = async (fileList: FileList) => {
-    setEditable(id, true)
+    setEditable(id, true);
     for (const file of fileList) {
-      editedAnswer.value.push(await fileToLocalStorage(file))
+      editedAnswer.value.push(await fileToLocalStorage(file));
     }
-    setEditedValue(id, structuredClone(editedAnswer.value))
-  }
+    setEditedValue(id, structuredClone(editedAnswer.value));
+  };
 
   const handleDownload = (file: LocalStorageFile) => {
-    downloadFile(localStorageToFile(file))
-  }
+    downloadFile(localStorageToFile(file));
+  };
 
   return (
     <>
@@ -68,8 +69,8 @@ export const AnswerValueMultiFileUpload: FC<{ id: number }> = ({ id }) => {
                   <DeleteIcon />
                 </IconButton>
               </Grid>
-            )
-          }
+            );
+          },
         )}
         <Grid item>
           <Button
@@ -82,12 +83,16 @@ export const AnswerValueMultiFileUpload: FC<{ id: number }> = ({ id }) => {
             Upload files
             <VisuallyHiddenInput
               type="file"
-              onChange={(event) => handleUpload(event.target.files)}
+              onChange={(event) => {
+                if (event.target.files) {
+                  void handleUpload(event.target.files);
+                }
+              }}
               multiple
             />
           </Button>
         </Grid>
       </Grid>
     </>
-  )
-}
+  );
+};

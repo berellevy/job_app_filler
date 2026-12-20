@@ -1,19 +1,19 @@
-import styled from '@emotion/styled'
-import { Fade } from '@mui/material'
-import Badge, { BadgeProps } from '@mui/material/Badge'
-import React, { FC } from 'react'
-import { CheckCircleIcon } from '@src/shared/utils/icons'
+import styled from '@emotion/styled';
+import { Fade } from '@mui/material';
+import Badge, { BadgeProps } from '@mui/material/Badge';
+import React, { FC } from 'react';
+import { CheckCircleIcon } from '@src/shared/utils/icons';
 
-const StyledBadge = styled(Badge)<BadgeProps>(({ theme }) => ({
+const StyledBadge = styled(Badge)<BadgeProps>(() => ({
   '& .MuiBadge-badge': {
     right: 7,
     top: 6.5,
   },
-}))
+}));
 
 type ButtonSuccessBadgeProps = BadgeProps & {
-  show: boolean
-}
+  show: boolean;
+};
 
 export const ButtonSuccessBadge: FC<ButtonSuccessBadgeProps> = ({
   show,
@@ -29,5 +29,5 @@ export const ButtonSuccessBadge: FC<ButtonSuccessBadgeProps> = ({
     >
       {props.children}
     </StyledBadge>
-  )
-}
+  );
+};
