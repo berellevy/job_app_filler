@@ -14,6 +14,9 @@ const APPLICATION_CONTAINER_XPATH = [
   `.//div[contains(@class,"application--container")]`,
   ` | .//div[contains(@class,"application--form")]`,
   ` | .//*[@id="application"]`,
+  ` | .//*[@id="application-form"]`,
+  ` | .//div[contains(@class,"application--questions")]`,
+  ` | .//div[contains(@class,"text-input-wrapper")]`,
 ].join('');
 
 const inputs = [

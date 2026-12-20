@@ -52,6 +52,14 @@ module.exports = {
     extensions: ['.tsx', '.ts', '.js'],
     alias: {
       '@src': path.resolve(__dirname, 'src'),
+      '@emotion/react': path.resolve(__dirname, 'node_modules/@emotion/react'),
+      '@emotion/styled': path.resolve(
+        __dirname,
+        'node_modules/@emotion/styled',
+      ),
+      '@emotion/cache': path.resolve(__dirname, 'node_modules/@emotion/cache'),
+      react: path.resolve(__dirname, 'node_modules/react'),
+      'react-dom': path.resolve(__dirname, 'node_modules/react-dom'),
     },
   },
   output: {

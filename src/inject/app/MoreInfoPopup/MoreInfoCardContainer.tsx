@@ -17,9 +17,11 @@ const MoreInfoCardContainer: FC = () => {
         <Box
           padding={1}
           sx={{
+            minWidth: 280,
             maxWidth: 'calc(45vw)',
             maxHeight: 380,
-            overflow: 'scroll',
+            overflow: 'auto',
+            backgroundColor: '#fff',
           }}
         >
           <Stack spacing={2}>

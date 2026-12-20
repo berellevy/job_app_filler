@@ -98,6 +98,13 @@ const run = async () => {
     subtree: true,
   });
   await scan();
+  // Greenhouse boards such as Pallet can finish hydrating after the first
+  // idle scan. Retry a few times so late fields still get widgets.
+  for (const delay of [250, 1000, 3000, 8000]) {
+    window.setTimeout(() => {
+      void scan();
+    }, delay);
+  }
 };
 
 const start = () => {

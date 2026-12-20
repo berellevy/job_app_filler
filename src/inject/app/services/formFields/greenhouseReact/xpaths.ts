@@ -1,15 +1,18 @@
 export const xpaths = {
   TEXT_INPUT: [
-    `.//div[@class="text-input-wrapper"]`,
+    `.//div[contains(@class,"text-input-wrapper")]`,
     `[.//input[@type="text"]]`,
   ].join(''),
 
   NUMBER_INPUT: [
-    `.//div[@class="text-input-wrapper"]`,
+    `.//div[contains(@class,"text-input-wrapper")]`,
     `[.//input[@type="number"]]`,
   ].join(''),
 
-  TEXTAREA: [`.//div[@class="text-input-wrapper"]`, `[.//textarea]`].join(''),
+  TEXTAREA: [
+    `.//div[contains(@class,"text-input-wrapper")]`,
+    `[.//textarea]`,
+  ].join(''),
 
   FILE: [`.//div[@class="file-upload"]`].join(''),
 

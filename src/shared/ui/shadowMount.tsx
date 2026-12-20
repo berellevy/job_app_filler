@@ -1,6 +1,6 @@
 import createCache, { EmotionCache } from '@emotion/cache';
 import { CacheProvider } from '@emotion/react';
-import { StyledEngineProvider, ThemeProvider } from '@mui/material/styles';
+import { ThemeProvider } from '@mui/material/styles';
 import React, { ReactNode } from 'react';
 import { createRoot, Root } from 'react-dom/client';
 import { createJafTheme } from '@src/shared/utils/react';
@@ -15,7 +15,7 @@ const HOST_STYLE = [
   'align-items: center',
   'justify-content: flex-start',
   'box-sizing: border-box',
-  'margin: 0',
+  'margin: 4px 0 0',
   'padding: 0',
   'border: 0',
   'background: transparent',
@@ -48,9 +48,67 @@ const SHADOW_BASE_CSS = `
     line-height: 1.4;
     color: #004d40;
   }
+  .jaf-shadow-root {
+    display: inline-flex;
+    align-items: center;
+  }
   .jaf-portal-root {
     position: relative;
     z-index: 2147483646;
+  }
+  .jaf-widget-row {
+    display: inline-flex;
+    flex-direction: row;
+    align-items: center;
+    gap: 6px;
+  }
+  .jaf-logo {
+    display: inline-flex;
+    flex-direction: row;
+    align-items: center;
+    justify-content: center;
+    width: 1.7em;
+    height: 1.7em;
+    border-radius: 50%;
+    background: #00897b;
+    color: #fff;
+    font-size: 1.25rem;
+    line-height: 1;
+    box-shadow: 0 3px 5px rgba(0,0,0,.2);
+    flex: none;
+  }
+  .jaf-logo span {
+    display: inline;
+    color: #fff;
+    line-height: 1;
+  }
+  .jaf-logo .jaf-logo-j { font-weight: 100; font-size: .65em; }
+  .jaf-logo .jaf-logo-a { font-weight: 500; font-size: .75em; }
+  .jaf-logo .jaf-logo-f { font-weight: 900; font-size: .8em; }
+  button {
+    font-family: inherit;
+    cursor: pointer;
+  }
+  .MuiPaper-root,
+  .MuiCard-root,
+  .MuiPopover-paper,
+  .MuiDialog-paper {
+    background-color: #fff;
+    color: #004d40;
+  }
+  .MuiPopper-root,
+  .MuiPopover-root,
+  .MuiModal-root,
+  .MuiDialog-root {
+    z-index: 2147483646;
+  }
+  .MuiBreadcrumbs-ol {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    list-style: none;
+    margin: 0;
+    padding: 0;
   }
   svg.MuiSvgIcon-root {
     width: 1em !important;
@@ -88,7 +146,7 @@ export function createShadowHost(
     host.id = options.id;
   }
   host.style.cssText = options.overlay
-    ? `${HOST_STYLE}; position: fixed; inset: 0; pointer-events: none; z-index: 2147483646; display: block;`
+    ? `${HOST_STYLE}; position: fixed; inset: 0; pointer-events: none; z-index: 2147483646; display: block; margin: 0;`
     : HOST_STYLE;
 
   const shadowRoot = host.attachShadow({ mode: 'open' });
@@ -132,15 +190,14 @@ export function createShadowHost(
 
 export function renderInShadow(mount: ShadowMount, app: ReactNode): void {
   const theme = createJafTheme(mount.portalContainer);
+  // Do not wrap with StyledEngineProvider injectFirst. That provider creates a
+  // second Emotion cache on document.head and overrides this shadow cache,
+  // which leaves Shadow DOM UI completely unstyled.
   mount.root.render(
     React.createElement(
       CacheProvider,
       { value: mount.cache },
-      React.createElement(
-        StyledEngineProvider,
-        { injectFirst: true },
-        React.createElement(ThemeProvider, { theme }, app),
-      ),
+      React.createElement(ThemeProvider, { theme }, app),
     ),
   );
 }

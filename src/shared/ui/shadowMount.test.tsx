@@ -1,7 +1,8 @@
 import { describe, expect, it } from 'vitest';
 import React from 'react';
-import { Button } from '@mui/material';
+import { Button, Paper, Popper } from '@mui/material';
 import { waitFor } from '@testing-library/react';
+import Logo from '@src/shared/components/Logo';
 import {
   createShadowHost,
   JAF_HOST_ATTR,
@@ -54,6 +55,63 @@ describe('Shadow DOM UI isolation', () => {
 
     expect(document.querySelector('[data-testid="jaf-fill"]')).toBeNull();
     expect(mount.host.querySelector('[data-testid="jaf-fill"]')).toBeNull();
+
+    mount.unmount();
+  });
+
+  it('writes Emotion style tags into the shadow root when a widget and popover render', async () => {
+    const mount = createShadowHost();
+    document.body.appendChild(mount.host);
+    const anchor = document.createElement('button');
+    document.body.appendChild(anchor);
+
+    renderInShadow(
+      mount,
+      <>
+        <Button data-testid="jaf-fill">Fill</Button>
+        <Popper open anchorEl={anchor} data-testid="jaf-popper">
+          <Paper data-testid="jaf-paper">Details</Paper>
+        </Popper>
+      </>,
+    );
+
+    await waitFor(() => {
+      expect(
+        mount.shadowRoot.querySelector('[data-testid="jaf-fill"]'),
+      ).toBeTruthy();
+      expect(
+        mount.emotionContainer.querySelector('style[data-emotion]'),
+      ).toBeTruthy();
+    });
+
+    expect(mount.shadowRoot.contains(mount.emotionContainer)).toBe(true);
+    expect(
+      mount.shadowRoot.querySelectorAll('style[data-emotion]').length,
+    ).toBeGreaterThan(0);
+    expect(document.head.querySelector('style[data-emotion="jaf"]')).toBeNull();
+    expect(
+      document.head.contains(
+        mount.emotionContainer.querySelector('style[data-emotion]'),
+      ),
+    ).toBe(false);
+
+    mount.unmount();
+    anchor.remove();
+  });
+
+  it('keeps the jaf logo compact and horizontal', async () => {
+    const mount = createShadowHost();
+    document.body.appendChild(mount.host);
+    renderInShadow(mount, <Logo />);
+
+    await waitFor(() => {
+      expect(mount.shadowRoot.querySelector('.jaf-logo')).toBeTruthy();
+    });
+
+    const logo = mount.shadowRoot.querySelector('.jaf-logo') as HTMLElement;
+    expect(logo.style.display).toBe('inline-flex');
+    expect(logo.style.flexDirection).toBe('row');
+    expect(logo.textContent).toBe('jaf');
 
     mount.unmount();
   });

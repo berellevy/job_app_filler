@@ -34,7 +34,7 @@ export function detectEmbeddedGreenhouse(
 ): SupportedSite | null {
   if (
     root.querySelector(
-      '.application--container, .application--form, [class*="application--"]',
+      '.application--container, .application--form, #application-form, [class*="application--"], .text-input-wrapper',
     )
   ) {
     return 'greenhouseReact';

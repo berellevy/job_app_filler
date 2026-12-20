@@ -9,7 +9,13 @@ export const FieldInfo: FC = () => {
     <>
       {' '}
       <Typography variant="h6">Question Path:</Typography>
-      <Breadcrumbs separator=">">
+      <Breadcrumbs
+        separator=">"
+        sx={{
+          '& .MuiBreadcrumbs-ol': { flexWrap: 'wrap', rowGap: 0.5 },
+          '& .MuiChip-root': { maxWidth: '100%' },
+        }}
+      >
         <Chip
           variant="outlined"
           avatar={

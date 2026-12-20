@@ -17,15 +17,11 @@ export abstract class GreenhouseReactBaseInput<
     return this.sectionElement()?.getAttribute('jaf-section') || '';
   }
   attachReactApp(app: React.ReactNode, _inputContainer: HTMLElement): void {
-    const label = this.labelDisplayElement;
-    if (!label) {
-      this.mountWidget(app, (host) => {
-        this.element.insertAdjacentElement('afterbegin', host);
-      });
-      return;
-    }
+    // Keep the widget outside the bordered input so Greenhouse field boxes
+    // do not grow around the JAF controls.
+    const fieldWrapper = this.element.closest('.field-wrapper') ?? this.element;
     this.mountWidget(app, (host) => {
-      label.insertAdjacentElement('afterend', host);
+      fieldWrapper.insertAdjacentElement('afterend', host);
     });
   }
 }

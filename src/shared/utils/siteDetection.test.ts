@@ -22,4 +22,26 @@ describe('site detection', () => {
       'greenhouseReact',
     );
   });
+
+  it('detects Greenhouse React boards that use application-form markup', () => {
+    document.body.innerHTML = `
+      <form id="application-form" class="application--form">
+        <div class="field-wrapper">
+          <div class="text-input-wrapper">
+            <div class="input-wrapper input-wrapper--outside-label">
+              <label class="label label--outside-label">First Name</label>
+              <input type="text" />
+            </div>
+          </div>
+        </div>
+      </form>
+    `;
+    expect(detectSiteFromHost('job-boards.greenhouse.io')).toBe(
+      'greenhouseReact',
+    );
+    expect(detectEmbeddedGreenhouse(document)).toBe('greenhouseReact');
+    expect(detectSupportedSite('job-boards.greenhouse.io', document)).toBe(
+      'greenhouseReact',
+    );
+  });
 });

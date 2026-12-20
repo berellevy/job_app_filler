@@ -16,12 +16,15 @@ export const MoreInfoPopper: FC = () => {
       anchorEl={anchorEl}
       placement="right-end"
       transition
-      sx={{ zIndex: 100 }}
+      sx={{ zIndex: 2147483646 }}
     >
       {({ TransitionProps }) => (
         <Fade {...TransitionProps} timeout={350}>
           <Box mx={1}>
-            <Paper elevation={8}>
+            <Paper
+              elevation={8}
+              sx={{ backgroundColor: '#fff', minWidth: 280 }}
+            >
               <Box mt={2}>
                 <MoreInfoCardContainer />
               </Box>
