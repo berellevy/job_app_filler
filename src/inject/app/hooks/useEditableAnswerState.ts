@@ -1,203 +1,210 @@
-import { useState } from 'react'
-import { sleep } from '@src/shared/utils/async'
-import { Answer, FieldPath } from '@src/shared/utils/types'
-import { BaseFormInput } from '../services/formFields/baseFormInput'
-import { contentScriptAPI } from '../services/contentScriptApi'
+import { useState } from 'react';
+import { sleep } from '@src/shared/utils/async';
+import { Answer, FieldPath } from '@src/shared/utils/types';
+import { BaseFormInput } from '../services/formFields/baseFormInput';
+import { contentScriptAPI } from '../services/contentScriptApi';
 
 export type EditableAnswerState = {
-  answers: EditableAnswer[]
-  initAnswer?: (
+  answers: EditableAnswer[];
+  initAnswer: (
     originalAnswer: Answer & { id?: number | string },
     isNew?: boolean,
-    editable?: boolean
-  ) => EditableAnswer
-  init: () => Promise<void>
-  setEditable: (id: number, editable: boolean) => void
-  cancelEdit: (id: number) => void
-  setEditedPath: (id: number, key: keyof FieldPath, value: any) => void
-  setEditedValue: (id: number, value: any) => void
-  editedPathMatchesExistingPath: boolean
-  saveAnswer: (id: number) => Promise<void>
-  addNewAnswer: (path: FieldPath, value: any) => void
-  deleteAnswer: (id: number) => Promise<void>
-}
+    editable?: boolean,
+  ) => EditableAnswer;
+  init: () => Promise<void>;
+  setEditable: (id: number, editable: boolean) => void;
+  cancelEdit: (id: number) => void;
+  setEditedPath: (id: number, key: keyof FieldPath, value: string) => void;
+  setEditedValue: (id: number, value: any) => void;
+  editedPathMatchesExistingPath: boolean;
+  saveAnswer: (id: number) => Promise<void>;
+  addNewAnswer: (path: FieldPath, value: any) => void;
+  deleteAnswer: (id: number) => Promise<void>;
+};
 
 export type EditableAnswer = {
-  originalAnswer: Answer
+  originalAnswer: Answer;
   editedAnswer: {
-    value: any
-    path: FieldPath
-  }
-  editable: boolean
-  isNew: boolean
-  error?: string
-  id: number
-}
+    value: any;
+    path: FieldPath;
+  };
+  editable: boolean;
+  isNew: boolean;
+  error?: string | null;
+  id: number;
+};
 
-let newAnswerKeyCounter = -1
+let newAnswerKeyCounter = -1;
+
+const emptyPath = (): FieldPath => ({
+  section: '',
+  fieldType: '',
+  fieldName: '',
+});
 
 export const useEditableAnswerState = (
-  backend: BaseFormInput<any>
+  backend: BaseFormInput<any>,
 ): EditableAnswerState => {
-  const [answers, setAnswers] = useState<EditableAnswer[]>([])
-  const [editedPathMatchesExistingPath, setEditedPathMatchesExistingPath] =
-    useState<boolean>(false)
+  const [answers, setAnswers] = useState<EditableAnswer[]>([]);
+  const [editedPathMatchesExistingPath] = useState<boolean>(false);
 
   const tempErrorMessage = (
     id: number,
     errorMessage: string | null,
-    timeout: number = 1000
+    timeout: number = 1000,
   ) => {
-    setAnswers((answers) => {
-      answers.find((a) => a.id === id).error = errorMessage
-      return answers.map((answer) => {
-        if (answer.id === id) {
-          answer.error = errorMessage
-        }
-        return answer
-      })
-    })
-    if (Boolean(errorMessage)) {
-      sleep(timeout).then(() => tempErrorMessage(id, null))
+    setAnswers((current) =>
+      current.map((answer) =>
+        answer.id === id ? { ...answer, error: errorMessage } : answer,
+      ),
+    );
+    if (errorMessage) {
+      sleep(timeout).then(() => tempErrorMessage(id, null));
     }
-  }
+  };
+  void tempErrorMessage;
 
   const initAnswer: EditableAnswerState['initAnswer'] = (
     originalAnswer,
     isNew = false,
-    editable = false
+    editable = false,
   ) => {
-    const id = isNew ? newAnswerKeyCounter-- : originalAnswer.id
+    const id = isNew
+      ? newAnswerKeyCounter--
+      : Number(originalAnswer.id ?? newAnswerKeyCounter--);
     return {
       id,
       originalAnswer,
       editedAnswer: {
         value: backend.answerValue.init(originalAnswer.answer),
-        path: { ...originalAnswer.path },
+        path: { ...(originalAnswer.path ?? emptyPath()) },
       },
       editable,
       isNew,
-    }
-  }
+    };
+  };
 
   const init: EditableAnswerState['init'] = async () => {
-    const originalAnswers = await backend.answer()
+    const originalAnswers = await backend.answer();
     const editableAnswers = originalAnswers.map<EditableAnswer>((answer) =>
-      initAnswer(answer)
-    )
-    setAnswers(editableAnswers)
-  }
+      initAnswer(answer),
+    );
+    setAnswers(editableAnswers);
+  };
 
   const addNewAnswer: EditableAnswerState['addNewAnswer'] = (path, value) => {
-    setAnswers((answers) => {
-      const newAnswer = initAnswer({ path, answer: value }, true, true)
-      return [...answers, newAnswer]
-    })
-  }
+    setAnswers((current) => {
+      const newAnswer = initAnswer({ path, answer: value }, true, true);
+      return [...current, newAnswer];
+    });
+  };
 
   const setEditable: EditableAnswerState['setEditable'] = (id, editable) => {
-    setAnswers((answers) => {
-      return answers.map((answer) => {
-        if (answer.id === id) {
-          answer.editable = editable
-        }
-        return answer
-      })
-    })
-  }
+    setAnswers((current) =>
+      current.map((answer) =>
+        answer.id === id ? { ...answer, editable } : answer,
+      ),
+    );
+  };
 
-  /**
-   * delete if answer is new
-   * re-init if answer is existing
-   */
   const cancelEdit: EditableAnswerState['cancelEdit'] = (id) => {
-    setAnswers((answers) => {
-      return answers
+    setAnswers((current) =>
+      current
         .map((answer) => {
           if (answer.id === id) {
             if (answer.isNew) {
-              return null
-            } else {
-              return initAnswer(answer.originalAnswer)
+              return null;
             }
+            return initAnswer(answer.originalAnswer);
           }
-          return answer
+          return answer;
         })
-        .filter(Boolean)
-    })
-  }
+        .filter((answer): answer is EditableAnswer => answer !== null),
+    );
+  };
 
   const setEditedPath: EditableAnswerState['setEditedPath'] = (
     id,
     key,
-    value
+    value,
   ) => {
-    setAnswers((answers) => {
-      return answers.map((answer) => {
+    setAnswers((current) =>
+      current.map((answer) => {
         if (answer.id === id) {
-          answer.editedAnswer.path[key] = value
+          return {
+            ...answer,
+            editedAnswer: {
+              ...answer.editedAnswer,
+              path: { ...answer.editedAnswer.path, [key]: value },
+            },
+          };
         }
-        return answer
-      })
-    })
-  }
+        return answer;
+      }),
+    );
+  };
 
   const setEditedValue: EditableAnswerState['setEditedValue'] = (
     id,
-    newValue
+    newValue,
   ) => {
-    setAnswers((answers) => {
-      return answers.map((answer) => {
-        if (answer.id === id) {
-          answer.editedAnswer.value = newValue
-        }
-        return answer
-      })
-    })
-  }
+    setAnswers((current) =>
+      current.map((answer) =>
+        answer.id === id
+          ? {
+              ...answer,
+              editedAnswer: { ...answer.editedAnswer, value: newValue },
+            }
+          : answer,
+      ),
+    );
+  };
 
   const saveAnswer: EditableAnswerState['saveAnswer'] = async (id) => {
-    const { editedAnswer, isNew } = answers.find((a) => a.id === id)
+    const currentAnswer = answers.find((a) => a.id === id);
+    if (!currentAnswer) {
+      return;
+    }
+    const { editedAnswer, isNew } = currentAnswer;
     const answerForSave = {
       answer: backend.answerValue.prepForSave(editedAnswer.value),
       path: editedAnswer.path,
-    }
-    const method = isNew ? 'addAnswer' : 'updateAnswer'
-    const answer = isNew ? { ...answerForSave } : { ...answerForSave, id }
-    const resp = await contentScriptAPI.send(method, answer)
-    if (resp.ok) {
-      const newAnswer = initAnswer(resp.data)
-      setAnswers((answers) => {
-        let updatedAnswers = [...answers]
-        const existingIndex = answers.findIndex((answer) => answer.id === newAnswer.id)
+    };
+    const method = isNew ? 'addAnswer' : 'updateAnswer';
+    const answer = isNew ? { ...answerForSave } : { ...answerForSave, id };
+    const resp = await contentScriptAPI.send<Answer>(method, answer);
+    if (resp.ok && resp.data) {
+      const newAnswer = initAnswer(resp.data);
+      setAnswers((current) => {
+        let updatedAnswers = [...current];
+        const existingIndex = current.findIndex(
+          (item) => item.id === newAnswer.id,
+        );
         if (existingIndex === -1) {
-          updatedAnswers.push(newAnswer)
+          updatedAnswers.push(newAnswer);
         } else {
-          updatedAnswers[existingIndex] = newAnswer
+          updatedAnswers[existingIndex] = newAnswer;
         }
         if (isNew) {
-          updatedAnswers = updatedAnswers.filter((a) => a.id !== id)
+          updatedAnswers = updatedAnswers.filter((a) => a.id !== id);
         }
-        return updatedAnswers
-      })
+        return updatedAnswers;
+      });
     }
-  }
+  };
 
   const deleteAnswer: EditableAnswerState['deleteAnswer'] = async (id) => {
-    const resp = await contentScriptAPI.send('deleteAnswer', id)
+    const resp = await contentScriptAPI.send('deleteAnswer', id);
     if (resp.ok && resp.data) {
-      setAnswers((answers) => {
-        return answers.filter((answer) => {
-          return !(answer.id === id)
-        })
-      })
+      setAnswers((current) => current.filter((answer) => answer.id !== id));
     }
-  }
+  };
 
   return {
     answers,
     cancelEdit,
     init,
+    initAnswer,
     setEditable,
     setEditedPath,
     setEditedValue,
@@ -205,5 +212,5 @@ export const useEditableAnswerState = (
     saveAnswer,
     addNewAnswer,
     deleteAnswer,
-  }
-}
+  };
+};

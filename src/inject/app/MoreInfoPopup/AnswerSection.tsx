@@ -5,14 +5,14 @@ import {
   Stack,
   Tooltip,
   Typography,
-} from '@mui/material'
-import React, { FC } from 'react'
+} from '@mui/material';
+import React, { FC } from 'react';
 
-import { useAppContext } from '../AppContext'
-import { AddIcon, InfoIcon } from '@src/shared/utils/icons'
-import { AnswerDisplayComponent } from './AnswerDisplay/AnswerDisplayComponent'
-import { Item } from './components'
-import { EditableAnswer } from '../hooks/useEditableAnswerState'
+import { useAppContext } from '../AppContext';
+import { AddIcon, InfoIcon } from '@src/shared/utils/icons';
+import { AnswerDisplayComponent } from './AnswerDisplay/AnswerDisplayComponent';
+import { Item } from './components';
+import { EditableAnswer } from '../hooks/useEditableAnswerState';
 
 export const NoAnswerNotice: FC = () => {
   return (
@@ -33,19 +33,19 @@ export const NoAnswerNotice: FC = () => {
         </Typography>
       </Item>
     </Fade>
-  )
-}
+  );
+};
 
 type ListContainerProps<T> = {
-  items: T[]
-  renderItem: (item: T) => React.ReactNode
-}
+  items: T[];
+  renderItem: (item: T) => React.ReactNode;
+};
 
 export function ListFadeContainer<T>({
   items,
   renderItem,
 }: ListContainerProps<T>) {
-  return <>{items.map((item) => renderItem(item))}</>
+  return <>{items.map((item) => renderItem(item))}</>;
 }
 
 export const AnswersContainer: FC<{ answers: EditableAnswer[] }> = ({
@@ -62,26 +62,28 @@ export const AnswersContainer: FC<{ answers: EditableAnswer[] }> = ({
         </Fade>
       )}
     />
-  )
-}
+  );
+};
 
 export const AnswersSection: FC = () => {
   const {
     backend,
     editableAnswerState: { answers, addNewAnswer },
-  } = useAppContext()
-  const hasAnswers = answers.length > 0
+  } = useAppContext();
+  const hasAnswers = answers.length > 0;
 
   const addNewAnswerButton = (
     <IconButton
       onClick={() => {
-        const { path, answer } = backend.fieldSnapshot
-        addNewAnswer(path, answer)
+        const { path, answer } = backend.fieldSnapshot;
+        if (path) {
+          addNewAnswer(path, answer);
+        }
       }}
     >
       <AddIcon />
     </IconButton>
-  )
+  );
   return (
     <>
       <Typography variant="h6" mb={2}>
@@ -96,5 +98,5 @@ export const AnswersSection: FC = () => {
         <Box>{addNewAnswerButton}</Box>
       </Stack>
     </>
-  )
-}
+  );
+};

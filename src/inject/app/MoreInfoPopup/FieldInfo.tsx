@@ -1,16 +1,10 @@
-import {
-  Avatar,
-  Breadcrumbs,
-  Chip,
-  Tooltip,
-  Typography,
-} from '@mui/material'
-import React, { FC } from 'react'
+import { Avatar, Breadcrumbs, Chip, Tooltip, Typography } from '@mui/material';
+import React, { FC } from 'react';
 
-import { useAppContext } from '../AppContext'
+import { useAppContext } from '../AppContext';
 
 export const FieldInfo: FC = () => {
-  const { backend } = useAppContext()
+  const { backend } = useAppContext();
   return (
     <>
       {' '}
@@ -63,5 +57,5 @@ export const FieldInfo: FC = () => {
         />
       </Breadcrumbs>
     </>
-  )
-}
+  );
+};

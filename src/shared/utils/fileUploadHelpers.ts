@@ -1,9 +1,20 @@
 export const dispatchFileDragEvent = (
   type: string,
   element: HTMLElement,
-  files: File[]
+  files: File[],
 ) => {
-  var dataTransfer = {
+  const dataTransfer: {
+    constructor: typeof DataTransfer;
+    effectAllowed: string;
+    dropEffect: string;
+    types: string[];
+    files: File[];
+    items: unknown;
+    setData: () => void;
+    getData: () => void;
+    clearData: () => void;
+    setDragImage: () => void;
+  } = {
     constructor: DataTransfer,
     effectAllowed: 'all',
     dropEffect: 'none',
@@ -14,7 +25,7 @@ export const dispatchFileDragEvent = (
     getData: function () {},
     clearData: function () {},
     setDragImage: function () {},
-  }
+  };
   if (window.DataTransferItemList) {
     dataTransfer.items = Object.setPrototypeOf(
       Array.prototype.map.call(files, function (file) {
@@ -23,26 +34,28 @@ export const dispatchFileDragEvent = (
           kind: 'file',
           type: file.type,
           getAsFile: function () {
-            return file
+            return file;
           },
-          getAsString: function (callback) {
-            var reader = new FileReader()
+          getAsString: function (
+            callback: (result: string | ArrayBuffer | null) => void,
+          ) {
+            const reader = new FileReader();
             reader.onload = function (event) {
-              callback(event.target.result)
-            }
-            reader.readAsText(file)
+              callback(event.target?.result ?? null);
+            };
+            reader.readAsText(file);
           },
-        }
+        };
       }),
       {
         constructor: DataTransferItemList,
         add: function () {},
         clear: function () {},
         remove: function () {},
-      }
-    )
+      },
+    );
   }
-  const { x, y } = element.getBoundingClientRect()
+  const { x, y } = element.getBoundingClientRect();
   const dragEvent = new DragEvent(type, {
     bubbles: true,
     cancelable: true,
@@ -53,11 +66,12 @@ export const dispatchFileDragEvent = (
     clientX: x,
     clientY: y,
     button: 0,
-    relatedTarget: null
-  })
-  Object.setPrototypeOf(dragEvent, null)
-  // @ts-ignore
-  dragEvent.dataTransfer = dataTransfer
-  Object.setPrototypeOf(dragEvent, DragEvent.prototype)
-  element.dispatchEvent(dragEvent)
-}
+    relatedTarget: null,
+  });
+  Object.setPrototypeOf(dragEvent, null);
+  Object.defineProperty(dragEvent, 'dataTransfer', {
+    value: dataTransfer,
+  });
+  Object.setPrototypeOf(dragEvent, DragEvent.prototype);
+  element.dispatchEvent(dragEvent);
+};

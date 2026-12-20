@@ -5,13 +5,13 @@ import {
   TextField,
   Tooltip,
   Typography,
-} from '@mui/material'
-import React, { FC } from 'react'
+} from '@mui/material';
+import React, { FC } from 'react';
 
-import { joinComponents } from '@src/shared/utils/react'
-import { CloseIcon, EditIcon, InputIcon } from '@src/shared/utils/icons'
-import { AbsoluteRelativeSwitch } from '../../../components/AbsoluteRelativeSwitch'
-import { useAppContext } from '../../../AppContext'
+import { joinComponents } from '@src/shared/utils/react';
+import { CloseIcon, EditIcon, InputIcon } from '@src/shared/utils/icons';
+import { AbsoluteRelativeSwitch } from '../../../components/AbsoluteRelativeSwitch';
+import { useAppContext } from '../../../AppContext';
 
 /**
  * The Value is stored as an array of strings.
@@ -20,20 +20,24 @@ export const AnswerValueSingleRelativeDate: FC<{ id: number }> = ({ id }) => {
   const {
     editableAnswerState: { setEditable, setEditedValue, cancelEdit, answers },
     backend,
-  } = useAppContext()
+  } = useAppContext();
+  const currentAnswer = answers.find((a) => a.id === id);
+  if (!currentAnswer) {
+    return null;
+  }
   const {
     editedAnswer: { value },
     editable,
-  } = answers.find((a) => a.id === id)
+  } = currentAnswer;
 
-  const toggleRelative = ({ target }) => {
-    value.relative = target.checked
+  const toggleRelative = ({ target }: { target: HTMLInputElement }) => {
+    value.relative = target.checked;
     if (value.relative) {
-      value.relativeValue = 'today'
+      value.relativeValue = 'today';
     }
-    setEditedValue(id, structuredClone(value))
-  }
-  const fieldLengths = [2, 2, 4]
+    setEditedValue(id, structuredClone(value));
+  };
+  const fieldLengths = [2, 2, 4];
   const AbsoluteDateEditFields =
     editable &&
     !value.relative &&
@@ -46,20 +50,20 @@ export const AnswerValueSingleRelativeDate: FC<{ id: number }> = ({ id }) => {
           inputProps={{ size: fieldLengths[index] }}
           value={part}
           onChange={(e) => {
-            value.absoluteValue[index] = e.target.value
-            setEditedValue(id, structuredClone(value))
+            value.absoluteValue[index] = e.target.value;
+            setEditedValue(id, structuredClone(value));
           }}
         />
-      )
-    })
+      );
+    });
   const AbsoluteDateEditComponent =
     AbsoluteDateEditFields &&
     joinComponents(
       AbsoluteDateEditFields,
       <Typography mx={1} variant="h6" display={'inline-flex'}>
         /
-      </Typography>
-    )
+      </Typography>,
+    );
 
   return (
     <>
@@ -72,8 +76,8 @@ export const AnswerValueSingleRelativeDate: FC<{ id: number }> = ({ id }) => {
               {AbsoluteDateEditComponent}
               <IconButton
                 onClick={() => {
-                  value.absoluteValue = backend.currentValue()
-                  setEditedValue(id, structuredClone(value))
+                  value.absoluteValue = backend.currentValue();
+                  setEditedValue(id, structuredClone(value));
                 }}
               >
                 <Tooltip title={`Fill with the current value.`}>
@@ -105,5 +109,5 @@ export const AnswerValueSingleRelativeDate: FC<{ id: number }> = ({ id }) => {
         </>
       )}
     </>
-  )
-}
+  );
+};

@@ -1,14 +1,14 @@
-import { createTheme } from "@mui/material";
-import { teal } from "@mui/material/colors";
-import { cloneElement, ReactElement } from "react";
+import { createTheme, Theme } from '@mui/material';
+import { teal } from '@mui/material/colors';
+import { cloneElement, ReactElement } from 'react';
 
 const styleOverrides = {
   root: {
-    class: "JAF-CUSTOM"
-  }
-}
+    class: 'JAF-CUSTOM',
+  },
+};
 
-const baseTheme = createTheme({})
+const baseTheme = createTheme({});
 
 export const theme = createTheme(baseTheme, {
   components: {
@@ -20,6 +20,16 @@ export const theme = createTheme(baseTheme, {
     MuiPaper: { styleOverrides },
     MuiTypography: { styleOverrides },
     MuiAvatar: { styleOverrides },
+    MuiSvgIcon: {
+      styleOverrides: {
+        root: {
+          width: '1em',
+          height: '1em',
+          fontSize: '1.25rem',
+          flex: 'none',
+        },
+      },
+    },
   },
   typography: {
     allVariants: {
@@ -32,17 +42,67 @@ export const theme = createTheme(baseTheme, {
     },
     secondary: { main: teal[50] },
   },
-})
+});
 
+export function createJafTheme(portalContainer?: HTMLElement | null): Theme {
+  if (!portalContainer) {
+    return theme;
+  }
 
-export type JoinComponents = (componentArray: ReactElement[], joiner: ReactElement) => ReactElement[]
+  return createTheme(theme, {
+    components: {
+      MuiPopper: {
+        defaultProps: {
+          container: portalContainer,
+        },
+      },
+      MuiPopover: {
+        defaultProps: {
+          container: portalContainer,
+        },
+      },
+      MuiModal: {
+        defaultProps: {
+          container: portalContainer,
+        },
+      },
+      MuiDialog: {
+        defaultProps: {
+          container: portalContainer,
+        },
+      },
+      MuiMenu: {
+        defaultProps: {
+          container: portalContainer,
+        },
+      },
+      MuiTooltip: {
+        defaultProps: {
+          PopperProps: {
+            container: portalContainer,
+          },
+        },
+      },
+      MuiSnackbar: {
+        defaultProps: {
+          // Snackbar portals through Modal/Popover internals; container keeps it in-shadow.
+        },
+      },
+    },
+  });
+}
+
+export type JoinComponents = (
+  componentArray: ReactElement[],
+  joiner: ReactElement,
+) => ReactElement[];
 
 export const joinComponents: JoinComponents = (componentArray, joiner) => {
   return componentArray.reduce<ReactElement[]>((acc, curr, index) => {
     if (index > 0) {
-      acc.push(cloneElement(joiner, { key: `separator-${index}` }))
-    } 
-    acc.push(curr)
-    return acc
-  }, [])
-}
+      acc.push(cloneElement(joiner, { key: `separator-${index}` }));
+    }
+    acc.push(curr);
+    return acc;
+  }, []);
+};

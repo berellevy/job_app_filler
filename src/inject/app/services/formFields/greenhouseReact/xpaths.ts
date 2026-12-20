@@ -31,7 +31,7 @@ export const xpaths = {
     `.//div`,
     `[@class="select"]`,
     `[not(.//button[@aria-label="Toggle flyout"])]`,
-  ].join(""),
+  ].join(''),
 
   DROPDOWN_MULTI_SEARCHABLE: [
     `.//div`,
@@ -51,4 +51,4 @@ export const xpaths = {
     `[@class="checkbox"]`,
     `[count(.//input[@type="checkbox"]) = 1]`,
   ].join(''),
-}
+};

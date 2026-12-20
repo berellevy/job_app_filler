@@ -1,29 +1,31 @@
-import { createRoot } from 'react-dom/client'
-import { BaseFormInput } from '../baseFormInput'
-import { getElement } from '@src/shared/utils/getElements'
+import { BaseFormInput } from '../baseFormInput';
+import { getElement } from '@src/shared/utils/getElements';
 
 export abstract class GreenhouseReactBaseInput<
-  AnswerType
+  AnswerType = unknown,
 > extends BaseFormInput<AnswerType> {
-  get labelDisplayElement(): HTMLElement {
-    return this.labelElement
+  get labelDisplayElement(): HTMLElement | null {
+    return this.labelElement;
   }
-  abstract get labelElement(): HTMLElement
+  abstract get labelElement(): HTMLElement | null;
 
-  sectionElement(): HTMLElement {
-    return getElement(
-      this.element,
-      `ancestor::div[@jaf-section][1]`
-    )
+  sectionElement(): HTMLElement | null {
+    return getElement(this.element, `ancestor::div[@jaf-section][1]`);
   }
 
   get section(): string {
-    return this.sectionElement()?.getAttribute("jaf-section") || ""
+    return this.sectionElement()?.getAttribute('jaf-section') || '';
   }
-  attachReactApp(app: React.ReactNode, inputContainer: HTMLElement): void {
-    const rootElement = document.createElement('div')
-    rootElement.classList.add('jaf-widget')
-    this.labelDisplayElement.insertAdjacentElement('afterend', rootElement)
-    createRoot(rootElement).render(app)
+  attachReactApp(app: React.ReactNode, _inputContainer: HTMLElement): void {
+    const label = this.labelDisplayElement;
+    if (!label) {
+      this.mountWidget(app, (host) => {
+        this.element.insertAdjacentElement('afterbegin', host);
+      });
+      return;
+    }
+    this.mountWidget(app, (host) => {
+      label.insertAdjacentElement('afterend', host);
+    });
   }
 }

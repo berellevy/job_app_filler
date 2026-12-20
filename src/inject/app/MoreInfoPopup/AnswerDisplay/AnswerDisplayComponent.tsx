@@ -10,13 +10,13 @@ import {
   TextField,
   Tooltip,
   Typography,
-} from '@mui/material'
-import React, { FC, useRef } from 'react'
-import { ConfirmButton } from '../../components/ConfirmButton'
-import { useAppContext } from '../../AppContext'
-import { SimplePopper } from '../../components/SimplePopper'
-import { DeleteIcon, EditIcon, CloseIcon } from '@src/shared/utils/icons'
-import { sentenceCase } from '@src/shared/utils/strings'
+} from '@mui/material';
+import React, { FC, useRef } from 'react';
+import { ConfirmButton } from '../../components/ConfirmButton';
+import { useAppContext } from '../../AppContext';
+import { SimplePopper } from '../../components/SimplePopper';
+import { DeleteIcon, EditIcon, CloseIcon } from '@src/shared/utils/icons';
+import { sentenceCase } from '@src/shared/utils/strings';
 
 export const AnswerDisplayComponent: FC<{ id: number }> = ({ id }) => {
   const {
@@ -29,19 +29,21 @@ export const AnswerDisplayComponent: FC<{ id: number }> = ({ id }) => {
       answers,
     },
     backend,
-  } = useAppContext()
+  } = useAppContext();
 
-  const { editedAnswer, originalAnswer, editable, error, isNew } = answers.find(
-    (a) => a.id === id
-  )
-  
-  const errorPopperRef = useRef(null)
+  const errorPopperRef = useRef(null);
+  const currentAnswer = answers.find((a) => a.id === id);
+  if (!currentAnswer) {
+    return null;
+  }
+  const { editedAnswer, originalAnswer, editable, error, isNew } =
+    currentAnswer;
 
   return (
     <Paper elevation={4} sx={{ p: 1, width: '100%' }}>
       <SimplePopper
         anchorRef={errorPopperRef}
-        message={error}
+        message={error ?? null}
         placement={'top'}
       />
       <Grid spacing={2} ref={errorPopperRef} container direction="column">
@@ -141,5 +143,5 @@ export const AnswerDisplayComponent: FC<{ id: number }> = ({ id }) => {
         </Grid>
       </Grid>
     </Paper>
-  )
-}
+  );
+};

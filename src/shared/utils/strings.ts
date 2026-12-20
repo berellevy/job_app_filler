@@ -1,5 +1,5 @@
-import { lowerCase, startCase, upperFirst } from "lodash"
+import { startCase, upperFirst } from 'lodash';
 
 export const sentenceCase = (str: string): string => {
-  return upperFirst(startCase(str).toLowerCase())
-}
+  return upperFirst(startCase(str).toLowerCase());
+};

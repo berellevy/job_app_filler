@@ -5,41 +5,45 @@ import {
   IconButton,
   Tooltip,
   Typography,
-} from '@mui/material'
-import React, { FC } from 'react'
+} from '@mui/material';
+import React, { FC } from 'react';
 
-import { useAppContext } from '../../../AppContext'
-import { DeleteIcon, UploadFileIcon } from '@src/shared/utils/icons'
-import { VisuallyHiddenInput } from '../../../components/VisuallyHiddenInput'
+import { useAppContext } from '../../../AppContext';
+import { DeleteIcon, UploadFileIcon } from '@src/shared/utils/icons';
+import { VisuallyHiddenInput } from '../../../components/VisuallyHiddenInput';
 import {
   downloadFile,
   fileToLocalStorage,
   LocalStorageFile,
   localStorageToFile,
-} from '@src/shared/utils/file'
-import InsertDriveFile from '@mui/icons-material/InsertDriveFile'
+} from '@src/shared/utils/file';
+import InsertDriveFile from '@mui/icons-material/InsertDriveFile';
 
 export const AnswerValueSingleFileUpload: FC<{ id: number }> = ({ id }) => {
   const {
     editableAnswerState: { setEditable, setEditedValue, answers },
-  } = useAppContext()
+  } = useAppContext();
 
-  const { editedAnswer } = answers.find((a) => a.id === id)
+  const currentAnswer = answers.find((a) => a.id === id);
+  if (!currentAnswer) {
+    return null;
+  }
+  const { editedAnswer } = currentAnswer;
 
   const deleteAnswerValue = () => {
-    setEditedValue(id, '')
-    setEditable(id, true)
-  }
+    setEditedValue(id, '');
+    setEditable(id, true);
+  };
 
   const handleUpload = async (fileList: FileList) => {
-    const localStorageFile = await fileToLocalStorage(fileList[0])
-    setEditable(id, true)
-    setEditedValue(id, localStorageFile)
-  }
+    const localStorageFile = await fileToLocalStorage(fileList[0]);
+    setEditable(id, true);
+    setEditedValue(id, localStorageFile);
+  };
 
   const handleDownload = (file: LocalStorageFile) => {
-    downloadFile(localStorageToFile(file))
-  }
+    downloadFile(localStorageToFile(file));
+  };
 
   return (
     <>
@@ -72,11 +76,15 @@ export const AnswerValueSingleFileUpload: FC<{ id: number }> = ({ id }) => {
             Upload files
             <VisuallyHiddenInput
               type="file"
-              onChange={(event) => handleUpload(event.target.files)}
+              onChange={(event) => {
+                if (event.target.files) {
+                  void handleUpload(event.target.files);
+                }
+              }}
             />
           </Button>
         )}
       </Box>
     </>
-  )
-}
+  );
+};

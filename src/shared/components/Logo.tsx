@@ -1,19 +1,17 @@
-import { Avatar, Box, Paper, Typography } from '@mui/material'
-import React, { FC } from 'react'
-import { theme } from '../utils/react'
+import { Avatar, Box, Paper, Typography } from '@mui/material';
+import React, { FC } from 'react';
+import { theme } from '../utils/react';
 
-const variant = 'body2'
+const variant = 'body2';
 
 const sizes = {
-  small: "1.25rem",
-  medium: "1.5rem",
-  large: "2.25rem"
-} as const 
-type Size = keyof typeof sizes
+  small: '1.25rem',
+  medium: '1.5rem',
+  large: '2.25rem',
+} as const;
+type Size = keyof typeof sizes;
 
-const Logo: FC<{size?: Size}> = ({size = "small"}) => {
-
-
+const Logo: FC<{ size?: Size }> = ({ size = 'small' }) => {
   return (
     <Box>
       <Paper elevation={6} sx={{ borderRadius: '50%' }}>
@@ -49,7 +47,7 @@ const Logo: FC<{size?: Size}> = ({size = "small"}) => {
         </Avatar>
       </Paper>
     </Box>
-  )
-}
+  );
+};
 
-export default Logo
+export default Logo;

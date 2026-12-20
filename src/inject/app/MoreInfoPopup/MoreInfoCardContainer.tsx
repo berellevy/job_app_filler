@@ -1,24 +1,14 @@
-import {
-  Avatar,
-  Box,
-  Breadcrumbs,
-  Card,
-  CardContent,
-  Chip,
-  Stack,
-  Tooltip,
-  Typography,
-} from '@mui/material'
-import React, { FC } from 'react'
+import { Box, Card, CardContent, Stack, Typography } from '@mui/material';
+import React, { FC } from 'react';
 
-import { useAppContext } from '../AppContext'
-import { MoreInfoHeader } from './MoreInfoHeader'
-import { FieldNotice, Item } from './components'
-import { AnswersSection } from './AnswerSection'
-import { FieldInfo } from './FieldInfo'
+import { useAppContext } from '../AppContext';
+import { MoreInfoHeader } from './MoreInfoHeader';
+import { FieldNotice, Item } from './components';
+import { AnswersSection } from './AnswerSection';
+import { FieldInfo } from './FieldInfo';
 
 const MoreInfoCardContainer: FC = () => {
-  const { currentValue, fieldNotice } = useAppContext()
+  const { currentValue, fieldNotice } = useAppContext();
 
   return (
     <Card>
@@ -53,7 +43,7 @@ const MoreInfoCardContainer: FC = () => {
         </Box>
       </CardContent>
     </Card>
-  )
-}
+  );
+};
 
-export default MoreInfoCardContainer
+export default MoreInfoCardContainer;

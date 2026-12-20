@@ -1,7 +1,7 @@
-import { AppBar, Toolbar, Box, Typography } from '@mui/material'
-import React, { FC, ReactNode } from 'react'
-import Logo from './Logo'
-import { teal } from '@mui/material/colors'
+import { AppBar, Toolbar, Box, Typography } from '@mui/material';
+import React, { FC, ReactNode } from 'react';
+import Logo from './Logo';
+import { teal } from '@mui/material/colors';
 
 export const LogoTitleBar: FC<{ children: ReactNode }> = ({ children }) => {
   return (
@@ -20,5 +20,5 @@ export const LogoTitleBar: FC<{ children: ReactNode }> = ({ children }) => {
         </Typography>
       </Toolbar>
     </AppBar>
-  )
-}
+  );
+};

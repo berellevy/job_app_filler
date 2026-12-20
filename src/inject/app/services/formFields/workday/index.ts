@@ -1,14 +1,14 @@
-import { getElement } from '@src/shared/utils/getElements'
-import { BooleanCheckbox } from './BooleanCheckbox'
-import { BooleanRadio } from './BooleanRadio'
-import { CheckboxesSingle } from './CheckboxesSingle'
-import { MonthYear, MonthDayYear, Year } from './Dates'
-import { Dropdown } from './Dropdown'
-import { DropdownSearchable } from './DropdownSearchable'
-import { FileMulti } from './FileMulti'
-import { Password } from './Password'
-import { TextArea } from './TextArea'
-import { TextInput } from './TextInput'
+import { getElement } from '@src/shared/utils/getElements';
+import { BooleanCheckbox } from './BooleanCheckbox';
+import { BooleanRadio } from './BooleanRadio';
+import { CheckboxesSingle } from './CheckboxesSingle';
+import { MonthYear, MonthDayYear, Year } from './Dates';
+import { Dropdown } from './Dropdown';
+import { DropdownSearchable } from './DropdownSearchable';
+import { FileMulti } from './FileMulti';
+import { Password } from './Password';
+import { TextArea } from './TextArea';
+import { TextInput } from './TextInput';
 
 const inputs = [
   TextInput,
@@ -23,12 +23,12 @@ const inputs = [
   BooleanRadio,
   CheckboxesSingle,
   FileMulti,
-]
+];
 
 export const RegisterInputs = async (node: Node = document) => {
-  const searchPageXpath = ".//div[@data-automation-id='jobSearch']"
+  const searchPageXpath = ".//div[@data-automation-id='jobSearch']";
   if (getElement(document, searchPageXpath)) {
-    return
+    return;
   }
-  Promise.all(inputs.map((i) => i.autoDiscover(node)))
-}
+  Promise.all(inputs.map((i) => i.autoDiscover(node)));
+};
