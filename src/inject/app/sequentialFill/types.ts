@@ -12,6 +12,9 @@ export type FillableField = {
   id: string
   element: HTMLElement
   label: string
+  stableKey?: string
+  section?: string
+  labelElement?: HTMLElement | null
   fill: () => Promise<void>
   getAnswerCount: () => Promise<number>
   isCurrentlyFilled: () => Promise<boolean>

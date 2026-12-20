@@ -1,5 +1,5 @@
 import { sleep } from '@src/shared/utils/async'
-import { createAdapterFieldSource, resolveSiteAdapter } from './adapters'
+import { createAdapterFieldSource, resolveSiteAdapter, SiteFormAdapter } from './adapters'
 import { FieldStatusBadges } from './badges'
 import { collectRegisteredFillableFields } from './fieldRegistry'
 import { loadFillSettings, saveFillSettings } from './fillSettings'
@@ -9,19 +9,150 @@ import { SequentialFillEngine } from './sequentialFillEngine'
 import { DEFAULT_FILL_SETTINGS, FillSettings } from './types'
 
 let started = false
+let initializing = false
 let engine: SequentialFillEngine | null = null
 let hud: FillHud | null = null
 let badges: FieldStatusBadges | null = null
 let detachShortcut: (() => void) | null = null
 let settings: FillSettings = { ...DEFAULT_FILL_SETTINGS }
+let appearanceObserver: MutationObserver | null = null
+let lastHref = ''
+let restoreHistory: (() => void) | null = null
 
 function syncBadgeElements(): void {
   badges?.setFieldElements(
     collectRegisteredFillableFields().map((field) => ({
       id: field.id,
       element: field.element,
+      labelElement: field.labelElement ?? null,
     }))
   )
+}
+
+function hasApplicationForm(adapter: SiteFormAdapter): boolean {
+  return adapter.isApplicationPage() || adapter.collect().length > 0
+}
+
+function resetRunUi(): void {
+  engine?.stop()
+  badges?.clear()
+}
+
+async function initializeRuntime(adapter: SiteFormAdapter): Promise<void> {
+  if (engine || initializing) {
+    return
+  }
+  initializing = true
+  try {
+    settings = await loadFillSettings()
+    engine = new SequentialFillEngine(createAdapterFieldSource(adapter))
+    badges = new FieldStatusBadges()
+    hud = new FillHud({
+      engine,
+      getSettings: () => settings,
+      onToggleAutoStart: async (enabled) => {
+        settings = await saveFillSettings({ autoStartOnPageLoad: enabled })
+      },
+      onStopCleanup: () => {
+        badges?.clear()
+      },
+    })
+
+    engine.subscribe((state) => {
+      if (state.runStatus === 'idle') {
+        badges?.clear()
+        return
+      }
+      syncBadgeElements()
+      badges?.render(state)
+    })
+
+    hud.mount()
+    detachShortcut = attachFillShortcutListener(engine, () => engine?.getState().runStatus ?? 'idle')
+
+    if (settings.autoStartOnPageLoad) {
+      await sleep(400)
+      await engine.start()
+    }
+  } finally {
+    initializing = false
+  }
+}
+
+function watchForApplicationForm(adapter: SiteFormAdapter): void {
+  if (appearanceObserver || !document.body) {
+    return
+  }
+  appearanceObserver = new MutationObserver(() => {
+    void (async () => {
+      await adapter.discover()
+      if (hasApplicationForm(adapter)) {
+        appearanceObserver?.disconnect()
+        appearanceObserver = null
+        if (engine) {
+          hud?.mount()
+          return
+        }
+        await initializeRuntime(adapter)
+      }
+    })()
+  })
+  appearanceObserver.observe(document.body, {
+    childList: true,
+    subtree: true,
+  })
+}
+
+function currentHref(): string {
+  return `${window.location.pathname}${window.location.search}${window.location.hash}`
+}
+
+async function handleRouteChange(adapter: SiteFormAdapter): Promise<void> {
+  const href = currentHref()
+  if (href === lastHref) {
+    return
+  }
+  lastHref = href
+  resetRunUi()
+  await sleep(150)
+  await adapter.discover()
+  if (!hasApplicationForm(adapter)) {
+    hud?.unmount()
+    watchForApplicationForm(adapter)
+    return
+  }
+  if (!engine) {
+    await initializeRuntime(adapter)
+    return
+  }
+  hud?.mount()
+}
+
+function installRouteWatchers(adapter: SiteFormAdapter): void {
+  lastHref = currentHref()
+  const onPopState = () => {
+    void handleRouteChange(adapter)
+  }
+  window.addEventListener('popstate', onPopState)
+
+  const originalPushState = history.pushState.bind(history)
+  const originalReplaceState = history.replaceState.bind(history)
+  history.pushState = ((...args: Parameters<History['pushState']>) => {
+    const result = originalPushState(...args)
+    void handleRouteChange(adapter)
+    return result
+  }) as History['pushState']
+  history.replaceState = ((...args: Parameters<History['replaceState']>) => {
+    const result = originalReplaceState(...args)
+    void handleRouteChange(adapter)
+    return result
+  }) as History['replaceState']
+
+  restoreHistory = () => {
+    window.removeEventListener('popstate', onPopState)
+    history.pushState = originalPushState
+    history.replaceState = originalReplaceState
+  }
 }
 
 export async function startSequentialFill(): Promise<void> {
@@ -37,47 +168,22 @@ export async function startSequentialFill(): Promise<void> {
   started = true
   await sleep(250)
   await adapter.discover()
+  installRouteWatchers(adapter)
+  window.addEventListener('pagehide', stopSequentialFill)
 
-  if (!adapter.isApplicationPage() && adapter.collect().length === 0) {
-    started = false
+  if (!hasApplicationForm(adapter)) {
+    watchForApplicationForm(adapter)
     return
   }
 
-  settings = await loadFillSettings()
-  engine = new SequentialFillEngine(createAdapterFieldSource(adapter))
-  badges = new FieldStatusBadges()
-  hud = new FillHud({
-    engine,
-    getSettings: () => settings,
-    onToggleAutoStart: async (enabled) => {
-      settings = await saveFillSettings({ autoStartOnPageLoad: enabled })
-    },
-    onStopCleanup: () => {
-      badges?.clear()
-    },
-  })
-
-  engine.subscribe((state) => {
-    if (state.runStatus === 'idle') {
-      badges?.clear()
-      return
-    }
-    syncBadgeElements()
-    badges?.render(state)
-  })
-
-  hud.mount()
-  detachShortcut = attachFillShortcutListener(engine, () => engine?.getState().runStatus ?? 'idle')
-
-  window.addEventListener('pagehide', stopSequentialFill)
-
-  if (settings.autoStartOnPageLoad) {
-    await sleep(400)
-    await engine.start()
-  }
+  await initializeRuntime(adapter)
 }
 
 export function stopSequentialFill(): void {
+  appearanceObserver?.disconnect()
+  appearanceObserver = null
+  restoreHistory?.()
+  restoreHistory = null
   engine?.stop()
   badges?.clear()
   hud?.unmount()
@@ -88,6 +194,7 @@ export function stopSequentialFill(): void {
   badges = null
   detachShortcut = null
   started = false
+  initializing = false
   window.removeEventListener('pagehide', stopSequentialFill)
 }
 

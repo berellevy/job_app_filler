@@ -16,6 +16,15 @@ describe('sortFieldsTopToBottom', () => {
     expect(ordered).toEqual(['top-left', 'top-right', 'bottom'])
   })
 
+  it('treats fields within 8px of the same top as one left-to-right row', () => {
+    const phone = new FakeField({ id: 'phone', top: 16, left: 180 })
+    const country = new FakeField({ id: 'country', top: 10, left: 0 })
+    const nextRow = new FakeField({ id: 'next-row', top: 40, left: 0 })
+
+    const ordered = sortFieldsTopToBottom([phone, nextRow, country]).map((field) => field.id)
+    expect(ordered).toEqual(['country', 'phone', 'next-row'])
+  })
+
   it('falls back to DOM order when geometry is identical', () => {
     const first = new FakeField({ id: 'first', top: 0, left: 0 })
     const second = new FakeField({ id: 'second', top: 0, left: 0 })

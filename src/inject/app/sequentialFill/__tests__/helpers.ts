@@ -8,6 +8,8 @@ export type FakeFieldOptions = {
   answers?: unknown[]
   fillImpl?: (field: FakeField) => Promise<void> | void
   error?: string | null
+  stableKey?: string
+  section?: string
 }
 
 export class FakeField implements FillableField {
@@ -17,6 +19,8 @@ export class FakeField implements FillableField {
   answers: unknown[]
   value: unknown = ''
   error: string | null
+  stableKey?: string
+  section?: string
   fillCalls = 0
   private readonly fillImpl?: (field: FakeField) => Promise<void> | void
 
@@ -25,6 +29,8 @@ export class FakeField implements FillableField {
     this.label = options.label ?? options.id
     this.answers = options.answers ?? ['saved']
     this.error = options.error ?? null
+    this.stableKey = options.stableKey
+    this.section = options.section
     this.fillImpl = options.fillImpl
     this.element = document.createElement('div')
     this.element.setAttribute('data-field-id', this.id)

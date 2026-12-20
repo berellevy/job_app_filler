@@ -5,6 +5,8 @@ export type RegistrableFormField = {
   element: HTMLElement
   fieldName?: string
   fieldType: string
+  section?: string
+  labelElement?: HTMLElement | null
   error: string | null
   fill: () => Promise<void>
   answer: () => Promise<Array<{ answer: unknown }>>
@@ -26,14 +28,57 @@ export function clearFormFieldRegistry(): void {
   registeredFields.clear()
 }
 
-function isVisible(element: HTMLElement): boolean {
-  return element.getBoundingClientRect().height > 0
+function normalizeKeyPart(value: string | null | undefined): string {
+  return (value || '').replace(/\s+/g, ' ').trim().toLowerCase()
+}
+
+export function buildStableFieldKey(field: {
+  element: HTMLElement
+  fieldName?: string
+  label?: string
+  section?: string
+}): string {
+  const input = field.element.querySelector<HTMLInputElement | HTMLTextAreaElement | HTMLSelectElement>(
+    'input, textarea, select'
+  )
+  const inputId = input?.id || field.element.id || ''
+  const inputName = input?.getAttribute('name') || field.element.getAttribute('name') || ''
+  const label = normalizeKeyPart(field.fieldName || field.label)
+  const section = normalizeKeyPart(field.section)
+  return [inputId, inputName, label, section].join('|')
+}
+
+function isStyleHidden(element: HTMLElement): boolean {
+  let current: HTMLElement | null = element
+  while (current) {
+    const style = window.getComputedStyle(current)
+    if (
+      style.display === 'none' ||
+      style.visibility === 'hidden' ||
+      style.opacity === '0'
+    ) {
+      return true
+    }
+    current = current.parentElement
+  }
+  return false
+}
+
+export function isFieldVisible(element: HTMLElement): boolean {
+  if (!element.isConnected) {
+    return false
+  }
+  const rect = element.getBoundingClientRect()
+  if (rect.height <= 0 || rect.width <= 0) {
+    return false
+  }
+  return !isStyleHidden(element)
 }
 
 export function getRegisteredFormFields(): RegistrableFormField[] {
   const live: RegistrableFormField[] = []
   for (const [uuid, field] of registeredFields) {
-    if (!field.element || !document.contains(field.element)) {
+    if (!field.element || !field.element.isConnected) {
       registeredFields.delete(uuid)
       continue
     }
@@ -53,10 +98,19 @@ function isDisabledField(element: HTMLElement): boolean {
 }
 
 export function toFillableField(field: RegistrableFormField): FillableField {
+  const label = (field.fieldName || field.fieldType || 'Field').trim()
   return {
     id: field.uuid,
     element: field.element,
-    label: (field.fieldName || field.fieldType || 'Field').trim(),
+    label,
+    section: field.section || '',
+    labelElement: field.labelElement ?? null,
+    stableKey: buildStableFieldKey({
+      element: field.element,
+      fieldName: field.fieldName,
+      label,
+      section: field.section,
+    }),
     fill: () => field.fill(),
     getAnswerCount: async () => {
       const answers = await field.answer()
@@ -89,6 +143,6 @@ export function toFillableField(field: RegistrableFormField): FillableField {
 
 export function collectRegisteredFillableFields(): FillableField[] {
   return getRegisteredFormFields()
-    .filter((field) => isVisible(field.element) && !isDisabledField(field.element))
+    .filter((field) => isFieldVisible(field.element) && !isDisabledField(field.element))
     .map(toFillableField)
 }

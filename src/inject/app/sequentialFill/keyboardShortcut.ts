@@ -3,22 +3,6 @@ import { RunStatus } from './types'
 
 export const FILL_SHORTCUT_LABEL = 'Alt+Shift+F'
 
-const TYPING_TAGS = new Set(['INPUT', 'TEXTAREA', 'SELECT'])
-
-export function isTypingTarget(target: EventTarget | null): boolean {
-  if (!(target instanceof HTMLElement)) {
-    return false
-  }
-  if (target.isContentEditable) {
-    return true
-  }
-  if (TYPING_TAGS.has(target.tagName)) {
-    return true
-  }
-  const editable = target.closest('[contenteditable="true"], input, textarea, select')
-  return Boolean(editable)
-}
-
 export function isFillShortcutEvent(event: KeyboardEvent): boolean {
   if (event.defaultPrevented || event.repeat) {
     return false
@@ -62,7 +46,7 @@ export function attachFillShortcutListener(
   getStatus: () => RunStatus
 ): () => void {
   const onKeyDown = (event: KeyboardEvent) => {
-    if (!isFillShortcutEvent(event) || isTypingTarget(event.target)) {
+    if (!isFillShortcutEvent(event)) {
       return
     }
     event.preventDefault()

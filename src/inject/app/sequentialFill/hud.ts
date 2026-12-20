@@ -1,3 +1,10 @@
+import {
+  clampHudPosition,
+  defaultHudPosition,
+  HudPosition,
+  loadHudPosition,
+  saveHudPosition,
+} from './hudPosition'
 import { FILL_SHORTCUT_LABEL } from './keyboardShortcut'
 import { SequentialFillEngine } from './sequentialFillEngine'
 import { EngineState, FillSettings } from './types'
@@ -8,8 +15,6 @@ const HUD_STYLE = `
   :host {
     all: initial;
     position: fixed;
-    right: 16px;
-    bottom: 16px;
     z-index: 2147483646;
     font-family: system-ui, -apple-system, Segoe UI, sans-serif;
   }
@@ -32,6 +37,13 @@ const HUD_STYLE = `
     justify-content: space-between;
     gap: 8px;
   }
+  .header {
+    cursor: grab;
+    user-select: none;
+  }
+  .header.dragging {
+    cursor: grabbing;
+  }
   .title {
     font-size: 12px;
     font-weight: 700;
@@ -41,7 +53,7 @@ const HUD_STYLE = `
     font-size: 11px;
     color: #93c5fd;
   }
-  .meta, .current, .counts {
+  .counts, .current {
     margin-top: 6px;
     font-size: 11px;
     color: #cbd5e1;
@@ -76,6 +88,10 @@ const HUD_STYLE = `
   }
   button.primary { background: #2563eb; }
   button.primary:hover { background: #1d4ed8; }
+  button:focus-visible, input:focus-visible {
+    outline: 2px solid #93c5fd;
+    outline-offset: 2px;
+  }
   .toggle {
     display: flex;
     align-items: center;
@@ -88,6 +104,9 @@ const HUD_STYLE = `
     padding: 4px 6px;
     min-width: 24px;
   }
+  .body[hidden] {
+    display: none;
+  }
 `
 
 export type FillHudOptions = {
@@ -97,17 +116,39 @@ export type FillHudOptions = {
   onStopCleanup?: () => void
 }
 
+type HudNodes = {
+  panel: HTMLDivElement
+  header: HTMLDivElement
+  collapse: HTMLButtonElement
+  body: HTMLDivElement
+  status: HTMLDivElement
+  counts: HTMLDivElement
+  current: HTMLDivElement
+  fill: HTMLButtonElement
+  pause: HTMLButtonElement
+  step: HTMLButtonElement
+  skip: HTMLButtonElement
+  stop: HTMLButtonElement
+  autoStart: HTMLInputElement
+}
+
 export class FillHud {
   private readonly options: FillHudOptions
   private host: HTMLElement | null = null
   private shadow: ShadowRoot | null = null
+  private nodes: HudNodes | null = null
   private collapsed = false
   private unsubscribe: (() => void) | null = null
   private latestState: EngineState
+  private position: HudPosition | null = null
+  private dragOffset: { x: number; y: number } | null = null
 
   constructor(options: FillHudOptions) {
     this.options = options
     this.latestState = options.engine.getState()
+    this.onPointerMove = this.onPointerMove.bind(this)
+    this.onPointerUp = this.onPointerUp.bind(this)
+    this.onResize = this.onResize.bind(this)
   }
 
   mount(): void {
@@ -124,125 +165,156 @@ export class FillHud {
     document.documentElement.appendChild(host)
     this.host = host
     this.shadow = shadow
+    this.nodes = this.buildPanel()
     this.unsubscribe = this.options.engine.subscribe((state) => {
       this.latestState = state
-      this.render()
+      this.update()
     })
-    this.render()
+    this.update()
+    this.applyStoredPosition()
+    window.addEventListener('resize', this.onResize)
   }
 
   unmount(): void {
     this.unsubscribe?.()
     this.unsubscribe = null
+    window.removeEventListener('resize', this.onResize)
+    window.removeEventListener('pointermove', this.onPointerMove)
+    window.removeEventListener('pointerup', this.onPointerUp)
     this.host?.remove()
     this.host = null
     this.shadow = null
+    this.nodes = null
   }
 
-  private render(): void {
+  private buildPanel(): HudNodes {
     if (!this.shadow) {
-      return
+      throw new Error('HUD shadow root is not mounted')
     }
-    const existing = this.shadow.querySelector('.panel')
-    existing?.remove()
 
-    const state = this.latestState
-    const settings = this.options.getSettings()
     const panel = document.createElement('div')
-    panel.className = this.collapsed ? 'panel collapsed' : 'panel'
+    panel.className = 'panel'
 
     const header = document.createElement('div')
-    header.className = 'row'
+    header.className = 'row header'
+    header.setAttribute('aria-label', 'Drag Job App Filler HUD')
     const title = document.createElement('div')
     title.className = 'title'
     title.textContent = 'Job App Filler'
     const collapse = document.createElement('button')
     collapse.className = 'icon-btn'
     collapse.type = 'button'
-    collapse.title = this.collapsed ? 'Expand HUD' : 'Minimize HUD'
-    collapse.textContent = this.collapsed ? '▢' : '—'
-    collapse.addEventListener('click', () => {
+    collapse.addEventListener('click', (event) => {
+      event.stopPropagation()
       this.collapsed = !this.collapsed
-      this.render()
+      this.update()
     })
     header.append(title, collapse)
-    panel.append(header)
+    header.addEventListener('pointerdown', (event) => this.onPointerDown(event))
 
-    if (!this.collapsed) {
-      const status = document.createElement('div')
-      status.className = 'status'
-      status.textContent = this.statusLabel(state)
-      panel.append(status)
+    const body = document.createElement('div')
+    body.className = 'body'
 
-      const counts = document.createElement('div')
-      counts.className = 'counts'
-      counts.textContent = `${state.counts.filled} / ${state.totalCount} filled · ${state.counts.skipped} skipped · ${state.counts.unmatched} unmatched · ${state.counts.error} error`
-      panel.append(counts)
+    const status = document.createElement('div')
+    status.className = 'status'
+    status.setAttribute('role', 'status')
+    status.setAttribute('aria-live', 'polite')
 
-      const current = document.createElement('div')
-      current.className = 'current'
-      current.textContent = state.currentFieldLabel
-        ? `Current: ${state.currentFieldLabel}`
-        : state.runStatus === 'done'
-          ? 'All fillable fields processed'
-          : 'Current: —'
-      panel.append(current)
+    const counts = document.createElement('div')
+    counts.className = 'counts'
+    counts.setAttribute('role', 'status')
+    counts.setAttribute('aria-live', 'polite')
 
-      const controls = document.createElement('div')
-      controls.className = 'controls'
-      controls.append(
-        this.button('Fill', () => this.options.engine.start(), {
-          primary: true,
-          disabled: state.runStatus === 'running' || state.runStatus === 'paused',
-          title: `Fill (${FILL_SHORTCUT_LABEL})`,
-        }),
-        this.button(
-          state.runStatus === 'paused' ? 'Resume' : 'Pause',
-          () => {
-            if (state.runStatus === 'paused') {
-              this.options.engine.resume()
-            } else {
-              this.options.engine.pause()
-            }
-          },
-          {
-            disabled: state.runStatus !== 'running' && state.runStatus !== 'paused',
-            title: state.runStatus === 'paused' ? 'Resume fill' : 'Pause fill',
-          }
-        ),
-        this.button('Step', () => this.options.engine.step(), {
-          disabled: state.runStatus === 'running',
-          title: 'Fill one field and pause',
-        }),
-        this.button('Skip', () => this.options.engine.skip(), {
-          disabled: state.runStatus !== 'running' && state.runStatus !== 'paused',
-          title: 'Skip the next queued field',
-        }),
-        this.button('Stop', () => {
-          this.options.engine.stop()
-          this.options.onStopCleanup?.()
-        }, {
-          disabled: state.runStatus === 'idle',
-          title: 'Stop the current run',
-        })
-      )
-      panel.append(controls)
+    const current = document.createElement('div')
+    current.className = 'current'
 
-      const toggle = document.createElement('label')
-      toggle.className = 'toggle'
-      const checkbox = document.createElement('input')
-      checkbox.type = 'checkbox'
-      checkbox.checked = settings.autoStartOnPageLoad
-      checkbox.addEventListener('change', () => {
-        void this.options.onToggleAutoStart(checkbox.checked)
-      })
-      const toggleText = document.createElement('span')
-      toggleText.textContent = 'Auto-start on page load'
-      toggle.append(checkbox, toggleText)
-      panel.append(toggle)
-    }
+    const controls = document.createElement('div')
+    controls.className = 'controls'
+    const fill = this.button('Fill', `Fill (${FILL_SHORTCUT_LABEL})`, () => this.options.engine.start(), true)
+    const pause = this.button('Pause', 'Pause fill', () => {
+      if (this.latestState.runStatus === 'paused') {
+        this.options.engine.resume()
+      } else {
+        this.options.engine.pause()
+      }
+    })
+    const step = this.button('Step', 'Fill one field and pause', () => this.options.engine.step())
+    const skip = this.button('Skip next', 'Skip next queued field', () => this.options.engine.skip())
+    const stop = this.button('Stop', 'Stop the current run', () => {
+      this.options.engine.stop()
+      this.options.onStopCleanup?.()
+    })
+    controls.append(fill, pause, step, skip, stop)
 
+    const toggle = document.createElement('label')
+    toggle.className = 'toggle'
+    const autoStart = document.createElement('input')
+    autoStart.type = 'checkbox'
+    autoStart.setAttribute('aria-label', 'Auto-start on page load')
+    autoStart.addEventListener('change', () => {
+      void this.options.onToggleAutoStart(autoStart.checked)
+    })
+    const toggleText = document.createElement('span')
+    toggleText.textContent = 'Auto-start on page load'
+    toggle.append(autoStart, toggleText)
+
+    body.append(status, counts, current, controls, toggle)
+    panel.append(header, body)
     this.shadow.append(panel)
+
+    return {
+      panel,
+      header,
+      collapse,
+      body,
+      status,
+      counts,
+      current,
+      fill,
+      pause,
+      step,
+      skip,
+      stop,
+      autoStart,
+    }
+  }
+
+  private update(): void {
+    if (!this.nodes || !this.host) {
+      return
+    }
+    const state = this.latestState
+    const settings = this.options.getSettings()
+    this.nodes.panel.className = this.collapsed ? 'panel collapsed' : 'panel'
+    this.nodes.body.hidden = this.collapsed
+    this.nodes.collapse.textContent = this.collapsed ? '▢' : '—'
+    this.nodes.collapse.title = this.collapsed ? 'Expand HUD' : 'Minimize HUD'
+    this.nodes.collapse.setAttribute(
+      'aria-label',
+      this.collapsed ? 'Expand HUD' : 'Minimize HUD'
+    )
+
+    this.nodes.status.textContent = this.statusLabel(state)
+    this.nodes.counts.textContent = `${state.counts.filled} / ${state.totalCount} filled · ${state.counts.skipped} skipped · ${state.counts.unmatched} unmatched · ${state.counts.error} error`
+    this.nodes.current.textContent = state.currentFieldLabel
+      ? `Current: ${state.currentFieldLabel}`
+      : state.runStatus === 'done'
+        ? 'All fillable fields processed'
+        : 'Current: —'
+
+    this.nodes.fill.disabled = state.runStatus === 'running' || state.runStatus === 'paused'
+    this.nodes.pause.disabled = state.runStatus !== 'running' && state.runStatus !== 'paused'
+    this.nodes.pause.textContent = state.runStatus === 'paused' ? 'Resume' : 'Pause'
+    this.nodes.pause.title = state.runStatus === 'paused' ? 'Resume fill' : 'Pause fill'
+    this.nodes.pause.setAttribute(
+      'aria-label',
+      state.runStatus === 'paused' ? 'Resume fill' : 'Pause fill'
+    )
+    this.nodes.step.disabled = state.runStatus === 'running'
+    this.nodes.skip.disabled = state.runStatus !== 'running' && state.runStatus !== 'paused'
+    this.nodes.stop.disabled = state.runStatus === 'idle'
+    this.nodes.autoStart.checked = settings.autoStartOnPageLoad
+    this.clampToViewport()
   }
 
   private statusLabel(state: EngineState): string {
@@ -260,22 +332,109 @@ export class FillHud {
 
   private button(
     label: string,
+    ariaLabel: string,
     onClick: () => void | Promise<void>,
-    options: { primary?: boolean; disabled?: boolean; title?: string } = {}
+    primary = false
   ): HTMLButtonElement {
     const button = document.createElement('button')
     button.type = 'button'
     button.textContent = label
-    if (options.primary) {
+    button.title = ariaLabel
+    button.setAttribute('aria-label', ariaLabel)
+    if (primary) {
       button.classList.add('primary')
-    }
-    button.disabled = Boolean(options.disabled)
-    if (options.title) {
-      button.title = options.title
     }
     button.addEventListener('click', () => {
       void onClick()
     })
     return button
+  }
+
+  private applyStoredPosition(): void {
+    if (!this.host) {
+      return
+    }
+    const size = this.hostSize()
+    const stored = loadHudPosition()
+    this.position = clampHudPosition(stored ?? defaultHudPosition(size), size)
+    this.applyPosition()
+  }
+
+  private hostSize(): { width: number; height: number } {
+    const rect = this.host?.getBoundingClientRect()
+    return {
+      width: rect?.width || 268,
+      height: rect?.height || 160,
+    }
+  }
+
+  private applyPosition(): void {
+    if (!this.host || !this.position) {
+      return
+    }
+    this.host.style.left = `${this.position.left}px`
+    this.host.style.top = `${this.position.top}px`
+    this.host.style.right = 'auto'
+    this.host.style.bottom = 'auto'
+  }
+
+  private clampToViewport(): void {
+    if (!this.position) {
+      return
+    }
+    this.position = clampHudPosition(this.position, this.hostSize())
+    this.applyPosition()
+  }
+
+  private onPointerDown(event: PointerEvent): void {
+    if (!this.host || event.button !== 0) {
+      return
+    }
+    const target = event.target as HTMLElement | null
+    if (target?.closest('button')) {
+      return
+    }
+    const rect = this.host.getBoundingClientRect()
+    this.dragOffset = {
+      x: event.clientX - rect.left,
+      y: event.clientY - rect.top,
+    }
+    this.nodes?.header.classList.add('dragging')
+    window.addEventListener('pointermove', this.onPointerMove)
+    window.addEventListener('pointerup', this.onPointerUp)
+  }
+
+  private onPointerMove(event: PointerEvent): void {
+    if (!this.dragOffset) {
+      return
+    }
+    this.position = clampHudPosition(
+      {
+        left: event.clientX - this.dragOffset.x,
+        top: event.clientY - this.dragOffset.y,
+      },
+      this.hostSize()
+    )
+    this.applyPosition()
+  }
+
+  private onPointerUp(): void {
+    if (!this.dragOffset) {
+      return
+    }
+    this.dragOffset = null
+    this.nodes?.header.classList.remove('dragging')
+    window.removeEventListener('pointermove', this.onPointerMove)
+    window.removeEventListener('pointerup', this.onPointerUp)
+    if (this.position) {
+      saveHudPosition(this.position)
+    }
+  }
+
+  private onResize(): void {
+    this.clampToViewport()
+    if (this.position) {
+      saveHudPosition(this.position)
+    }
   }
 }

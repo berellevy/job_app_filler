@@ -236,6 +236,122 @@ describe('SequentialFillEngine', () => {
     expect(continueClick).not.toHaveBeenCalled()
   })
 
+  it('restarts immediately after Stop without clobbering the new run', async () => {
+    let releaseFirst: (() => void) | undefined
+    const first = new FakeField({
+      id: 'first',
+      top: 0,
+      fillImpl: (field) =>
+        new Promise<void>((resolve) => {
+          releaseFirst = () => {
+            field.value = field.answers[0]
+            resolve()
+          }
+        }),
+    })
+    const second = new FakeField({ id: 'second', top: 40 })
+    const engine = createEngine(createMutableSource([first, second]))
+
+    const firstRun = engine.start()
+    await waitForStatus(engine, (state) => state.currentFieldId === 'first')
+    await vi.waitFor(() => {
+      expect(first.fillCalls).toBe(1)
+      expect(releaseFirst).toBeTypeOf('function')
+    })
+
+    engine.stop()
+    expect(engine.getState().runStatus).toBe('idle')
+    expect(engine.getState().currentFieldId).toBeNull()
+
+    first.fill = async () => {
+      first.fillCalls += 1
+      first.value = first.answers[0]
+    }
+    const secondRun = engine.start()
+    releaseFirst?.()
+    await firstRun
+    await secondRun
+
+    expect(engine.getState().runStatus).toBe('done')
+    expect(engine.getState().currentFieldId).toBeNull()
+    expect(second.fillCalls).toBe(1)
+    expect(engine.getState().counts.filled).toBe(2)
+  })
+
+  it('skips the next field while a run is in progress', async () => {
+    let releaseFirst: (() => void) | undefined
+    const first = new FakeField({
+      id: 'first',
+      top: 0,
+      fillImpl: (field) =>
+        new Promise<void>((resolve) => {
+          releaseFirst = () => {
+            field.value = field.answers[0]
+            resolve()
+          }
+        }),
+    })
+    const second = new FakeField({ id: 'second', top: 30 })
+    const third = new FakeField({ id: 'third', top: 60 })
+    const engine = createEngine(createMutableSource([first, second, third]))
+
+    const started = engine.start()
+    await waitForStatus(engine, (state) => state.currentFieldId === 'first')
+    await vi.waitFor(() => {
+      expect(releaseFirst).toBeTypeOf('function')
+    })
+    engine.skip()
+    releaseFirst?.()
+    await started
+
+    expect(first.fillCalls).toBe(1)
+    expect(second.fillCalls).toBe(0)
+    expect(third.fillCalls).toBe(1)
+    expect(engine.getState().fields.find((field) => field.id === 'second')?.status).toBe(
+      'skipped'
+    )
+  })
+
+  it('does not refill a redrawn field that received a new uuid', async () => {
+    const original = new FakeField({
+      id: 'uuid-1',
+      label: 'Phone',
+      stableKey: 'phone||phone|',
+      top: 0,
+    })
+    const source = createMutableSource([original])
+    original.fill = async () => {
+      original.fillCalls += 1
+      original.value = original.answers[0]
+      const redrawn = new FakeField({
+        id: 'uuid-2',
+        label: 'Phone',
+        stableKey: 'phone||phone|',
+        top: 0,
+      })
+      source.fields = [redrawn]
+    }
+
+    const engine = createEngine(source)
+    await engine.start()
+
+    expect(original.fillCalls).toBe(1)
+    expect(source.fields[0].id).toBe('uuid-2')
+    expect((source.fields[0] as FakeField).fillCalls).toBe(0)
+  })
+
+  it('filters detached DOM fields out of the queue', async () => {
+    const live = new FakeField({ id: 'live', top: 0 })
+    const detached = new FakeField({ id: 'detached', top: 30 })
+    detached.element.remove()
+    const engine = createEngine(createMutableSource([live, detached]))
+    await engine.start()
+
+    expect(live.fillCalls).toBe(1)
+    expect(detached.fillCalls).toBe(0)
+    expect(engine.getState().fields.map((field) => field.id)).toEqual(['live'])
+  })
+
   it('records unmatched and error outcomes without flagging review', async () => {
     const unmatched = new FakeField({ id: 'unmatched', answers: [], top: 0 })
     const broken = new FakeField({

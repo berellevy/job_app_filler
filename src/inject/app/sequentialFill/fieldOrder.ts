@@ -26,8 +26,11 @@ function hasUsableRect(rect: DOMRect): boolean {
   return Number.isFinite(rect.top) && Number.isFinite(rect.left)
 }
 
+export const ROW_TOLERANCE_PX = 8
+
 /**
  * Sort fields strictly top-to-bottom using visual position, then left-to-right.
+ * Fields within ~8px of the same top are treated as one row and ordered left-to-right.
  * Falls back to DOM order when geometry is unavailable or identical.
  */
 export function compareFieldOrder(a: OrderableField, b: OrderableField): number {
@@ -37,7 +40,7 @@ export function compareFieldOrder(a: OrderableField, b: OrderableField): number 
   const usableB = hasUsableRect(rectB)
 
   if (usableA && usableB) {
-    if (rectA.top !== rectB.top) {
+    if (Math.abs(rectA.top - rectB.top) > ROW_TOLERANCE_PX) {
       return rectA.top - rectB.top
     }
     if (rectA.left !== rectB.left) {

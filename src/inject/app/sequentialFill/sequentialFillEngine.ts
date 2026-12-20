@@ -16,6 +16,8 @@ import {
 export type SequentialFillEngineOptions = {
   settleMs?: number
   lateFieldWaitMs?: number
+  lateFieldPollMs?: number
+  discoverDebounceMs?: number
   sleep?: (ms: number) => Promise<void>
   scrollFieldIntoView?: (element: HTMLElement) => Promise<void>
   observeMutations?: boolean
@@ -46,10 +48,20 @@ function countStatuses(fields: FieldRecord[]): FillCounts {
   return counts
 }
 
+function usableStableKey(field: FillableField): string | null {
+  const key = field.stableKey?.trim()
+  if (!key || key.replace(/\|/g, '').length === 0) {
+    return null
+  }
+  return key
+}
+
 export class SequentialFillEngine {
   private readonly source: FieldSource
   private readonly settleMs: number
   private readonly lateFieldWaitMs: number
+  private readonly lateFieldPollMs: number
+  private readonly discoverDebounceMs: number
   private readonly sleep: (ms: number) => Promise<void>
   private readonly scrollFieldIntoView: (element: HTMLElement) => Promise<void>
   private readonly observeMutations: boolean
@@ -60,6 +72,7 @@ export class SequentialFillEngine {
   private queue: string[] = []
   private processedIds = new Set<string>()
   private processedElements = new WeakSet<HTMLElement>()
+  private processedStableKeys = new Set<string>()
 
   private runStatus: RunStatus = 'idle'
   private currentFieldId: string | null = null
@@ -72,11 +85,15 @@ export class SequentialFillEngine {
   private resumeWaiters: Array<() => void> = []
   private mutationObserver: MutationObserver | null = null
   private pendingDiscover = false
+  private discoverTimer: ReturnType<typeof setTimeout> | null = null
+  private refreshInFlight: Promise<void> | null = null
 
   constructor(source: FieldSource, options: SequentialFillEngineOptions = {}) {
     this.source = source
     this.settleMs = options.settleMs ?? 180
-    this.lateFieldWaitMs = options.lateFieldWaitMs ?? 220
+    this.lateFieldWaitMs = options.lateFieldWaitMs ?? 550
+    this.lateFieldPollMs = options.lateFieldPollMs ?? 50
+    this.discoverDebounceMs = options.discoverDebounceMs ?? 80
     this.sleep = options.sleep ?? defaultSleep
     this.scrollFieldIntoView = options.scrollFieldIntoView ?? defaultScrollFieldIntoView
     this.observeMutations = options.observeMutations ?? true
@@ -170,17 +187,16 @@ export class SequentialFillEngine {
   }
 
   stop(): void {
-    if (this.runStatus === 'idle') {
-      this.resetRunState()
-      this.emit()
-      return
-    }
+    this.runToken += 1
     this.stopRequested = true
     this.pauseRequested = false
     this.skipRequested = false
+    this.clearDiscoverTimer()
     this.flushResumeWaiters()
+    this.clearFillingState()
     this.runStatus = 'idle'
     this.currentFieldId = null
+    this.disconnectObserver()
     this.emit()
   }
 
@@ -220,6 +236,10 @@ export class SequentialFillEngine {
   private async runLoop(token: number): Promise<void> {
     try {
       await this.refreshQueue()
+      if (!this.isActive(token)) {
+        this.finalizeInactiveRun(token)
+        return
+      }
       this.emit()
 
       while (this.isActive(token)) {
@@ -240,6 +260,9 @@ export class SequentialFillEngine {
         }
 
         await this.refreshQueue()
+        if (!this.isActive(token)) {
+          break
+        }
         const nextId = this.nextQueuedId()
         if (!nextId) {
           const foundLateField = await this.waitForLateFields(token)
@@ -261,21 +284,31 @@ export class SequentialFillEngine {
         this.currentFieldId = null
         this.disconnectObserver()
         this.emit()
+        return
       }
+
+      this.finalizeInactiveRun(token)
     } catch (error) {
       if (this.isActive(token)) {
         this.runStatus = 'done'
         this.currentFieldId = null
         this.disconnectObserver()
         this.emit()
+      } else {
+        this.finalizeInactiveRun(token)
       }
       console.error('Sequential fill run failed', error)
     }
   }
 
+  private finalizeInactiveRun(_token: number): void {
+    // stop() already bumps runToken and returns the engine to idle.
+    // A restarted run owns the new token, so a stale loop must not mutate state.
+  }
+
   private async processField(fieldId: string, token: number): Promise<void> {
     const field = this.fieldsById.get(fieldId)
-    if (!field || this.isProcessed(field)) {
+    if (!field || this.isProcessed(field) || !field.element.isConnected) {
       this.queue = this.queue.filter((id) => id !== fieldId)
       return
     }
@@ -295,13 +328,23 @@ export class SequentialFillEngine {
         return
       }
       const outcome = await classifyFillOutcome(field)
+      if (!this.isActive(token)) {
+        return
+      }
       this.updateRecord(fieldId, outcome.status, outcome.reason)
     } catch (error) {
+      if (!this.isActive(token)) {
+        return
+      }
       this.updateRecord(
         fieldId,
         'error',
         error instanceof Error ? error.message : 'Fill failed'
       )
+    }
+
+    if (!this.isActive(token)) {
+      return
     }
 
     this.markProcessed(field)
@@ -312,6 +355,9 @@ export class SequentialFillEngine {
 
   private async afterFieldProcessed(token: number): Promise<void> {
     await this.refreshQueue()
+    if (!this.isActive(token)) {
+      return
+    }
     this.emit()
     if (this.stepMode && this.isActive(token)) {
       this.stepMode = false
@@ -322,16 +368,42 @@ export class SequentialFillEngine {
   }
 
   private async waitForLateFields(token: number): Promise<boolean> {
-    await this.sleep(this.lateFieldWaitMs)
-    if (!this.isActive(token)) {
-      return false
+    if (this.lateFieldWaitMs <= 0) {
+      await this.refreshQueue()
+      return Boolean(this.nextQueuedId())
     }
-    await this.refreshQueue()
-    this.emit()
+
+    const deadline = Date.now() + this.lateFieldWaitMs
+    while (this.isActive(token) && Date.now() < deadline) {
+      const remaining = Math.max(0, deadline - Date.now())
+      await this.sleep(Math.min(this.lateFieldPollMs, remaining || this.lateFieldPollMs))
+      if (!this.isActive(token)) {
+        return false
+      }
+      await this.refreshQueue()
+      this.emit()
+      if (this.nextQueuedId()) {
+        return true
+      }
+    }
     return Boolean(this.nextQueuedId())
   }
 
   private async refreshQueue(): Promise<void> {
+    if (this.refreshInFlight) {
+      await this.refreshInFlight
+      return
+    }
+
+    this.refreshInFlight = this.refreshQueueNow()
+    try {
+      await this.refreshInFlight
+    } finally {
+      this.refreshInFlight = null
+    }
+  }
+
+  private async refreshQueueNow(): Promise<void> {
     this.pendingDiscover = false
     try {
       await this.source.discover()
@@ -339,7 +411,9 @@ export class SequentialFillEngine {
       console.error('Field discovery failed', error)
     }
 
-    const collected = this.source.collect()
+    const collected = this.source.collect().filter((field) => field.element?.isConnected)
+    const liveIds = new Set(collected.map((field) => field.id))
+
     for (const field of collected) {
       this.fieldsById.set(field.id, field)
       if (this.isProcessed(field) || this.records.has(field.id)) {
@@ -353,9 +427,20 @@ export class SequentialFillEngine {
       this.queue.push(field.id)
     }
 
+    for (const [id, record] of [...this.records.entries()]) {
+      const field = this.fieldsById.get(id)
+      if (record.status === 'queued' && (!field || !field.element.isConnected || !liveIds.has(id))) {
+        this.records.delete(id)
+        this.queue = this.queue.filter((queuedId) => queuedId !== id)
+      }
+    }
+
     const remaining = this.queue
       .map((id) => this.fieldsById.get(id))
-      .filter((field): field is FillableField => Boolean(field) && !this.isProcessed(field))
+      .filter(
+        (field): field is FillableField =>
+          Boolean(field) && field.element.isConnected && !this.isProcessed(field)
+      )
 
     this.queue = sortFieldsTopToBottom(remaining).map((field) => field.id)
   }
@@ -384,10 +469,18 @@ export class SequentialFillEngine {
   private markProcessed(field: FillableField): void {
     this.processedIds.add(field.id)
     this.processedElements.add(field.element)
+    const stableKey = usableStableKey(field)
+    if (stableKey) {
+      this.processedStableKeys.add(stableKey)
+    }
   }
 
   private isProcessed(field: FillableField): boolean {
-    return this.processedIds.has(field.id) || this.processedElements.has(field.element)
+    if (this.processedIds.has(field.id) || this.processedElements.has(field.element)) {
+      return true
+    }
+    const stableKey = usableStableKey(field)
+    return Boolean(stableKey && this.processedStableKeys.has(stableKey))
   }
 
   private updateRecord(fieldId: string, status: FieldFillStatus, reason?: string): void {
@@ -433,17 +526,29 @@ export class SequentialFillEngine {
     return token === this.runToken && !this.stopRequested
   }
 
+  private clearFillingState(): void {
+    if (!this.currentFieldId) {
+      return
+    }
+    const record = this.records.get(this.currentFieldId)
+    if (record?.status === 'filling') {
+      this.updateRecord(this.currentFieldId, 'queued')
+    }
+  }
+
   private resetRunState(): void {
     this.fieldsById.clear()
     this.records.clear()
     this.queue = []
     this.processedIds.clear()
     this.processedElements = new WeakSet<HTMLElement>()
+    this.processedStableKeys.clear()
     this.currentFieldId = null
     this.pauseRequested = false
     this.stopRequested = false
     this.skipRequested = false
     this.pendingDiscover = false
+    this.clearDiscoverTimer()
   }
 
   private connectObserver(): void {
@@ -453,6 +558,7 @@ export class SequentialFillEngine {
     this.disconnectObserver()
     this.mutationObserver = new MutationObserver(() => {
       this.pendingDiscover = true
+      this.scheduleDiscoverRefresh()
     })
     this.mutationObserver.observe(document.body, {
       childList: true,
@@ -462,9 +568,34 @@ export class SequentialFillEngine {
     })
   }
 
+  private scheduleDiscoverRefresh(): void {
+    if (this.discoverTimer != null) {
+      return
+    }
+    this.discoverTimer = setTimeout(() => {
+      this.discoverTimer = null
+      if (!this.pendingDiscover) {
+        return
+      }
+      if (this.runStatus !== 'running' && this.runStatus !== 'paused') {
+        this.pendingDiscover = false
+        return
+      }
+      void this.refreshQueue().then(() => this.emit())
+    }, this.discoverDebounceMs)
+  }
+
+  private clearDiscoverTimer(): void {
+    if (this.discoverTimer != null) {
+      clearTimeout(this.discoverTimer)
+      this.discoverTimer = null
+    }
+  }
+
   private disconnectObserver(): void {
     this.mutationObserver?.disconnect()
     this.mutationObserver = null
+    this.clearDiscoverTimer()
   }
 
   private emit(): void {
