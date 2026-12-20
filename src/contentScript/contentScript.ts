@@ -7,6 +7,7 @@ import { SavedAnswer } from './utils/storage/DataStoreTypes';
 import { migrateEducation } from './utils/storage/migrateEducationSectionNames';
 import { detectSupportedSite } from '@src/shared/utils/siteDetection';
 import { readPageStatus, writePageStatus } from '@src/shared/ui/status';
+import { injectPageScript } from './injectPageScript';
 
 const server = new Server(process.env.CONTENT_SCRIPT_URL);
 server.register('addAnswer', async (newAnswer: Answer) => {
@@ -32,13 +33,7 @@ server.register('deleteAnswer', async (id: number) => {
 });
 
 function injectScript(filePath: string) {
-  const script = document.createElement('script');
-  script.src = chrome.runtime.getURL(filePath);
-  script.async = true;
-  script.onload = function () {
-    script.remove();
-  };
-  script.onerror = function () {
+  injectPageScript(filePath, () => {
     writePageStatus({
       active: false,
       supported: Boolean(detectSupportedSite()),
@@ -48,8 +43,7 @@ function injectScript(filePath: string) {
         'Job App Filler could not inject its page script. The site may be blocking extension scripts.',
       error: 'inject.js failed to load',
     });
-  };
-  (document.head || document.documentElement).appendChild(script);
+  });
 }
 
 chrome.runtime.onMessage.addListener((message, _sender, sendResponse) => {

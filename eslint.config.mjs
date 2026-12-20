@@ -14,6 +14,7 @@ export default [
       'docs/**',
       'webpack*.js',
       'release.js',
+      'scripts/**',
     ],
   },
   { files: ['**/*.{js,mjs,cjs,ts,jsx,tsx}'] },

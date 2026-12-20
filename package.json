@@ -5,7 +5,7 @@
   "main": "index.js",
   "scripts": {
     "start": "webpack --watch --progress --config webpack.dev.js",
-    "build": "webpack --config webpack.prod.js",
+    "build": "webpack --config webpack.prod.js && node scripts/assert-ascii-bundles.js",
     "build:watch": "webpack --watch --progress --config webpack.prod.js",
     "typecheck": "tsc --noEmit",
     "lint": "eslint .",
@@ -52,6 +52,7 @@
     "react": "^18.3.1",
     "react-dom": "^18.3.1",
     "style-loader": "^4.0.0",
+    "terser-webpack-plugin": "^5.6.1",
     "ts-loader": "^9.5.1",
     "typescript": "^5.5.2",
     "typescript-eslint": "^8.76.0",
