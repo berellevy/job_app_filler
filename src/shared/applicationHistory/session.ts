@@ -6,6 +6,7 @@ import {
 } from './fieldIdentity'
 import { buildRunId } from './keys'
 import { renderRunToMarkdown } from './renderMarkdown'
+import { redactIfSensitive } from './redact'
 import { computeAnswerStats } from './sanitize'
 import type {
   AnswerSource,
@@ -39,7 +40,12 @@ function toLoggedAnswer(
     questionLabel: normalizeQuestionLabel(detail.questionLabel),
     section: normalizeSection(detail.section ?? ''),
     fieldType: detail.fieldType ?? '',
-    filledValue: detail.filledValue,
+    filledValue: redactIfSensitive(
+      detail.fieldType ?? '',
+      null,
+      detail.filledValue,
+      detail.questionLabel
+    ),
     status: detail.status,
     answerSource: detail.answerSource ?? fallbackSource,
     timestamp: detail.timestamp ?? nowIso(),

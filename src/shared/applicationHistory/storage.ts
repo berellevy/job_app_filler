@@ -1,12 +1,16 @@
 import {
   APPLICATION_RUNS_STORAGE_KEY,
+  HISTORY_SCHEMA_VERSION,
   JOB_POSTINGS_STORAGE_KEY,
 } from './constants'
+import { hydrateRunForView, stripRunStoredMarkdown } from './markdownSnapshot'
+import { sanitizePosting, sanitizeRun } from './sanitize'
 import type {
   ApplicationHistoryStore,
   ApplicationRunSnapshot,
   JobPostingRecord,
   StorageAdapter,
+  VersionedHistoryPayload,
 } from './types'
 
 function isRecord(value: unknown): value is Record<string, unknown> {
@@ -53,30 +57,46 @@ export function createChromeLocalStorage(): StorageAdapter {
   }
 }
 
-function asPostingMap(value: unknown): Record<string, JobPostingRecord> {
+function unwrapRecords(value: unknown): Record<string, unknown> {
   if (!isRecord(value)) {
     return {}
   }
+  if (
+    typeof value.schemaVersion === 'number' &&
+    isRecord(value.records)
+  ) {
+    return value.records
+  }
+  return value
+}
+
+function asPostingMap(value: unknown): Record<string, JobPostingRecord> {
+  const records = unwrapRecords(value)
   const postings: Record<string, JobPostingRecord> = {}
-  Object.entries(value).forEach(([key, record]) => {
+  Object.entries(records).forEach(([key, record]) => {
     if (isRecord(record) && typeof record.postingKey === 'string') {
-      postings[key] = record as unknown as JobPostingRecord
+      postings[key] = sanitizePosting(record as unknown as JobPostingRecord)
     }
   })
   return postings
 }
 
 function asRunMap(value: unknown): Record<string, ApplicationRunSnapshot> {
-  if (!isRecord(value)) {
-    return {}
-  }
+  const records = unwrapRecords(value)
   const runs: Record<string, ApplicationRunSnapshot> = {}
-  Object.entries(value).forEach(([key, record]) => {
+  Object.entries(records).forEach(([key, record]) => {
     if (isRecord(record) && typeof record.runId === 'string') {
-      runs[key] = record as unknown as ApplicationRunSnapshot
+      runs[key] = sanitizeRun(record as unknown as ApplicationRunSnapshot)
     }
   })
   return runs
+}
+
+function versioned<T>(records: T): VersionedHistoryPayload<T> {
+  return {
+    schemaVersion: HISTORY_SCHEMA_VERSION,
+    records,
+  }
 }
 
 export async function loadHistoryStore(
@@ -86,18 +106,25 @@ export async function loadHistoryStore(
     JOB_POSTINGS_STORAGE_KEY,
     APPLICATION_RUNS_STORAGE_KEY,
   ])
-  return {
-    postings: asPostingMap(result[JOB_POSTINGS_STORAGE_KEY]),
-    runs: asRunMap(result[APPLICATION_RUNS_STORAGE_KEY]),
-  }
+  const postings = asPostingMap(result[JOB_POSTINGS_STORAGE_KEY])
+  const rawRuns = asRunMap(result[APPLICATION_RUNS_STORAGE_KEY])
+  const runs: Record<string, ApplicationRunSnapshot> = {}
+  Object.values(rawRuns).forEach((run) => {
+    runs[run.runId] = hydrateRunForView(run, postings[run.postingKey])
+  })
+  return { postings, runs }
 }
 
 export async function persistHistoryStore(
   storage: StorageAdapter,
   store: ApplicationHistoryStore
 ): Promise<void> {
+  const storedRuns: Record<string, ApplicationRunSnapshot> = {}
+  Object.values(store.runs).forEach((run) => {
+    storedRuns[run.runId] = stripRunStoredMarkdown(run)
+  })
   await storage.set({
-    [JOB_POSTINGS_STORAGE_KEY]: store.postings,
-    [APPLICATION_RUNS_STORAGE_KEY]: store.runs,
+    [JOB_POSTINGS_STORAGE_KEY]: versioned(store.postings),
+    [APPLICATION_RUNS_STORAGE_KEY]: versioned(storedRuns),
   })
 }

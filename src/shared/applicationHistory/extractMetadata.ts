@@ -116,7 +116,13 @@ function greenhouseMeta(url: URL, doc: Document): Pick<JobMetadata, 'companySlug
   let companySlug = ''
   let externalJobId = url.searchParams.get('gh_jid') ?? url.searchParams.get('token') ?? ''
 
-  if (host.startsWith('job-boards.') || host.startsWith('boards.')) {
+  if (parts[0] === 'embed') {
+    companySlug = url.searchParams.get('for') ?? ''
+    externalJobId =
+      url.searchParams.get('token') ??
+      url.searchParams.get('gh_jid') ??
+      externalJobId
+  } else if (host.startsWith('job-boards.') || host.startsWith('boards.')) {
     companySlug = parts[0] ?? ''
     const jobsIndex = parts.indexOf('jobs')
     if (jobsIndex >= 0 && parts[jobsIndex + 1]) {
@@ -159,16 +165,32 @@ function ashbyMeta(url: URL, doc: Document): Pick<JobMetadata, 'companySlug' | '
   }
 }
 
+function stripWorkdayApplySegments(path: string): string {
+  return path.replace(
+    /\/(?:apply|applyManually|autofillWithResume)\/?$/i,
+    ''
+  )
+}
+
 function workdayMeta(url: URL, doc: Document): Pick<JobMetadata, 'companySlug' | 'externalJobId' | 'companyName'> {
   const host = normalizeHost(url.hostname)
-  const companySlug = slugify(host.split('.')[0] ?? '')
-  const path = decodeURIComponent(url.pathname)
+  const parts = url.pathname.split('/').filter(Boolean)
+  const recruitingIndex = parts.findIndex(
+    (part) => part.toLowerCase() === 'recruiting'
+  )
+  const companySlug = slugify(
+    host.endsWith('myworkdaysite.com') && recruitingIndex >= 0
+      ? parts[recruitingIndex + 1] ?? ''
+      : host.split('.')[0] ?? ''
+  )
+  const path = stripWorkdayApplySegments(decodeURIComponent(url.pathname))
+  const lastSegment = path.split('/').filter(Boolean).pop() ?? ''
   const jobIdFromPath =
+    firstMatch(lastSegment, /_((?:JR)?[A-Za-z]?\d[\w-]*)$/i) ||
     firstMatch(path, /_((?:JR)?[A-Za-z]?\d[\w-]*)$/i) ||
     firstMatch(path, /\/job\/[^/]+\/([^/?#]+)$/) ||
     firstMatch(path, /\/([A-Z]{1,4}\d[\w-]*)$/)
-  const lastSegment = path.split('/').filter(Boolean).pop() ?? ''
-  const externalJobId = jobIdFromPath || lastSegment
+  const externalJobId = (jobIdFromPath || lastSegment).toLowerCase()
   return {
     companySlug,
     externalJobId,

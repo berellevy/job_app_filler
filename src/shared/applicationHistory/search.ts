@@ -53,7 +53,8 @@ function postingSearchBlob(
 
 export function filterRuns(
   runs: ApplicationRunSnapshot[],
-  query: HistorySearchQuery
+  query: HistorySearchQuery,
+  postings: JobPostingRecord[] = []
 ): ApplicationRunSnapshot[] {
   const text = query.text.trim().toLowerCase()
   return runs.filter((run) => {
@@ -63,7 +64,9 @@ export function filterRuns(
     if (!text) {
       return true
     }
-    return includesInsensitive(runSearchBlob(run), text)
+    const posting = postings.find((item) => item.postingKey === run.postingKey)
+    const blob = `${runSearchBlob(run)} ${posting?.latestJobDescriptionMarkdown ?? ''}`
+    return includesInsensitive(blob, text)
   })
 }
 

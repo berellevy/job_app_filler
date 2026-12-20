@@ -1,3 +1,5 @@
+import { escapeHtmlText, isSafeMarkdownHref } from './safeUrl'
+
 const SKIP_TAGS = new Set([
   'SCRIPT',
   'STYLE',
@@ -11,6 +13,7 @@ const SKIP_TAGS = new Set([
   'LINK',
   'META',
   'HEAD',
+  'FORM',
 ])
 
 const CHROME_TAGS = new Set(['NAV', 'FOOTER', 'ASIDE'])
@@ -125,7 +128,7 @@ function convertList(element: Element, ordered: boolean, listDepth: number): str
 
 function convertNode(node: Node, listDepth: number): string {
   if (node.nodeType === Node.TEXT_NODE) {
-    return collapseWhitespace(node.textContent ?? '')
+    return escapeHtmlText(collapseWhitespace(node.textContent ?? ''))
   }
   if (!(node instanceof Element) || shouldSkipElement(node)) {
     return ''
@@ -189,7 +192,7 @@ function convertNode(node: Node, listDepth: number): string {
     if (!text) {
       return ''
     }
-    if (!href || href.startsWith('javascript:')) {
+    if (!isSafeMarkdownHref(href)) {
       return text
     }
     return `[${text}](${href})`

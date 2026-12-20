@@ -21,14 +21,20 @@ import {
 } from '@src/shared/applicationHistory/exportHistory'
 import { MarkdownBlock } from './MarkdownBlock'
 import { formatHistoryTimestamp } from '@src/shared/applicationHistory/formatTime'
+import { isSafeHttpUrl } from '@src/shared/applicationHistory/safeUrl'
+import type { JobPostingRecord } from '@src/shared/applicationHistory/types'
 
 export const RunDetail: FC<{
   run: ApplicationRunSnapshot
+  posting?: JobPostingRecord | null
   onBack: () => void
   onDelete: () => void
   onCopied: (message: string) => void
-}> = ({ run, onBack, onDelete, onCopied }) => {
-  const markdown = exportRunMarkdown(run)
+}> = ({ run, posting, onBack, onDelete, onCopied }) => {
+  const markdown = exportRunMarkdown(run, posting)
+  const applicationHref = isSafeHttpUrl(run.applicationUrl)
+    ? run.applicationUrl
+    : undefined
   return (
     <Stack spacing={1.5}>
       <Button onClick={onBack} size="small" sx={{ alignSelf: 'flex-start' }}>
@@ -38,9 +44,13 @@ export const RunDetail: FC<{
       <Typography variant="body2">
         {run.companyName} · {run.atsType} · {run.externalJobId || 'no job id'}
       </Typography>
-      <Link href={run.applicationUrl} target="_blank" rel="noreferrer">
-        Open application
-      </Link>
+      {applicationHref ? (
+        <Link href={applicationHref} target="_blank" rel="noreferrer">
+          Open application
+        </Link>
+      ) : (
+        <Typography variant="body2">{run.applicationUrl}</Typography>
+      )}
       <Stack direction="row" spacing={1} flexWrap="wrap" useFlexGap>
         <Chip size="small" label={`${run.filledCount} filled`} />
         <Chip size="small" label={`${run.unmatchedCount} unmatched`} />
@@ -80,7 +90,7 @@ export const RunDetail: FC<{
           onClick={() =>
             downloadTextFile(
               `${safeFilename(run.companyName)}-${safeFilename(run.jobTitle)}.json`,
-              exportRunJson(run),
+              exportRunJson(run, posting),
               'application/json'
             )
           }

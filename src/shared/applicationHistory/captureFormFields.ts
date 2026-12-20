@@ -3,6 +3,7 @@ import {
   normalizeQuestionLabel,
 } from './fieldIdentity'
 import { isJafUiElement } from './htmlToMarkdown'
+import { redactIfSensitive } from './redact'
 import type { AnswerStatus, CapturedFormField } from './types'
 
 const SKIP_INPUT_TYPES = new Set([
@@ -35,6 +36,41 @@ function visibleEnough(element: HTMLElement): boolean {
   return true
 }
 
+function visibleLabelText(root: Element): string {
+  const clone = root.cloneNode(true)
+  if (!(clone instanceof Element)) {
+    return root.textContent?.replace(/\s+/g, ' ').trim() ?? ''
+  }
+  clone
+    .querySelectorAll(
+      'input, textarea, select, option, .iti__search-input, [class*="helper"], [class*="status"]'
+    )
+    .forEach((node) => node.remove())
+  return clone.textContent?.replace(/\s+/g, ' ').trim() ?? ''
+}
+
+function isPhonePickerControl(element: HTMLElement): boolean {
+  if (element.classList.contains('iti__search-input')) {
+    return true
+  }
+  if (
+    element instanceof HTMLInputElement &&
+    element.type === 'search' &&
+    element.closest('.iti, .phone-input, fieldset.phone-input, [class*="phone"]')
+  ) {
+    return true
+  }
+  return false
+}
+
+function isHiddenLegend(legend: Element): boolean {
+  const className = legend.getAttribute('class') ?? ''
+  return (
+    /\b(visually-hidden|sr-only|hidden)\b/i.test(className) ||
+    legend.getAttribute('aria-hidden') === 'true'
+  )
+}
+
 function labelForControl(element: HTMLElement, doc: Document): string {
   const aria = element.getAttribute('aria-label')?.trim()
   if (aria) {
@@ -44,7 +80,10 @@ function labelForControl(element: HTMLElement, doc: Document): string {
   if (labelledBy) {
     const labelled = labelledBy
       .split(/\s+/)
-      .map((id) => doc.getElementById(id)?.textContent?.trim() ?? '')
+      .map((id) => {
+        const node = doc.getElementById(id)
+        return node ? visibleLabelText(node) : ''
+      })
       .filter(Boolean)
       .join(' ')
     if (labelled) {
@@ -54,15 +93,22 @@ function labelForControl(element: HTMLElement, doc: Document): string {
   const id = element.getAttribute('id')
   if (id) {
     const label = doc.querySelector(`label[for="${cssEscape(id)}"]`)
-    const text = label?.textContent?.replace(/\s+/g, ' ').trim()
+    const text = label ? visibleLabelText(label) : ''
     if (text) {
       return text
     }
   }
   const wrappingLabel = element.closest('label')
-  const wrappingText = wrappingLabel?.textContent?.replace(/\s+/g, ' ').trim()
+  const wrappingText = wrappingLabel ? visibleLabelText(wrappingLabel) : ''
   if (wrappingText) {
     return normalizeQuestionLabel(wrappingText)
+  }
+  const leverLabel = element
+    .closest('.application-question, .application-field, li, .posting-field')
+    ?.querySelector('.application-label')
+  const leverText = leverLabel ? visibleLabelText(leverLabel) : ''
+  if (leverText) {
+    return leverText
   }
   const placeholder = element.getAttribute('placeholder')?.trim()
   if (placeholder) {
@@ -89,9 +135,14 @@ function sectionForControl(element: HTMLElement): string {
     return marked
   }
   const fieldset = element.closest('fieldset')
-  const legend = fieldset?.querySelector('legend')?.textContent?.replace(/\s+/g, ' ').trim()
-  if (legend) {
-    return legend
+  if (fieldset && !fieldset.classList.contains('phone-input')) {
+    const legend = Array.from(fieldset.querySelectorAll('legend')).find(
+      (node) => !isHiddenLegend(node)
+    )
+    const legendText = legend ? visibleLabelText(legend) : ''
+    if (legendText) {
+      return legendText
+    }
   }
   const group = element.closest('[role="group"]')
   const groupLabel = group?.getAttribute('aria-label')?.trim()
@@ -212,6 +263,9 @@ export function captureFormFields(doc: Document): CapturedFormField[] {
     if (!(node instanceof HTMLElement) || isInsideJafUi(node) || !visibleEnough(node)) {
       return
     }
+    if (isPhonePickerControl(node)) {
+      return
+    }
     if (node instanceof HTMLInputElement) {
       if (SKIP_INPUT_TYPES.has(node.type) || node.type === 'radio') {
         return
@@ -224,14 +278,15 @@ export function captureFormFields(doc: Document): CapturedFormField[] {
       return
     }
     seen.add(key)
-    const value = valueForControl(node)
+    const fieldType = fieldTypeFor(node)
+    const value = redactIfSensitive(fieldType, node, valueForControl(node), label)
     fields.push({
       fieldKey: key,
       questionLabel: label,
       section,
-      fieldType: fieldTypeFor(node),
+      fieldType,
       filledValue: value,
-      status: statusFor(node, value),
+      status: statusFor(node, value === '[redacted]' ? 'filled' : value),
     })
   })
   return fields

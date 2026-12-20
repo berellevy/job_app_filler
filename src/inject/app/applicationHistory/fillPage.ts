@@ -7,7 +7,7 @@ import type { TriggerSource } from '@src/shared/applicationHistory/types'
 import { fieldKeyFromContainer } from '@src/shared/applicationHistory/fieldIdentity'
 import {
   getRegisteredFillFields,
-  stringifyFieldValue,
+  stringifyAndRedactFieldValue,
 } from './fieldRegistry'
 
 const NEXT_OR_SUBMIT_RE =
@@ -38,7 +38,7 @@ export async function fillRegisteredFieldsAndLog(
   for (const field of fields) {
     try {
       await field.fill()
-      const filledValue = stringifyFieldValue(field.currentValue())
+      const filledValue = stringifyAndRedactFieldValue(field, field.currentValue())
       dispatchFieldFilled({
         fieldKey: fieldKeyFromContainer(
           field.element,
@@ -63,7 +63,7 @@ export async function fillRegisteredFieldsAndLog(
         questionLabel: field.fieldName || field.fieldType,
         section: field.section,
         fieldType: field.fieldType,
-        filledValue: stringifyFieldValue(field.currentValue()),
+        filledValue: stringifyAndRedactFieldValue(field, field.currentValue()),
         status: 'error',
         answerSource: 'fill',
         timestamp: new Date().toISOString(),

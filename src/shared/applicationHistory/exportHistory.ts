@@ -1,12 +1,22 @@
-import { renderRunToMarkdown } from './renderMarkdown'
-import type { ApplicationHistoryStore, ApplicationRunSnapshot } from './types'
+import { composeRunSnapshotMarkdown, hydrateRunForView } from './markdownSnapshot'
+import type {
+  ApplicationHistoryStore,
+  ApplicationRunSnapshot,
+  JobPostingRecord,
+} from './types'
 
-export function exportRunMarkdown(run: ApplicationRunSnapshot): string {
-  return run.pageSnapshotMarkdown || renderRunToMarkdown(run)
+export function exportRunMarkdown(
+  run: ApplicationRunSnapshot,
+  posting?: JobPostingRecord | null
+): string {
+  return composeRunSnapshotMarkdown(hydrateRunForView(run, posting), posting)
 }
 
-export function exportRunJson(run: ApplicationRunSnapshot): string {
-  return JSON.stringify(run, null, 2)
+export function exportRunJson(
+  run: ApplicationRunSnapshot,
+  posting?: JobPostingRecord | null
+): string {
+  return JSON.stringify(hydrateRunForView(run, posting), null, 2)
 }
 
 export function exportAllHistoryJson(store: ApplicationHistoryStore): string {

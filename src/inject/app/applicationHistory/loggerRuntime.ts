@@ -25,6 +25,10 @@ import type {
 } from '@src/shared/applicationHistory/types'
 import { fillRegisteredFieldsAndLog } from './fillPage'
 import { persistFillRun, persistRunAnswerUpdate } from './persistBridge'
+import {
+  getHistoryToken,
+  tokensMatch,
+} from '@src/shared/applicationHistory/historyToken'
 
 const AUTO_COMPLETE_MS = 5000
 
@@ -187,7 +191,11 @@ export function installApplicationHistoryLogger(): void {
   const onFieldFilled = (event: Event) => handleFieldEvent(event, 'fill')
   const onFieldSaved = (event: Event) => handleFieldEvent(event, 'user')
   const onCompleted = (event: Event) => handleFillCompleted(event)
-  const onRequestFill = () => {
+  const onRequestFill = (event: Event) => {
+    const custom = event as CustomEvent<{ token?: string }>
+    if (!tokensMatch(getHistoryToken(), custom.detail?.token)) {
+      return
+    }
     void fillRegisteredFieldsAndLog('fill')
   }
 
@@ -209,7 +217,7 @@ export function installApplicationHistoryLogger(): void {
   document.addEventListener('change', handleDomEdit, true)
   document.addEventListener('input', handleDomEdit, true)
 
-  window.__jafHistory = {
+  const api: JafHistoryApi = {
     startFill(triggerSource = 'bot-api') {
       handleFillStarted(
         new CustomEvent(JAF_FILL_STARTED_EVENT, {
@@ -230,6 +238,13 @@ export function installApplicationHistoryLogger(): void {
       await fillRegisteredFieldsAndLog(triggerSource)
     },
   }
+  Object.freeze(api)
+  Object.defineProperty(window, '__jafHistory', {
+    value: api,
+    enumerable: false,
+    configurable: false,
+    writable: false,
+  })
 }
 
 export async function updateLastRunFromPage(): Promise<void> {

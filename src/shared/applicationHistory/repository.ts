@@ -1,4 +1,9 @@
 import { MAX_STORED_RUNS } from './constants'
+import {
+  hashJobDescription,
+  hydrateRunForView,
+  stripRunStoredMarkdown,
+} from './markdownSnapshot'
 import { sanitizePosting, sanitizeRun } from './sanitize'
 import { loadHistoryStore, persistHistoryStore } from './storage'
 import type {
@@ -68,15 +73,21 @@ export async function upsertFillRun(
       : [run.runId],
     latestJobDescriptionMarkdown:
       run.jobDescriptionMarkdown ||
+      input.posting.latestJobDescriptionMarkdown ||
       existing?.latestJobDescriptionMarkdown ||
       '',
+    jdHash: '',
   })
+  posting.jdHash = hashJobDescription(posting.latestJobDescriptionMarkdown)
 
   store.postings[posting.postingKey] = posting
-  store.runs[run.runId] = run
+  store.runs[run.runId] = stripRunStoredMarkdown(run)
   pruneOldestRuns(store)
   await persistHistoryStore(storage, store)
-  return { posting, run }
+  return {
+    posting,
+    run: hydrateRunForView(store.runs[run.runId], posting),
+  }
 }
 
 export async function updateRunAnswers(
@@ -97,9 +108,9 @@ export async function updateRunAnswers(
       extras?.pageSnapshotMarkdown ?? existing.pageSnapshotMarkdown,
     completedAt: extras?.completedAt ?? existing.completedAt,
   })
-  store.runs[runId] = updated
+  store.runs[runId] = stripRunStoredMarkdown(updated)
   await persistHistoryStore(storage, store)
-  return updated
+  return hydrateRunForView(store.runs[runId], store.postings[updated.postingKey])
 }
 
 export async function getRun(

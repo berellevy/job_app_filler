@@ -73,6 +73,7 @@ export interface JobPostingRecord {
   latestRunId: string
   runIds: string[]
   latestJobDescriptionMarkdown: string
+  jdHash?: string
 }
 
 export interface ApplicationRunSnapshot {
@@ -100,6 +101,11 @@ export interface ApplicationRunSnapshot {
 export interface ApplicationHistoryStore {
   postings: Record<string, JobPostingRecord>
   runs: Record<string, ApplicationRunSnapshot>
+}
+
+export interface VersionedHistoryPayload<T> {
+  schemaVersion: number
+  records: T
 }
 
 export interface FillStartedDetail {

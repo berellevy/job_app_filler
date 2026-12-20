@@ -1,3 +1,5 @@
+import { redactIfSensitive } from '@src/shared/applicationHistory/redact'
+
 export interface RegisteredFillField {
   uuid: string
   element: HTMLElement
@@ -44,4 +46,16 @@ export function stringifyFieldValue(value: unknown): string {
     }
   }
   return ''
+}
+
+export function stringifyAndRedactFieldValue(
+  field: Pick<RegisteredFillField, 'fieldType' | 'fieldName' | 'element'>,
+  value: unknown
+): string {
+  return redactIfSensitive(
+    field.fieldType,
+    field.element,
+    stringifyFieldValue(value),
+    field.fieldName
+  )
 }

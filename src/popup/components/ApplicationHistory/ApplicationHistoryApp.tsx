@@ -74,9 +74,13 @@ export const ApplicationHistoryApp: FC<{
   }, [])
 
   const search = { text: query, atsType }
-  const visibleRuns = filterRuns(runs, search)
+  const visibleRuns = filterRuns(runs, search, postings)
   const visiblePostings = filterPostings(postings, runs, search)
   const selectedRun = runs.find((run) => run.runId === selectedRunId) ?? null
+  const selectedPosting = selectedRun
+    ? postings.find((posting) => posting.postingKey === selectedRun.postingKey) ??
+      null
+    : null
   const postingRuns = selectedPostingKey
     ? visibleRuns.filter((run) => run.postingKey === selectedPostingKey)
     : []
@@ -85,6 +89,7 @@ export const ApplicationHistoryApp: FC<{
     return (
       <RunDetail
         run={selectedRun}
+        posting={selectedPosting}
         onBack={() => setSelectedRunId(null)}
         onCopied={(message) => onCopied?.(message)}
         onDelete={async () => {

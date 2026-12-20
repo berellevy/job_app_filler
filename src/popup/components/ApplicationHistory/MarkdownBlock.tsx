@@ -26,7 +26,7 @@ export const MarkdownBlock: FC<{ markdown: string }> = ({ markdown }) => {
           }}
         >
           {markdown ? (
-            <Markdown>{markdown}</Markdown>
+            <Markdown options={{ disableParsingRawHTML: true }}>{markdown}</Markdown>
           ) : (
             <Typography variant="body2">No Markdown snapshot stored.</Typography>
           )}

@@ -16,7 +16,7 @@ import {
   dispatchFieldSaved,
   dispatchFillStarted,
 } from '@src/shared/applicationHistory/events'
-import { stringifyFieldValue } from './applicationHistory/fieldRegistry'
+import { stringifyAndRedactFieldValue } from './applicationHistory/fieldRegistry'
 import { fieldKeyFromContainer } from '@src/shared/applicationHistory/fieldIdentity'
 
 export type FillButtonState = {
@@ -106,7 +106,7 @@ export const ContextProvider: FC<{
     try {
       await backend.fill()
       await refresh()
-      const filledValue = stringifyFieldValue(backend.currentValue())
+      const filledValue = stringifyAndRedactFieldValue(backend, backend.currentValue())
       dispatchFieldFilled({
         fieldKey: fieldKeyFromContainer(
           backend.element,
@@ -131,7 +131,7 @@ export const ContextProvider: FC<{
         questionLabel: backend.fieldName || backend.fieldType,
         section: backend.section,
         fieldType: backend.fieldType,
-        filledValue: stringifyFieldValue(backend.currentValue()),
+        filledValue: stringifyAndRedactFieldValue(backend, backend.currentValue()),
         status: 'error',
         answerSource: 'fill',
         timestamp: new Date().toISOString(),
@@ -170,7 +170,7 @@ export const ContextProvider: FC<{
           editableAnswerState,
           backend,
         })
-        const filledValue = stringifyFieldValue(backend.currentValue())
+        const filledValue = stringifyAndRedactFieldValue(backend, backend.currentValue())
         dispatchFieldSaved({
           fieldKey: fieldKeyFromContainer(
             backend.element,

@@ -87,8 +87,8 @@ describe('ATS metadata and posting keys', () => {
     )
     expect(metadata.atsType).toBe('workday')
     expect(metadata.companySlug).toBe('shi')
-    expect(metadata.externalJobId).toBe('JR4187-1')
-    expect(metadata.postingKey).toBe('workday:shi:JR4187-1')
+    expect(metadata.externalJobId).toBe('jr4187-1')
+    expect(metadata.postingKey).toBe('workday:shi:jr4187-1')
     expect(metadata.location).toBe('Chicago')
   })
 

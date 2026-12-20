@@ -33,7 +33,8 @@ server.register('deleteAnswer', async (id: number) => {
   return answers1010.delete(id)
 })
 
-registerApplicationHistoryServer(server)
+const historyToken = crypto.randomUUID()
+registerApplicationHistoryServer(server, historyToken)
 
 // inject script
 function injectScript(filePath: string) {
@@ -41,6 +42,7 @@ function injectScript(filePath: string) {
   script.src = chrome.runtime.getURL(filePath)
   script.setAttribute('async', 'true')
   script.type = 'module'
+  script.setAttribute('data-jaf-history-token', historyToken)
   script.onload = function () {
     script.remove()
   }
@@ -48,11 +50,18 @@ function injectScript(filePath: string) {
 }
 
 chrome.runtime.onMessage.addListener((message, sender, sendResponse) => {
+  if (sender.id !== chrome.runtime.id) {
+    return
+  }
   if (message.type === 'SHOW_WHATS_NEW') {
     document.dispatchEvent(new CustomEvent(EVENT_LISTENER_ID))
   }
   if (message.type === FILL_PAGE_MESSAGE_TYPE) {
-    document.dispatchEvent(new CustomEvent(JAF_REQUEST_FILL_PAGE_EVENT))
+    document.dispatchEvent(
+      new CustomEvent(JAF_REQUEST_FILL_PAGE_EVENT, {
+        detail: { token: historyToken },
+      })
+    )
     sendResponse({ ok: true })
   }
 })
