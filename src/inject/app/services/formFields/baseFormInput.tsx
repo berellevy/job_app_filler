@@ -9,6 +9,10 @@ import { App } from '../../App'
 import { SaveButtonClickHndler, saveButtonClickHandlers } from '../../hooks/saveButtonClickHandlers'
 import { EditableAnswer, useEditableAnswerState } from '../../hooks/useEditableAnswerState'
 import { contentScriptAPI } from '../contentScriptApi'
+import { extractPageContext } from '@src/shared/templates/context'
+import { resolveAnswersForFill } from '@src/shared/answers/resolveForFill'
+import { containsAiTemplate } from '@src/shared/templates/tokens'
+import { AI_COMPLETE_MESSAGE } from '@src/shared/ai/messages'
 
 export type AnswerValueMethods = {
   displayComponent: FC<{ id: number }>
@@ -180,11 +184,52 @@ export abstract class BaseFormInput<AnswerType> {
     path = path || this.path
     const res = await contentScriptAPI.send('getAnswer', path)
     if (res.ok) {
-      return res.data
+      const context = extractPageContext(document, path.fieldName)
+      return resolveAnswersForFill(
+        res.data || [],
+        path.fieldType,
+        context,
+        async (prompt) => {
+          const aiRes = await contentScriptAPI.send(
+            'completeAiPrompt',
+            {
+              prompt,
+              questionContext: {
+                questionLabel: path.fieldName,
+                company: context.company,
+                role: context.role,
+                fieldType: path.fieldType,
+              },
+              templateContext: context,
+            },
+            35000
+          )
+          if (!aiRes.ok || !aiRes.data?.ok) {
+            throw new Error(
+              aiRes.data?.error || 'AI request failed. Check Options > BYO AI.'
+            )
+          }
+          return aiRes.data.text
+        }
+      )
     } else {
       console.log(res, this.path)
       return []
     }
+  }
+
+  async inspectMatches(): Promise<unknown> {
+    const context = extractPageContext(document, this.path.fieldName)
+    const res = await contentScriptAPI.send('inspectAnswerMatches', {
+      ...this.path,
+      company: context.company,
+      role: context.role,
+    })
+    return res.ok ? res.data : { candidates: [], winner: null, backups: [] }
+  }
+
+  answerContainsAi(answers: Answer[]): boolean {
+    return answers.some((answer) => containsAiTemplate(answer.answer))
   }
 
   public clickIsInFormfield(e: PointerEvent) {
