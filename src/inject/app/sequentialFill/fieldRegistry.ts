@@ -52,11 +52,10 @@ function isStyleHidden(element: HTMLElement): boolean {
   let current: HTMLElement | null = element
   while (current) {
     const style = window.getComputedStyle(current)
-    if (
-      style.display === 'none' ||
-      style.visibility === 'hidden' ||
-      style.opacity === '0'
-    ) {
+    if (style.display === 'none' || style.visibility === 'hidden') {
+      return true
+    }
+    if (style.opacity === '0' && style.pointerEvents === 'none') {
       return true
     }
     current = current.parentElement
@@ -141,8 +140,30 @@ export function toFillableField(field: RegistrableFormField): FillableField {
   }
 }
 
+function fieldHasIdentity(element: HTMLElement): boolean {
+  if (element.id || element.getAttribute('name')) {
+    return true
+  }
+  const input = element.querySelector<HTMLInputElement | HTMLTextAreaElement | HTMLSelectElement>(
+    'input, textarea, select'
+  )
+  return Boolean(input?.id || input?.getAttribute('name'))
+}
+
 export function collectRegisteredFillableFields(): FillableField[] {
-  return getRegisteredFormFields()
-    .filter((field) => isFieldVisible(field.element) && !isDisabledField(field.element))
-    .map(toFillableField)
+  const visibleFields = getRegisteredFormFields().filter(
+    (field) => isFieldVisible(field.element) && !isDisabledField(field.element)
+  )
+  const occurrenceByKey = new Map<string, number>()
+
+  return visibleFields.map((field) => {
+    const fillable = toFillableField(field)
+    const baseKey = fillable.stableKey || ''
+    if (!fieldHasIdentity(field.element) && baseKey.replace(/\|/g, '').length > 0) {
+      const occurrence = occurrenceByKey.get(baseKey) ?? 0
+      occurrenceByKey.set(baseKey, occurrence + 1)
+      fillable.stableKey = `${baseKey}|${occurrence}`
+    }
+    return fillable
+  })
 }

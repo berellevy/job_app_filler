@@ -139,14 +139,14 @@ export class FieldStatusBadges {
   }
 
   private positionBadge(handle: BadgeHandle): void {
-    const anchor =
-      handle.labelElement && handle.labelElement.isConnected
-        ? handle.labelElement
-        : handle.fieldElement
-    const rect = anchor.getBoundingClientRect()
-    const top = Math.max(0, rect.top + Math.max(0, (rect.height - 18) / 2))
-    const left = Math.min(window.innerWidth - 8, Math.max(0, rect.right + 6))
-    handle.host.style.top = `${top}px`
+    const fieldRect = handle.fieldElement.getBoundingClientRect()
+    const badgeWidth = Math.max(handle.host.getBoundingClientRect().width, 18)
+    const badgeHeight = 18
+    const top = Math.max(0, fieldRect.top + 4)
+    let left = fieldRect.right - badgeWidth - 4
+    left = Math.max(fieldRect.left, left)
+    left = Math.min(left, Math.max(0, window.innerWidth - badgeWidth - 4))
+    handle.host.style.top = `${Math.min(top, Math.max(0, fieldRect.bottom - badgeHeight))}px`
     handle.host.style.left = `${left}px`
   }
 

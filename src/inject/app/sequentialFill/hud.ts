@@ -20,7 +20,7 @@ const HUD_STYLE = `
   }
   .panel {
     box-sizing: border-box;
-    width: 268px;
+    width: 300px;
     background: #0f172a;
     color: #e2e8f0;
     border-radius: 12px;
@@ -67,7 +67,7 @@ const HUD_STYLE = `
   }
   .controls {
     display: flex;
-    flex-wrap: wrap;
+    flex-wrap: nowrap;
     gap: 6px;
     margin-top: 8px;
   }
@@ -78,7 +78,7 @@ const HUD_STYLE = `
     background: #1e293b;
     color: #f8fafc;
     font: 600 11px/1 system-ui, sans-serif;
-    padding: 6px 8px;
+    padding: 6px 7px;
     cursor: pointer;
   }
   button:hover { background: #334155; }
@@ -363,7 +363,7 @@ export class FillHud {
   private hostSize(): { width: number; height: number } {
     const rect = this.host?.getBoundingClientRect()
     return {
-      width: rect?.width || 268,
+      width: rect?.width || 300,
       height: rect?.height || 160,
     }
   }

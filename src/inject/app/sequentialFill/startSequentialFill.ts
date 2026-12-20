@@ -18,6 +18,7 @@ let settings: FillSettings = { ...DEFAULT_FILL_SETTINGS }
 let appearanceObserver: MutationObserver | null = null
 let lastHref = ''
 let restoreHistory: (() => void) | null = null
+let pageShowBound = false
 
 function syncBadgeElements(): void {
   badges?.setFieldElements(
@@ -155,7 +156,24 @@ function installRouteWatchers(adapter: SiteFormAdapter): void {
   }
 }
 
+function onPageShow(event: PageTransitionEvent): void {
+  if (!event.persisted) {
+    return
+  }
+  stopSequentialFill()
+  void startSequentialFill()
+}
+
+function ensurePageShowListener(): void {
+  if (pageShowBound) {
+    return
+  }
+  window.addEventListener('pageshow', onPageShow)
+  pageShowBound = true
+}
+
 export async function startSequentialFill(): Promise<void> {
+  ensurePageShowListener()
   if (started) {
     return
   }

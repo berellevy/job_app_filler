@@ -352,6 +352,78 @@ describe('SequentialFillEngine', () => {
     expect(engine.getState().fields.map((field) => field.id)).toEqual(['live'])
   })
 
+  it('picks up and fills a field that appears mid-refresh', async () => {
+    const first = new FakeField({ id: 'first', top: 0 })
+    const late = new FakeField({ id: 'late', top: 40 })
+    const source = createMutableSource([first])
+    let releaseDiscover: (() => void) | undefined
+    let discoverCalls = 0
+    source.discover = async () => {
+      discoverCalls += 1
+      if (discoverCalls === 1) {
+        await new Promise<void>((resolve) => {
+          releaseDiscover = resolve
+        })
+      }
+    }
+
+    const engine = new SequentialFillEngine(source, {
+      settleMs: 0,
+      lateFieldWaitMs: 0,
+      discoverDebounceMs: 0,
+      sleep: async () => undefined,
+      scrollFieldIntoView: async () => undefined,
+      observeMutations: true,
+    })
+
+    const started = engine.start()
+    await vi.waitFor(() => {
+      expect(releaseDiscover).toBeTypeOf('function')
+    })
+    source.fields = [first, late]
+    document.body.appendChild(document.createElement('div'))
+    releaseDiscover?.()
+    await started
+
+    expect(first.fillCalls).toBe(1)
+    expect(late.fillCalls).toBe(1)
+    expect(engine.getState().counts.filled).toBe(2)
+  })
+
+  it('does not reuse or clobber a new run with a scan from a stopped run', async () => {
+    const first = new FakeField({ id: 'first', top: 0 })
+    const source = createMutableSource([first])
+    let releaseDiscover: (() => void) | undefined
+    let discoverCalls = 0
+    source.discover = async () => {
+      discoverCalls += 1
+      if (discoverCalls === 1) {
+        await new Promise<void>((resolve) => {
+          releaseDiscover = resolve
+        })
+      }
+    }
+
+    const engine = createEngine(source)
+    const firstRun = engine.start()
+    await vi.waitFor(() => {
+      expect(releaseDiscover).toBeTypeOf('function')
+    })
+
+    engine.stop()
+    expect(engine.getState().runStatus).toBe('idle')
+
+    const secondRun = engine.start()
+    releaseDiscover?.()
+    await firstRun
+    await secondRun
+
+    expect(engine.getState().runStatus).toBe('done')
+    expect(engine.getState().currentFieldId).toBeNull()
+    expect(first.fillCalls).toBe(1)
+    expect(engine.getState().fields.map((field) => field.id)).toEqual(['first'])
+  })
+
   it('records unmatched and error outcomes without flagging review', async () => {
     const unmatched = new FakeField({ id: 'unmatched', answers: [], top: 0 })
     const broken = new FakeField({

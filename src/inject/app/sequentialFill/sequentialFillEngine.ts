@@ -87,6 +87,8 @@ export class SequentialFillEngine {
   private pendingDiscover = false
   private discoverTimer: ReturnType<typeof setTimeout> | null = null
   private refreshInFlight: Promise<void> | null = null
+  private refreshInFlightToken: number | null = null
+  private refreshPending = false
 
   constructor(source: FieldSource, options: SequentialFillEngineOptions = {}) {
     this.source = source
@@ -235,7 +237,7 @@ export class SequentialFillEngine {
 
   private async runLoop(token: number): Promise<void> {
     try {
-      await this.refreshQueue()
+      await this.refreshQueue(token)
       if (!this.isActive(token)) {
         this.finalizeInactiveRun(token)
         return
@@ -259,7 +261,7 @@ export class SequentialFillEngine {
           }
         }
 
-        await this.refreshQueue()
+        await this.refreshQueue(token)
         if (!this.isActive(token)) {
           break
         }
@@ -354,7 +356,7 @@ export class SequentialFillEngine {
   }
 
   private async afterFieldProcessed(token: number): Promise<void> {
-    await this.refreshQueue()
+    await this.refreshQueue(token)
     if (!this.isActive(token)) {
       return
     }
@@ -369,7 +371,7 @@ export class SequentialFillEngine {
 
   private async waitForLateFields(token: number): Promise<boolean> {
     if (this.lateFieldWaitMs <= 0) {
-      await this.refreshQueue()
+      await this.refreshQueue(token)
       return Boolean(this.nextQueuedId())
     }
 
@@ -380,7 +382,7 @@ export class SequentialFillEngine {
       if (!this.isActive(token)) {
         return false
       }
-      await this.refreshQueue()
+      await this.refreshQueue(token)
       this.emit()
       if (this.nextQueuedId()) {
         return true
@@ -389,26 +391,63 @@ export class SequentialFillEngine {
     return Boolean(this.nextQueuedId())
   }
 
-  private async refreshQueue(): Promise<void> {
+  private async refreshQueue(token: number = this.runToken): Promise<void> {
+    if (token !== this.runToken) {
+      return
+    }
+
     if (this.refreshInFlight) {
+      if (this.refreshInFlightToken === token) {
+        this.refreshPending = true
+        await this.refreshInFlight
+        return
+      }
+      try {
+        await this.refreshInFlight
+      } catch {
+        // A stale scan must not fail the active run.
+      }
+      if (token !== this.runToken) {
+        return
+      }
+    }
+
+    if (this.refreshInFlight && this.refreshInFlightToken === token) {
+      this.refreshPending = true
       await this.refreshInFlight
       return
     }
 
-    this.refreshInFlight = this.refreshQueueNow()
+    const refreshPromise = this.runRefreshLoop(token)
+    this.refreshInFlight = refreshPromise
+    this.refreshInFlightToken = token
     try {
-      await this.refreshInFlight
+      await refreshPromise
     } finally {
-      this.refreshInFlight = null
+      if (this.refreshInFlight === refreshPromise) {
+        this.refreshInFlight = null
+        this.refreshInFlightToken = null
+      }
     }
   }
 
-  private async refreshQueueNow(): Promise<void> {
+  private async runRefreshLoop(token: number): Promise<void> {
+    do {
+      this.refreshPending = false
+      await this.refreshQueueNow(token)
+    } while (this.refreshPending && token === this.runToken)
+  }
+
+  private async refreshQueueNow(token: number): Promise<void> {
     this.pendingDiscover = false
     try {
       await this.source.discover()
     } catch (error) {
       console.error('Field discovery failed', error)
+    }
+
+    if (token !== this.runToken) {
+      return
     }
 
     const collected = this.source.collect().filter((field) => field.element?.isConnected)
@@ -548,6 +587,7 @@ export class SequentialFillEngine {
     this.stopRequested = false
     this.skipRequested = false
     this.pendingDiscover = false
+    this.refreshPending = false
     this.clearDiscoverTimer()
   }
 
@@ -581,7 +621,7 @@ export class SequentialFillEngine {
         this.pendingDiscover = false
         return
       }
-      void this.refreshQueue().then(() => this.emit())
+      void this.refreshQueue(this.runToken).then(() => this.emit())
     }, this.discoverDebounceMs)
   }
 
