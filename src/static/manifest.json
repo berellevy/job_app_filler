@@ -17,7 +17,11 @@
       "matches": [
         "https://*.myworkdayjobs.com/*",
         "https://*.myworkdaysite.com/*",
-        "https://*.greenhouse.io/*"
+        "https://*.greenhouse.io/*",
+        "https://*.lever.co/*",
+        "https://*.ashbyhq.com/*",
+        "https://*.smartrecruiters.com/*",
+        "https://*.rippling.com/*"
       ],
       "all_frames": true
     }
@@ -30,11 +34,18 @@
       "matches": [
         "https://*.myworkdayjobs.com/*",
         "https://*.myworkdaysite.com/*",
-        "https://*.greenhouse.io/*"
+        "https://*.greenhouse.io/*",
+        "https://*.lever.co/*",
+        "https://*.ashbyhq.com/*",
+        "https://*.smartrecruiters.com/*",
+        "https://*.rippling.com/*"
       ],
       "all_frames": true
     }
   ],
+  "background": {
+    "service_worker": "background.js"
+  },
   "permissions": [
     "storage",
     "unlimitedStorage"

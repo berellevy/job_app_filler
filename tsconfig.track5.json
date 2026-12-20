@@ -1,0 +1,20 @@
+{
+  "extends": "./tsconfig.json",
+  "compilerOptions": {
+    "strict": true,
+    "noImplicitAny": true,
+    "strictNullChecks": true,
+    "noEmit": true,
+    "skipLibCheck": true,
+    "jsx": "react"
+  },
+  "include": [
+    "src/shared/applicationHistory/**/*.ts",
+    "src/inject/app/applicationHistory/**/*.ts",
+    "src/contentScript/applicationHistory/**/*.ts",
+    "src/popup/components/ApplicationHistory/**/*.ts",
+    "src/popup/components/ApplicationHistory/**/*.tsx",
+    "src/history/**/*.ts",
+    "src/history/**/*.tsx"
+  ]
+}

@@ -9,6 +9,7 @@
         "target": "ES6",
         "moduleResolution": "Node",
         "esModuleInterop": true,
+        "skipLibCheck": true
 
     },
     "include": ["src/**/*.ts", "src/**/*.tsx", "src/**/**/*.tsx"],

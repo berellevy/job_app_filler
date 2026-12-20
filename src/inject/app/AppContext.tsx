@@ -11,6 +11,13 @@ import React, {
 import { BaseFormInput } from './services/formFields/baseFormInput'
 import { EditableAnswerState } from './hooks/useEditableAnswerState'
 import { PopperState, usePopperState } from './hooks/usePopperState'
+import {
+  dispatchFieldFilled,
+  dispatchFieldSaved,
+  dispatchFillStarted,
+} from '@src/shared/applicationHistory/events'
+import { stringifyAndRedactFieldValue } from './applicationHistory/fieldRegistry'
+import { fieldKeyFromContainer } from '@src/shared/applicationHistory/fieldIdentity'
 
 export type FillButtonState = {
   isDisabled: boolean
@@ -92,9 +99,44 @@ export const ContextProvider: FC<{
 
   const handleFill = async () => {
     setFillButtonDisabled(true)
+    dispatchFillStarted({
+      triggerSource: 'fill',
+      applicationUrl: window.location.href,
+    })
     try {
       await backend.fill()
       await refresh()
+      const filledValue = stringifyAndRedactFieldValue(backend, backend.currentValue())
+      dispatchFieldFilled({
+        fieldKey: fieldKeyFromContainer(
+          backend.element,
+          backend.section,
+          backend.fieldName || backend.fieldType
+        ),
+        questionLabel: backend.fieldName || backend.fieldType,
+        section: backend.section,
+        fieldType: backend.fieldType,
+        filledValue,
+        status: backend.error ? 'error' : filledValue ? 'filled' : 'unmatched',
+        answerSource: 'fill',
+        timestamp: new Date().toISOString(),
+      })
+    } catch (error) {
+      dispatchFieldFilled({
+        fieldKey: fieldKeyFromContainer(
+          backend.element,
+          backend.section,
+          backend.fieldName || backend.fieldType
+        ),
+        questionLabel: backend.fieldName || backend.fieldType,
+        section: backend.section,
+        fieldType: backend.fieldType,
+        filledValue: stringifyAndRedactFieldValue(backend, backend.currentValue()),
+        status: 'error',
+        answerSource: 'fill',
+        timestamp: new Date().toISOString(),
+      })
+      throw error
     } finally {
       setFillButtonDisabled(false)
     }
@@ -122,12 +164,28 @@ export const ContextProvider: FC<{
     saveButton: {
       showSuccessBadge: editableAnswerState.answers.length > 0,
       clickHandler: () => {
-        saveButtonClickHandler(backend.fieldSnapshot, {
+        const result = saveButtonClickHandler(backend.fieldSnapshot, {
           moreInfoPopper,
           init,
           editableAnswerState,
           backend,
         })
+        const filledValue = stringifyAndRedactFieldValue(backend, backend.currentValue())
+        dispatchFieldSaved({
+          fieldKey: fieldKeyFromContainer(
+            backend.element,
+            backend.section,
+            backend.fieldName || backend.fieldType
+          ),
+          questionLabel: backend.fieldName || backend.fieldType,
+          section: backend.section,
+          fieldType: backend.fieldType,
+          filledValue,
+          status: filledValue ? 'filled' : 'unmatched',
+          answerSource: 'saved-answer',
+          timestamp: new Date().toISOString(),
+        })
+        return result
       },
     },
   }

@@ -47,7 +47,7 @@ export class Server {
     this.methods = {}
     document.addEventListener(
       this.url,
-      async (e: RequestEvent) => await this.handleRequest(e)
+      async (e: Event) => await this.handleRequest(e as RequestEvent)
     )
   }
 
@@ -62,7 +62,8 @@ export class Server {
         result = { message: `method '${methodName}' not found` }
         ok = false
       } else {
-        const { message, stack} = err
+        const message = err instanceof Error ? err.message : String(err)
+        const stack = err instanceof Error ? err.stack : undefined
         result = { message, stack }
         ok = false
       }

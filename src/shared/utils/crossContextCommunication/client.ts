@@ -21,9 +21,9 @@ export class Client {
       const requestId = uuid4()
       return new Promise<ResponseBody<ResponseData>>((resolve, reject) => {
         // setup ResponseEvent listener and
-        function eventHandler(event: CustomEvent) {
+        function eventHandler(event: Event) {
           document.removeEventListener(requestId, eventHandler)
-          resolve(event.detail)
+          resolve((event as CustomEvent).detail)
         }
         document.addEventListener(requestId, eventHandler)
   
