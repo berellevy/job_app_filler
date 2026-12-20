@@ -5,6 +5,7 @@ Design, research and test material for [berellevy/job_app_filler](https://github
 | Document | Description |
 |---|---|
 | [CODE_REVIEW_AND_EXPANSION_PLAN.md](CODE_REVIEW_AND_EXPANSION_PLAN.md) | Code review of the current extension, bugs found, expansion plans, and the locked-in v3 design decisions. |
+| [DESIGN_INTENT.md](DESIGN_INTENT.md) | Design intent and product philosophy for v3: decided choices, our reading of why, and assumptions for confirmation. |
 | [NEW_SITE_DISCOVERY_SPEC.md](NEW_SITE_DISCOVERY_SPEC.md) | Spec for discovering and onboarding new ATS sites: the field contract, probe methods, adapter types and readiness gates. |
 | [STORAGE_ARCHITECTURE_SQLITE_VS_INDEXEDDB.md](STORAGE_ARCHITECTURE_SQLITE_VS_INDEXEDDB.md) | SQLite-WASM vs IndexedDB research and recommendation, Chrome MV3 test results, multi-tab single-writer design, and versioned migrations for stale tabs. |
 | [site-discovery/probe.mjs](site-discovery/probe.mjs) | Playwright probe that opens a live application form and emits a site blueprint JSON. |
