@@ -17,12 +17,15 @@ import { ThemeProvider } from '@emotion/react'
 import { theme } from '@src/shared/utils/react'
 import { ContentCopyIcon, GitHubIcon, OpenInNewIcon } from '@src/shared/utils/icons'
 import { LogoTitleBar } from '@src/shared/components/LogoTitleBar'
+import { ApplicationHistoryApp } from '../components/ApplicationHistory/ApplicationHistoryApp'
+import { FILL_PAGE_MESSAGE_TYPE } from '@src/shared/applicationHistory/constants'
 
 const EMAIL_ADDRESS = 'berellevy+chromeextensions@gmail.com'
 
 export const App: FC<{}> = () => {
   const [snackbarOpen, setSnackbarOpen] = useState<boolean>(false)
   const [snackbarMessage, setSnackbarMessage] = useState<string>('')
+  const [showHistory, setShowHistory] = useState<boolean>(false)
   const handleCloseSnackbar = (
     event: React.SyntheticEvent | Event,
     reason?: SnackbarCloseReason
@@ -37,10 +40,67 @@ export const App: FC<{}> = () => {
       </Box>
       <Box component={'main'}>
         <Container sx={{ my: 2 }}>
+          {showHistory ? (
+            <>
+              <Stack direction="row" spacing={1} sx={{ mb: 1 }}>
+                <Button size="small" onClick={() => setShowHistory(false)}>
+                  Back
+                </Button>
+                <Button
+                  size="small"
+                  variant="outlined"
+                  onClick={() => {
+                    chrome.tabs.create({
+                      url: chrome.runtime.getURL('history.html'),
+                    })
+                  }}
+                >
+                  Open Full History
+                </Button>
+              </Stack>
+              <ApplicationHistoryApp
+                compact
+                onCopied={(message) => {
+                  setSnackbarMessage(message)
+                  setSnackbarOpen(true)
+                }}
+              />
+            </>
+          ) : (
+            <>
           <Typography variant="h6" sx={{mb: 1}}>
             The Best Autofill Since Sliced Bread.
           </Typography>
-          <Stack direction={'row'} spacing={1}>
+          <Stack direction={'row'} spacing={1} flexWrap="wrap" useFlexGap>
+            <Button
+              variant="contained"
+              onClick={() => {
+                chrome.tabs.query(
+                  { active: true, currentWindow: true },
+                  (tabs) => {
+                    const tabId = tabs[0]?.id
+                    if (!tabId) {
+                      setSnackbarMessage('No active tab.')
+                      setSnackbarOpen(true)
+                      return
+                    }
+                    chrome.tabs
+                      .sendMessage(tabId, { type: FILL_PAGE_MESSAGE_TYPE })
+                      .catch(() => {
+                        setSnackbarMessage(
+                          'Open a supported job application page first.'
+                        )
+                        setSnackbarOpen(true)
+                      })
+                  }
+                )
+              }}
+            >
+              Fill this page
+            </Button>
+            <Button variant="outlined" onClick={() => setShowHistory(true)}>
+              Application History
+            </Button>
             <Button
               variant="outlined"
               onClick={() => {
@@ -117,6 +177,8 @@ export const App: FC<{}> = () => {
               </IconButton>
             </Tooltip>
           </Box>
+            </>
+          )}
         </Container>
         <Snackbar
           open={snackbarOpen}

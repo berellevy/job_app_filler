@@ -5,6 +5,11 @@ import { answers1010, migrate1010 } from './utils/storage/Answers1010'
 import { convert106To1010, convert1010To106 } from './utils/storage/DataStore'
 import { SavedAnswer } from './utils/storage/DataStoreTypes'
 import { migrateEducation } from './utils/storage/migrateEducationSectionNames'
+import { registerApplicationHistoryServer } from './applicationHistory/registerServer'
+import {
+  FILL_PAGE_MESSAGE_TYPE,
+  JAF_REQUEST_FILL_PAGE_EVENT,
+} from '@src/shared/applicationHistory/constants'
 
 // Regiser server and methods accessible to injected script.
 const server = new Server(process.env.CONTENT_SCRIPT_URL)
@@ -28,6 +33,8 @@ server.register('deleteAnswer', async (id: number) => {
   return answers1010.delete(id)
 })
 
+registerApplicationHistoryServer(server)
+
 // inject script
 function injectScript(filePath: string) {
   const script = document.createElement('script')
@@ -43,6 +50,10 @@ function injectScript(filePath: string) {
 chrome.runtime.onMessage.addListener((message, sender, sendResponse) => {
   if (message.type === 'SHOW_WHATS_NEW') {
     document.dispatchEvent(new CustomEvent(EVENT_LISTENER_ID))
+  }
+  if (message.type === FILL_PAGE_MESSAGE_TYPE) {
+    document.dispatchEvent(new CustomEvent(JAF_REQUEST_FILL_PAGE_EVENT))
+    sendResponse({ ok: true })
   }
 })
 

@@ -11,6 +11,12 @@ import React, {
 import { BaseFormInput } from './services/formFields/baseFormInput'
 import { EditableAnswerState } from './hooks/useEditableAnswerState'
 import { PopperState, usePopperState } from './hooks/usePopperState'
+import {
+  dispatchFieldFilled,
+  dispatchFieldSaved,
+  dispatchFillStarted,
+} from '@src/shared/applicationHistory/events'
+import { stringifyFieldValue } from './applicationHistory/fieldRegistry'
 
 export type FillButtonState = {
   isDisabled: boolean
@@ -92,9 +98,36 @@ export const ContextProvider: FC<{
 
   const handleFill = async () => {
     setFillButtonDisabled(true)
+    dispatchFillStarted({
+      triggerSource: 'fill',
+      applicationUrl: window.location.href,
+    })
     try {
       await backend.fill()
       await refresh()
+      const filledValue = stringifyFieldValue(backend.currentValue())
+      dispatchFieldFilled({
+        fieldKey: backend.uuid,
+        questionLabel: backend.fieldName || backend.fieldType,
+        section: backend.section,
+        fieldType: backend.fieldType,
+        filledValue,
+        status: backend.error ? 'error' : filledValue ? 'filled' : 'unmatched',
+        answerSource: 'fill',
+        timestamp: new Date().toISOString(),
+      })
+    } catch (error) {
+      dispatchFieldFilled({
+        fieldKey: backend.uuid,
+        questionLabel: backend.fieldName || backend.fieldType,
+        section: backend.section,
+        fieldType: backend.fieldType,
+        filledValue: stringifyFieldValue(backend.currentValue()),
+        status: 'error',
+        answerSource: 'fill',
+        timestamp: new Date().toISOString(),
+      })
+      throw error
     } finally {
       setFillButtonDisabled(false)
     }
@@ -122,12 +155,24 @@ export const ContextProvider: FC<{
     saveButton: {
       showSuccessBadge: editableAnswerState.answers.length > 0,
       clickHandler: () => {
-        saveButtonClickHandler(backend.fieldSnapshot, {
+        const result = saveButtonClickHandler(backend.fieldSnapshot, {
           moreInfoPopper,
           init,
           editableAnswerState,
           backend,
         })
+        const filledValue = stringifyFieldValue(backend.currentValue())
+        dispatchFieldSaved({
+          fieldKey: backend.uuid,
+          questionLabel: backend.fieldName || backend.fieldType,
+          section: backend.section,
+          fieldType: backend.fieldType,
+          filledValue,
+          status: filledValue ? 'filled' : 'unmatched',
+          answerSource: 'user',
+          timestamp: new Date().toISOString(),
+        })
+        return result
       },
     },
   }

@@ -9,6 +9,7 @@ import { App } from '../../App'
 import { SaveButtonClickHndler, saveButtonClickHandlers } from '../../hooks/saveButtonClickHandlers'
 import { EditableAnswer, useEditableAnswerState } from '../../hooks/useEditableAnswerState'
 import { contentScriptAPI } from '../contentScriptApi'
+import { registerFillField } from '../../applicationHistory/fieldRegistry'
 
 export type AnswerValueMethods = {
   displayComponent: FC<{ id: number }>
@@ -86,6 +87,7 @@ export abstract class BaseFormInput<AnswerType> {
     this.element.setAttribute('job-app-filler', this.uuid)
     this.listenForChanges()
     this.attachReactApp(<App backend={this} />, element)
+    registerFillField(this)
   }
 
   static async autoDiscover(node: Node = document) {
