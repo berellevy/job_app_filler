@@ -17,6 +17,7 @@ import {
   dispatchFillStarted,
 } from '@src/shared/applicationHistory/events'
 import { stringifyFieldValue } from './applicationHistory/fieldRegistry'
+import { fieldKeyFromContainer } from '@src/shared/applicationHistory/fieldIdentity'
 
 export type FillButtonState = {
   isDisabled: boolean
@@ -107,7 +108,11 @@ export const ContextProvider: FC<{
       await refresh()
       const filledValue = stringifyFieldValue(backend.currentValue())
       dispatchFieldFilled({
-        fieldKey: backend.uuid,
+        fieldKey: fieldKeyFromContainer(
+          backend.element,
+          backend.section,
+          backend.fieldName || backend.fieldType
+        ),
         questionLabel: backend.fieldName || backend.fieldType,
         section: backend.section,
         fieldType: backend.fieldType,
@@ -118,7 +123,11 @@ export const ContextProvider: FC<{
       })
     } catch (error) {
       dispatchFieldFilled({
-        fieldKey: backend.uuid,
+        fieldKey: fieldKeyFromContainer(
+          backend.element,
+          backend.section,
+          backend.fieldName || backend.fieldType
+        ),
         questionLabel: backend.fieldName || backend.fieldType,
         section: backend.section,
         fieldType: backend.fieldType,
@@ -163,13 +172,17 @@ export const ContextProvider: FC<{
         })
         const filledValue = stringifyFieldValue(backend.currentValue())
         dispatchFieldSaved({
-          fieldKey: backend.uuid,
+          fieldKey: fieldKeyFromContainer(
+            backend.element,
+            backend.section,
+            backend.fieldName || backend.fieldType
+          ),
           questionLabel: backend.fieldName || backend.fieldType,
           section: backend.section,
           fieldType: backend.fieldType,
           filledValue,
           status: filledValue ? 'filled' : 'unmatched',
-          answerSource: 'user',
+          answerSource: 'saved-answer',
           timestamp: new Date().toISOString(),
         })
         return result

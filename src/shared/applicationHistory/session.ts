@@ -1,3 +1,9 @@
+import {
+  identityForAnswer,
+  mergeLoggedAnswers,
+  normalizeQuestionLabel,
+  normalizeSection,
+} from './fieldIdentity'
 import { buildRunId } from './keys'
 import { renderRunToMarkdown } from './renderMarkdown'
 import { computeAnswerStats } from './sanitize'
@@ -30,14 +36,38 @@ function toLoggedAnswer(
 ): LoggedQuestionAnswer {
   return {
     fieldKey: detail.fieldKey,
-    questionLabel: detail.questionLabel,
-    section: detail.section ?? '',
+    questionLabel: normalizeQuestionLabel(detail.questionLabel),
+    section: normalizeSection(detail.section ?? ''),
     fieldType: detail.fieldType ?? '',
     filledValue: detail.filledValue,
     status: detail.status,
     answerSource: detail.answerSource ?? fallbackSource,
     timestamp: detail.timestamp ?? nowIso(),
   }
+}
+
+function findExistingAnswerKey(
+  session: ActiveFillSession,
+  answer: LoggedQuestionAnswer
+): string | null {
+  if (session.answers.has(answer.fieldKey)) {
+    return answer.fieldKey
+  }
+  const identity = identityForAnswer(answer)
+  const labelIdentity = `label:${normalizeSection(answer.section)}::${normalizeQuestionLabel(answer.questionLabel)}`
+  for (const [key, existing] of session.answers.entries()) {
+    if (identityForAnswer(existing) === identity) {
+      return key
+    }
+    const existingLabel = `label:${normalizeSection(existing.section)}::${normalizeQuestionLabel(existing.questionLabel)}`
+    if (
+      labelIdentity !== 'label::' &&
+      existingLabel === labelIdentity
+    ) {
+      return key
+    }
+  }
+  return null
 }
 
 export function startFillSession(
@@ -64,33 +94,39 @@ export function upsertSessionAnswer(
   fallbackSource: AnswerSource = 'fill'
 ): void {
   const answer = toLoggedAnswer(detail, fallbackSource)
-  session.answers.set(answer.fieldKey, answer)
+  const existingKey = findExistingAnswerKey(session, answer)
+  if (!existingKey) {
+    session.answers.set(answer.fieldKey, answer)
+    return
+  }
+  const existing = session.answers.get(existingKey)
+  if (!existing) {
+    session.answers.set(answer.fieldKey, answer)
+    return
+  }
+  const merged = mergeLoggedAnswers(existing, answer)
+  if (existingKey !== merged.fieldKey) {
+    session.answers.delete(existingKey)
+  }
+  session.answers.set(merged.fieldKey, merged)
 }
 
 export function mergeCapturedFields(session: ActiveFillSession): void {
   session.capture.fields.forEach((field) => {
-    if (session.answers.has(field.fieldKey)) {
-      const existing = session.answers.get(field.fieldKey)
-      if (existing && !existing.filledValue && field.filledValue) {
-        session.answers.set(field.fieldKey, {
-          ...existing,
-          filledValue: field.filledValue,
-          status: field.status,
-          timestamp: nowIso(),
-        })
-      }
-      return
-    }
-    session.answers.set(field.fieldKey, {
-      fieldKey: field.fieldKey,
-      questionLabel: field.questionLabel,
-      section: field.section,
-      fieldType: field.fieldType,
-      filledValue: field.filledValue,
-      status: field.status,
-      answerSource: 'page',
-      timestamp: nowIso(),
-    })
+    upsertSessionAnswer(
+      session,
+      {
+        fieldKey: field.fieldKey,
+        questionLabel: field.questionLabel,
+        section: field.section,
+        fieldType: field.fieldType,
+        filledValue: field.filledValue,
+        status: field.status,
+        answerSource: 'page',
+        timestamp: nowIso(),
+      },
+      'page'
+    )
   })
 }
 

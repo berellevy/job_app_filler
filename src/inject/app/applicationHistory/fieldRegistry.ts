@@ -1,5 +1,6 @@
 export interface RegisteredFillField {
   uuid: string
+  element: HTMLElement
   fieldType: string
   fieldName: string
   section: string

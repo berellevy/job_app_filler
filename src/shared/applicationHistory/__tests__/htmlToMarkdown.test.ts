@@ -66,4 +66,25 @@ describe('HTML to Markdown conversion', () => {
     )
     expect(fields.some((field) => field.fieldKey === 'jaf-ignore')).toBe(false)
   })
+
+  it('excludes cookie and privacy-consent banners from job snapshots', () => {
+    document.body.innerHTML = `
+      <main>
+        <h1>Role</h1>
+        <p>Visible description text that is definitely long enough to count as a job description region.</p>
+        <div class="cc-window">Cookie consent</div>
+        <div class="cookie-banner">We use cookies</div>
+        <div id="cookie-notice">Cookie notice</div>
+        <div aria-label="Cookie settings">Cookie settings</div>
+        <div class="privacy-notice">🍪 Dismiss Privacy Notice</div>
+      </main>
+    `
+    const markdown = extractJobDescriptionMarkdown(document)
+    expect(markdown).toContain('Visible description text')
+    expect(markdown).not.toContain('Cookie consent')
+    expect(markdown).not.toContain('We use cookies')
+    expect(markdown).not.toContain('Cookie notice')
+    expect(markdown).not.toContain('Cookie settings')
+    expect(markdown).not.toContain('Dismiss Privacy Notice')
+  })
 })

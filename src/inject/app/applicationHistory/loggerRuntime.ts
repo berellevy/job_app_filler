@@ -135,10 +135,10 @@ function handleDomEdit(event: Event): void {
       fieldType: field.fieldType,
       filledValue: field.filledValue,
       status: field.status,
-      answerSource: 'user',
+      answerSource: 'edit',
       timestamp: new Date().toISOString(),
     }
-    upsertSessionAnswer(session as ActiveFillSession, detail, 'user')
+    upsertSessionAnswer(session as ActiveFillSession, detail, 'edit')
   })
   scheduleAutoComplete()
 }

@@ -1,3 +1,7 @@
+import {
+  buildDeterministicFieldKey,
+  normalizeQuestionLabel,
+} from './fieldIdentity'
 import { isJafUiElement } from './htmlToMarkdown'
 import type { AnswerStatus, CapturedFormField } from './types'
 
@@ -58,7 +62,7 @@ function labelForControl(element: HTMLElement, doc: Document): string {
   const wrappingLabel = element.closest('label')
   const wrappingText = wrappingLabel?.textContent?.replace(/\s+/g, ' ').trim()
   if (wrappingText) {
-    return wrappingText
+    return normalizeQuestionLabel(wrappingText)
   }
   const placeholder = element.getAttribute('placeholder')?.trim()
   if (placeholder) {
@@ -94,14 +98,16 @@ function sectionForControl(element: HTMLElement): string {
   return groupLabel ?? ''
 }
 
-function fieldKeyFor(element: HTMLElement, label: string): string {
-  return (
-    element.getAttribute('id') ||
-    element.getAttribute('name') ||
-    element.getAttribute('data-qa') ||
-    element.getAttribute('data-automation-id') ||
-    label
-  )
+function fieldKeyFor(element: HTMLElement, label: string, section: string): string {
+  return buildDeterministicFieldKey({
+    id: element.getAttribute('id'),
+    name:
+      element.getAttribute('name') ||
+      element.getAttribute('data-qa') ||
+      element.getAttribute('data-automation-id'),
+    section,
+    label,
+  })
 }
 
 function valueForControl(element: HTMLElement): string {
@@ -174,12 +180,18 @@ function collectRadioGroups(doc: Document, seen: Set<string>): CapturedFormField
     }
     seen.add(`radio:${key}`)
     const selected = group.find((input) => input.checked)
-    const label = labelForControl(group[0], doc)
+    const label = normalizeQuestionLabel(labelForControl(group[0], doc))
+    const section = sectionForControl(group[0])
     const value = selected ? selected.value : ''
     fields.push({
-      fieldKey: key,
+      fieldKey: buildDeterministicFieldKey({
+        id: group[0].id,
+        name: key,
+        section,
+        label,
+      }),
       questionLabel: label,
-      section: sectionForControl(group[0]),
+      section,
       fieldType: 'radio',
       filledValue: value,
       status: statusFor(group[0], value),
@@ -205,8 +217,9 @@ export function captureFormFields(doc: Document): CapturedFormField[] {
         return
       }
     }
-    const label = labelForControl(node, doc)
-    const key = fieldKeyFor(node, label)
+    const label = normalizeQuestionLabel(labelForControl(node, doc))
+    const section = sectionForControl(node)
+    const key = fieldKeyFor(node, label, section)
     if (seen.has(key)) {
       return
     }
@@ -215,7 +228,7 @@ export function captureFormFields(doc: Document): CapturedFormField[] {
     fields.push({
       fieldKey: key,
       questionLabel: label,
-      section: sectionForControl(node),
+      section,
       fieldType: fieldTypeFor(node),
       filledValue: value,
       status: statusFor(node, value),

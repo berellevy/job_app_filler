@@ -4,6 +4,7 @@ import {
   dispatchFillStarted,
 } from '@src/shared/applicationHistory/events'
 import type { TriggerSource } from '@src/shared/applicationHistory/types'
+import { fieldKeyFromContainer } from '@src/shared/applicationHistory/fieldIdentity'
 import {
   getRegisteredFillFields,
   stringifyFieldValue,
@@ -39,7 +40,11 @@ export async function fillRegisteredFieldsAndLog(
       await field.fill()
       const filledValue = stringifyFieldValue(field.currentValue())
       dispatchFieldFilled({
-        fieldKey: field.uuid,
+        fieldKey: fieldKeyFromContainer(
+          field.element,
+          field.section,
+          field.fieldName || field.fieldType
+        ),
         questionLabel: field.fieldName || field.fieldType,
         section: field.section,
         fieldType: field.fieldType,
@@ -50,7 +55,11 @@ export async function fillRegisteredFieldsAndLog(
       })
     } catch (error) {
       dispatchFieldFilled({
-        fieldKey: field.uuid,
+        fieldKey: fieldKeyFromContainer(
+          field.element,
+          field.section,
+          field.fieldName || field.fieldType
+        ),
         questionLabel: field.fieldName || field.fieldType,
         section: field.section,
         fieldType: field.fieldType,

@@ -20,6 +20,7 @@ import {
   safeFilename,
 } from '@src/shared/applicationHistory/exportHistory'
 import { MarkdownBlock } from './MarkdownBlock'
+import { formatHistoryTimestamp } from '@src/shared/applicationHistory/formatTime'
 
 export const RunDetail: FC<{
   run: ApplicationRunSnapshot
@@ -46,8 +47,8 @@ export const RunDetail: FC<{
         <Chip size="small" label={`${run.skippedCount} skipped`} />
         <Chip size="small" label={`${run.errorCount} errors`} />
       </Stack>
-      <Typography variant="caption">
-        Triggered {run.triggeredAt} via {run.triggerSource}
+      <Typography variant="caption" title={run.triggeredAt}>
+        Triggered {formatHistoryTimestamp(run.triggeredAt)} via {run.triggerSource}
       </Typography>
       <Stack direction="row" spacing={1} flexWrap="wrap" useFlexGap>
         <Button

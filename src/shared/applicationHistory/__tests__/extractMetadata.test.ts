@@ -17,6 +17,8 @@ describe('ATS metadata and posting keys', () => {
     expect(metadata.companySlug).toBe('faire')
     expect(metadata.externalJobId).toBe('8872787002')
     expect(metadata.postingKey).toBe('greenhouse:faire:8872787002')
+    expect(metadata.companyName).toBe('Faire')
+    expect(metadata.companySlug).toBe('faire')
     expect(metadata.jobTitle).toContain('Senior Software Engineer')
   })
 
@@ -26,6 +28,7 @@ describe('ATS metadata and posting keys', () => {
       docWith('<h1>Product Engineer</h1>')
     )
     expect(metadata.postingKey).toBe('greenhouse:pallet:5307647007')
+    expect(metadata.companyName).toBe('Pallet')
     expect(metadata.canonicalUrl).toBe(
       'https://job-boards.greenhouse.io/pallet/jobs/5307647007'
     )
@@ -50,6 +53,16 @@ describe('ATS metadata and posting keys', () => {
     expect(metadata.postingKey).toBe(
       'lever:blinq:5056e8cd-e3d6-49b6-8d6e-0436bebeac3d'
     )
+    expect(metadata.companyName).toBe('Blinq')
+  })
+
+  it('strips a redundant Lever company prefix from the job title', () => {
+    const metadata = extractJobMetadata(
+      'https://jobs.lever.co/blinq/5056e8cd-e3d6-49b6-8d6e-0436bebeac3d/apply',
+      docWith('<div class="posting-headline"><h2>Blinq - Account Executive</h2></div>')
+    )
+    expect(metadata.companyName).toBe('Blinq')
+    expect(metadata.jobTitle).toBe('Account Executive')
   })
 
   it('extracts Ashby job URLs', () => {

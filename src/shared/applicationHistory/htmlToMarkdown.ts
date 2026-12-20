@@ -45,6 +45,29 @@ function isHiddenElement(element: Element): boolean {
   return /display\s*:\s*none/i.test(style) || /visibility\s*:\s*hidden/i.test(style)
 }
 
+export function isConsentBannerElement(element: Element): boolean {
+  if (element.classList.contains('cc-window') || element.classList.contains('cc-banner')) {
+    return true
+  }
+  const className = classNameOf(element).toLowerCase()
+  const id = (element.id ?? '').toLowerCase()
+  const aria = (element.getAttribute('aria-label') ?? '').toLowerCase()
+  if (className.includes('cookie') || id.includes('cookie') || aria.includes('cookie')) {
+    return true
+  }
+  if (
+    className.includes('privacy-notice') ||
+    className.includes('privacy_notice') ||
+    className.includes('consent-banner') ||
+    id.includes('privacy-notice') ||
+    aria.includes('privacy notice')
+  ) {
+    return true
+  }
+  const text = (element.textContent ?? '').replace(/\s+/g, ' ').trim().toLowerCase()
+  return text.includes('dismiss privacy notice') && text.length < 80
+}
+
 function shouldSkipElement(element: Element): boolean {
   if (SKIP_TAGS.has(element.tagName)) {
     return true
@@ -53,6 +76,9 @@ function shouldSkipElement(element: Element): boolean {
     return true
   }
   if (isJafUiElement(element)) {
+    return true
+  }
+  if (isConsentBannerElement(element)) {
     return true
   }
   if (isHiddenElement(element)) {
@@ -273,5 +299,12 @@ export function extractJobDescriptionMarkdown(doc: Document): string {
   clone.querySelectorAll('[class*="jaf-"], .jaf-widget').forEach((node) => {
     node.remove()
   })
+  clone
+    .querySelectorAll(
+      '.cc-window, .cc-banner, [class*="cookie"], [id*="cookie"], [aria-label*="cookie" i], [class*="privacy-notice"], [id*="privacy-notice"]'
+    )
+    .forEach((node) => {
+      node.remove()
+    })
   return htmlToMarkdown(clone)
 }

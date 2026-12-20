@@ -35,6 +35,10 @@ import {
   exportAllHistoryJson,
 } from '@src/shared/applicationHistory/exportHistory'
 import { RunDetail } from './RunDetail'
+import {
+  formatHistoryTimestamp,
+  pluralizeRuns,
+} from '@src/shared/applicationHistory/formatTime'
 
 export const ApplicationHistoryApp: FC<{
   compact?: boolean
@@ -156,7 +160,8 @@ export const ApplicationHistoryApp: FC<{
         </Button>
         {!compact && (
           <Typography variant="body2" sx={{ alignSelf: 'center' }}>
-            {visibleRuns.length} runs · {visiblePostings.length} postings
+            {pluralizeRuns(visibleRuns.length)} · {visiblePostings.length}{' '}
+            {visiblePostings.length === 1 ? 'posting' : 'postings'}
           </Typography>
         )}
       </Stack>
@@ -170,7 +175,8 @@ export const ApplicationHistoryApp: FC<{
             >
               <ListItemText
                 primary={`${run.companyName || 'Unknown'} — ${run.jobTitle || 'Untitled'}`}
-                secondary={`${run.atsType} · ${run.filledCount}/${run.totalFields} filled · ${run.triggeredAt}`}
+                secondary={`${run.atsType} · ${run.filledCount}/${run.totalFields} filled · ${formatHistoryTimestamp(run.triggeredAt)}`}
+                secondaryTypographyProps={{ title: run.triggeredAt }}
               />
             </ListItemButton>
           ))}
@@ -189,7 +195,7 @@ export const ApplicationHistoryApp: FC<{
             >
               <ListItemText
                 primary={`${posting.companyName || posting.companySlug} — ${posting.jobTitle || 'Untitled'}`}
-                secondary={`${posting.atsType} · ${posting.externalJobId} · ${posting.runIds.length} runs`}
+                secondary={`${posting.atsType} · ${posting.externalJobId} · ${pluralizeRuns(posting.runIds.length)}`}
               />
               <Chip size="small" label={`${posting.runIds.length}`} />
             </ListItemButton>
@@ -223,8 +229,9 @@ export const ApplicationHistoryApp: FC<{
                 onClick={() => setSelectedRunId(run.runId)}
               >
                 <ListItemText
-                  primary={run.triggeredAt}
+                  primary={formatHistoryTimestamp(run.triggeredAt)}
                   secondary={`${run.filledCount}/${run.totalFields} filled · ${run.triggerSource}`}
+                  primaryTypographyProps={{ title: run.triggeredAt }}
                 />
               </ListItemButton>
             ))}

@@ -27,6 +27,7 @@ function titleFromDocument(doc: Document): string {
       '[data-automation-id="jobPostingHeader"]',
       '.app-title',
       '.posting-headline h2',
+      'h2',
       '[class*="job-title"]',
       '[class*="jobTitle"]',
     ]) ||
@@ -45,15 +46,45 @@ function locationFromDocument(doc: Document): string {
   ])
 }
 
-function companyFromDocument(doc: Document, fallback: string): string {
-  return (
-    textOf(doc, [
-      '[data-automation-id="company"]',
-      '.company-name',
-      '[class*="company-name"]',
-      'meta[property="og:site_name"]',
-    ]) || fallback
+export function titleCaseCompanyName(value: string): string {
+  const trimmed = value.trim()
+  if (!trimmed) {
+    return ''
+  }
+  if (trimmed !== trimmed.toLowerCase() && /[A-Z]/.test(trimmed)) {
+    return trimmed
+  }
+  return trimmed
+    .split(/[-_\s]+/)
+    .filter(Boolean)
+    .map((part) => part.charAt(0).toUpperCase() + part.slice(1).toLowerCase())
+    .join(' ')
+}
+
+export function stripRedundantCompanyPrefix(
+  jobTitle: string,
+  companyName: string
+): string {
+  const title = jobTitle.trim()
+  const company = companyName.trim()
+  if (!title || !company) {
+    return title
+  }
+  const prefix = new RegExp(
+    `^${company.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')}\\s*[-:|]\\s*`,
+    'i'
   )
+  return title.replace(prefix, '').trim() || title
+}
+
+function companyFromDocument(doc: Document, fallback: string): string {
+  const fromDom = textOf(doc, [
+    '[data-automation-id="company"]',
+    '.company-name',
+    '[class*="company-name"]',
+    'meta[property="og:site_name"]',
+  ])
+  return titleCaseCompanyName(fromDom || fallback)
 }
 
 function detectAtsType(url: URL): AtsType {
@@ -239,12 +270,21 @@ export function extractJobMetadata(
           canonicalUrl
         )
 
+  const companyName = titleCaseCompanyName(
+    extracted.companyName || extracted.companySlug
+  )
+  const rawTitle = titleFromDocument(doc)
+  const jobTitle =
+    atsType === 'lever'
+      ? stripRedundantCompanyPrefix(rawTitle, companyName)
+      : rawTitle
+
   return {
     atsType,
-    companyName: extracted.companyName || extracted.companySlug,
+    companyName,
     companySlug: extracted.companySlug,
     externalJobId: extracted.externalJobId,
-    jobTitle: titleFromDocument(doc),
+    jobTitle,
     location: locationFromDocument(doc),
     canonicalUrl,
     postingKey,

@@ -33,6 +33,8 @@ export type AnswerSource =
   | 'user'
   | 'page'
   | 'fill'
+  | 'saved-answer'
+  | 'edit'
   | 'unknown'
 
 export interface JobMetadata {
