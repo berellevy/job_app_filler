@@ -15,6 +15,7 @@ module.exports = {
     inject: path.resolve('src/inject/inject.ts'),
     background: path.resolve('src/background/background.ts'),
     contentScript: path.resolve('src/contentScript/contentScript.ts'),
+    botApiMain: path.resolve('src/botApi/mainWorld.ts'),
   },
   module: {
     rules: [

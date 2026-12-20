@@ -1,0 +1,128 @@
+<form id="application-form" method="POST">
+  <div class="section page-centered application-form">
+    <h4>Submit your application</h4>
+    <ul>
+      <li class="application-question resume">
+        <label>
+          <div class="application-label">Resume/CV <span class="required">✱</span></div>
+          <div class="application-field">
+            <input class="application-file-input" data-qa="input-resume" id="resume-upload-input" name="resume" type="file" />
+          </div>
+        </label>
+      </li>
+      <li class="application-question">
+        <label>
+          <div class="application-label">Full name<span class="required">✱</span></div>
+          <div class="application-field">
+            <input type="text" data-qa="name-input" name="name" required />
+          </div>
+        </label>
+      </li>
+      <li class="application-question">
+        <div class="application-label multiple-select">Pronouns</div>
+        <div class="application-field">
+          <ul data-qa="candidatePronounsCheckboxes">
+            <li><label><input type="checkbox" name="pronouns" value="He/him" /><span class="application-answer-alternative">He/him</span></label></li>
+            <li><label><input type="checkbox" name="pronouns" value="She/her" /><span class="application-answer-alternative">She/her</span></label></li>
+            <li><label><input type="checkbox" name="pronouns" value="They/them" /><span class="application-answer-alternative">They/them</span></label></li>
+          </ul>
+        </div>
+      </li>
+      <li class="application-question">
+        <label>
+          <div class="application-label">Email<span class="required">✱</span></div>
+          <div class="application-field">
+            <input name="email" data-qa="email-input" type="email" required />
+          </div>
+        </label>
+      </li>
+      <li class="application-question">
+        <label>
+          <div class="application-label">Phone <span class="required">✱</span></div>
+          <div class="application-field">
+            <input type="text" data-qa="phone-input" name="phone" required />
+          </div>
+        </label>
+      </li>
+      <li class="application-question">
+        <label>
+          <div class="application-label">Current company</div>
+          <div class="application-field">
+            <input type="text" data-qa="org-input" name="org" />
+          </div>
+        </label>
+      </li>
+      <li class="application-question">
+        <label>
+          <div class="application-label">LinkedIn URL</div>
+          <div class="application-field">
+            <input type="text" name="urls[LinkedIn]" />
+          </div>
+        </label>
+      </li>
+    </ul>
+  </div>
+  <div class="section page-centered application-form" data-qa="additional-cards">
+    <h4 data-qa="card-name">Work Eligibility</h4>
+    <ul>
+      <li class="application-question custom-question">
+        <div>
+          <div class="application-label full-width dropdown">
+            <div class="text">Are you legally authorized to work in the United States?<span class="required">✱</span></div>
+          </div>
+          <div class="application-field full-width required-field">
+            <div class="application-dropdown">
+              <select name="cards[auth][field0]" required>
+                <option value="">Select...</option>
+                <option value="Yes">Yes</option>
+                <option value="No">No</option>
+              </select>
+            </div>
+          </div>
+        </div>
+      </li>
+      <li class="application-question custom-question">
+        <div>
+          <div class="application-label full-width multiple-choice">
+            <div class="text">Are you willing to relocate if needed?<span class="required">✱</span></div>
+          </div>
+          <div class="application-field full-width required-field">
+            <ul data-qa="multiple-choice">
+              <li><label><input type="radio" name="cards[relocate][field0]" value="Yes" required /><span class="application-answer-alternative">Yes</span></label></li>
+              <li><label><input type="radio" name="cards[relocate][field0]" value="No" required /><span class="application-answer-alternative">No</span></label></li>
+            </ul>
+          </div>
+        </div>
+      </li>
+      <li class="application-question custom-question">
+        <div>
+          <div class="application-label full-width textarea">
+            <div class="text">Please briefly describe your relevant experience.</div>
+          </div>
+          <div class="application-field full-width">
+            <textarea class="card-field-input" name="cards[cover][field0]"></textarea>
+          </div>
+        </div>
+      </li>
+    </ul>
+  </div>
+  <div class="section eeo-section page-centered application-form" data-qa="eeo-section">
+    <h4>U.S. Equal Employment Opportunity information</h4>
+    <div class="application-question">
+      <label>
+        <div class="application-label">Gender</div>
+        <div class="application-field">
+          <div class="application-dropdown">
+            <select name="eeo[gender]">
+              <option value="">Select ...</option>
+              <option value="Male">Male</option>
+              <option value="Female">Female</option>
+              <option value="Decline to self-identify">Decline to self-identify</option>
+            </select>
+          </div>
+        </div>
+      </label>
+    </div>
+  </div>
+  <button type="submit" class="postings-btn template-btn-submit">Submit application</button>
+</form>
