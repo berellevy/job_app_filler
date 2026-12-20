@@ -9,6 +9,8 @@ import {
 import React, { FC, useEffect } from 'react'
 
 import { useAppContext } from '../../../AppContext'
+import { TemplatePreview } from '@src/shared/components/TemplatePreview'
+import { extractPageContext } from '@src/shared/templates/context'
 import {
   EditIcon,
   CloseIcon,
@@ -70,6 +72,10 @@ export const AnswerValueBackupStrings: FC<{ id: number }> = ({ id }) => {
               {!valueEditable ? (
                 <>
                   <Typography display="inline-flex">{answer}</Typography>
+                  <TemplatePreview
+                    value={answer}
+                    context={extractPageContext(document, backend.path.fieldName)}
+                  />
                   <IconButton
                     onClick={() => setValueEditable(answerValueId, true)}
                   >

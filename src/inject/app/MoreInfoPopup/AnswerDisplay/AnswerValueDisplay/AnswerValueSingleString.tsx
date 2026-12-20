@@ -10,6 +10,9 @@ import React, { FC } from 'react'
 
 import { CloseIcon, EditIcon, InputIcon } from '@src/shared/utils/icons'
 import { useAppContext } from '../../../AppContext'
+import { TemplatePreview } from '@src/shared/components/TemplatePreview'
+import { TemplateChips } from '@src/shared/components/TemplateChips'
+import { extractPageContext } from '@src/shared/templates/context'
 
 export const AnswerValueSingleString: FC<{ id: number }> = ({ id }) => {
   const {
@@ -48,6 +51,15 @@ export const AnswerValueSingleString: FC<{ id: number }> = ({ id }) => {
               ),
             }}
           />
+          <TemplateChips
+            onInsert={(value) =>
+              setEditedValue(id, `${editedAnswer.value || ''}${value}`)
+            }
+          />
+          <TemplatePreview
+            value={editedAnswer.value}
+            context={extractPageContext(document, backend.path.fieldName)}
+          />
         </Collapse>
       ) : (
         <>
@@ -55,6 +67,10 @@ export const AnswerValueSingleString: FC<{ id: number }> = ({ id }) => {
           <IconButton onClick={() => setEditable(id, true)}>
             <EditIcon />
           </IconButton>
+          <TemplatePreview
+            value={editedAnswer.value}
+            context={extractPageContext(document, backend.path.fieldName)}
+          />
         </>
       )}
     </>

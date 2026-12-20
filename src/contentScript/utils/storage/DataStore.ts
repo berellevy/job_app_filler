@@ -1,11 +1,27 @@
 import elasticlunr from 'elasticlunr'
 import { NewAnswer, SavedAnswer } from './DataStoreTypes'
 import { Answer, FieldPath } from '@src/shared/utils/types'
+import { rankAnswerMatches } from '@src/shared/matching/ranking'
+import { MatchInspection } from '@src/shared/answers/types'
+
+const extrasFrom = (source: {
+  aliases?: string[]
+  matchingRules?: SavedAnswer['matchingRules']
+  variants?: SavedAnswer['variants']
+}) => ({
+  ...(source.aliases ? { aliases: source.aliases } : {}),
+  ...(source.matchingRules ? { matchingRules: source.matchingRules } : {}),
+  ...(source.variants ? { variants: source.variants } : {}),
+})
 
 export const convert106To1010 = (
   answer106: Answer
 ): NewAnswer | SavedAnswer => {
-  const answer1010 = { answer: answer106.answer, ...answer106.path }
+  const answer1010 = {
+    answer: answer106.answer,
+    ...answer106.path,
+    ...extrasFrom(answer106),
+  }
   const { matchType, id } = answer106
   if (id !== undefined) {
     ;(answer1010 as SavedAnswer).id = id
@@ -21,8 +37,17 @@ export const convert1010To106 = (
 ): Answer => {
   const { section, fieldType, fieldName, answer, id, matchType } =
     answer1010 as SavedAnswer
-  return { answer, id, matchType, path: { section, fieldName, fieldType } }
+  return {
+    answer,
+    id,
+    matchType,
+    path: { section, fieldName, fieldType },
+    ...extrasFrom(answer1010 as SavedAnswer),
+  }
 }
+
+const indexedFieldName = (record: { fieldName: string; aliases?: string[] }) =>
+  `${record.fieldName} ${(record.aliases || []).join(' ')}`.trim()
 
 const tsIndex = () => {
   const index = elasticlunr<{ fieldName: string; id: number }>()
@@ -99,7 +124,7 @@ export class DataStore {
     const savedAnswer = { ...item, id }
     this.store.set(id, savedAnswer) // Store the item with the new ID
     this.exactMatchIndex.add(item.fieldName, id)
-    this.ts_index.addDoc({ fieldName: item.fieldName, id })
+    this.ts_index.addDoc({ fieldName: indexedFieldName(savedAnswer), id })
     this.persist() // Persist the data to chrome.storage.local
     return savedAnswer // Return the assigned ID
   }
@@ -117,7 +142,7 @@ export class DataStore {
     const record = this.store.get(id)
     if (record) {
       this.exactMatchIndex.delete(record.fieldName, id)
-      this.ts_index.removeDoc({ fieldName: record.fieldName, id })
+      this.ts_index.removeDoc({ fieldName: indexedFieldName(record), id })
       this.store.delete(id)
       this.persist()
       return true
@@ -157,13 +182,17 @@ export class DataStore {
   // Load the store and current ID from chrome.storage.local
   async load() {
     const result = await chrome.storage.local.get(this.name)
+    this.store = new Map()
+    this.exactMatchIndex = new ExactMatchIndex()
+    this.ts_index = tsIndex()
+    this.autoIncrement = 0
     if (result[this.name]) {
       const { store, autoIncrement } = result[this.name]
       this.store = new Map(store) // Convert array back to Map
       this.autoIncrement = autoIncrement // Restore the current ID
-      store.forEach(([id, { fieldName }]) => {
-        this.exactMatchIndex.add(fieldName, id)
-        this.ts_index.addDoc({ fieldName, id })
+      store.forEach(([id, record]) => {
+        this.exactMatchIndex.add(record.fieldName, id)
+        this.ts_index.addDoc({ fieldName: indexedFieldName(record), id })
       })
     }
     this.loaded = true
@@ -192,19 +221,23 @@ export class DataStore {
     })
   }
 
-  search({ fieldName, section, fieldType }: FieldPath): SavedAnswer[] {
-    const limit = 10
-    // get matches
-    const exactMatches = this.exactSearch(fieldName)
-    const tsMatches = this.tsSearch(fieldName)
-    // combine matches
-    const results = []
-    this.pushResults(results, exactMatches)
-    this.pushResults(results, tsMatches)
-    // filter matches
-    const filteredResults = results.filter((answer: SavedAnswer) => {
-      return answer.fieldType === fieldType && answer.section === section
+  inspectSearch(
+    query: FieldPath & { company?: string; role?: string }
+  ): MatchInspection {
+    return rankAnswerMatches(this.getAll(), {
+      fieldName: query.fieldName,
+      fieldType: query.fieldType,
+      section: query.section,
+      company: query.company,
+      role: query.role,
     })
-    return filteredResults.slice(0, limit)
+  }
+
+  search({ fieldName, section, fieldType }: FieldPath): SavedAnswer[] {
+    const inspection = this.inspectSearch({ fieldName, section, fieldType })
+    return inspection.fillMatches.map((match) => {
+      const record = this.get(match.id)
+      return { ...record, matchType: match.matchType }
+    })
   }
 }

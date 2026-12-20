@@ -1,6 +1,13 @@
 # Change Log
 All significant changes to this project will be documented in this file.
 
+## [Unreleased]
+
+### Added
+- Options Answer Manager with CRUD, import/export, match inspector, resume/bio context, and local BYO AI settings.
+- `{{...}}` template engine for dates, page context, math, and optional `{{ai: ...}}` prompts.
+- Inline per-question match ranking inspector.
+
 ## [2.1.2] - 2024-12-10
 
 ### Added

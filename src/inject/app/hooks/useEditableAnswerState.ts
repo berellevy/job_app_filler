@@ -158,9 +158,13 @@ export const useEditableAnswerState = (
 
   const saveAnswer: EditableAnswerState['saveAnswer'] = async (id) => {
     const { editedAnswer, isNew } = answers.find((a) => a.id === id)
+    const original = answers.find((a) => a.id === id)?.originalAnswer
     const answerForSave = {
       answer: backend.answerValue.prepForSave(editedAnswer.value),
       path: editedAnswer.path,
+      aliases: original?.aliases,
+      matchingRules: original?.matchingRules,
+      variants: original?.variants,
     }
     const method = isNew ? 'addAnswer' : 'updateAnswer'
     const answer = isNew ? { ...answerForSave } : { ...answerForSave, id }

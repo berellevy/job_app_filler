@@ -5,7 +5,9 @@
   "main": "index.js",
   "scripts": {
     "start": "webpack --watch --progress --config webpack.dev.js",
-    "build": "webpack --watch --progress --config webpack.prod.js",
+    "build": "webpack --progress --config webpack.prod.js",
+    "build:watch": "webpack --watch --progress --config webpack.prod.js",
+    "test": "vitest run",
     "release": "node release.js"
   },
   "author": "Berel Levy",
@@ -39,7 +41,8 @@
     "ts-loader": "^9.5.1",
     "typescript": "^5.5.2",
     "uuid": "^10.0.0",
-    "webpack": "^5.92.1",
+    "vitest": "^5.1.2",
+    "webpack": "5.92.1",
     "webpack-cli": "^5.1.4",
     "webpack-merge": "^5.10.0"
   }

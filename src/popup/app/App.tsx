@@ -40,6 +40,14 @@ export const App: FC<{}> = () => {
           <Typography variant="h6" sx={{mb: 1}}>
             The Best Autofill Since Sliced Bread.
           </Typography>
+          <Stack direction={'row'} spacing={1} sx={{ mb: 1 }}>
+            <Button
+              variant="contained"
+              onClick={() => chrome.runtime.openOptionsPage()}
+            >
+              Answer Manager
+            </Button>
+          </Stack>
           <Stack direction={'row'} spacing={1}>
             <Button
               variant="outlined"

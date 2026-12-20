@@ -31,7 +31,11 @@ export type Answer<T = any> = {
   path: FieldPath | null
   hasAnswer?: boolean
   matchType?: string
-  id?: number 
+  id?: number
+  aliases?: string[]
+  matchingRules?: import('../answers/types').MatchingRule[]
+  variants?: import('../answers/types').AnswerVariant[]
+  resolveError?: string
 }
 
 /**
