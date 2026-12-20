@@ -126,13 +126,30 @@ export function optionLabel(input: HTMLInputElement): string {
   return normalizeLabel(input.value) || normalizeLabel(input.getAttribute('aria-label'))
 }
 
+function yesNoAlias(value: string): string {
+  const lowered = normalizeLabel(value).toLowerCase()
+  if (['true', 'yes', 'y', '1'].includes(lowered)) {
+    return 'yes'
+  }
+  if (['false', 'no', 'n', '0'].includes(lowered)) {
+    return 'no'
+  }
+  return lowered
+}
+
 export async function fillRadioGroup(
   radios: HTMLInputElement[],
   value: string
 ): Promise<void> {
+  const wanted = yesNoAlias(value)
   const match = radios.find((radio) => {
     const label = optionLabel(radio)
-    return textsEqual(radio.value, value) || textsEqual(label, value)
+    return (
+      textsEqual(radio.value, value) ||
+      textsEqual(label, value) ||
+      yesNoAlias(radio.value) === wanted ||
+      yesNoAlias(label) === wanted
+    )
   })
   if (!match) {
     throw new Error(`No matching radio option for "${value}"`)
@@ -183,17 +200,35 @@ export async function fillYesNoButtons(
   buttons: HTMLElement[],
   value: string
 ): Promise<void> {
+  const wanted = yesNoAlias(value)
   const match = buttons.find((button) => {
     const option = button.getAttribute('data-option') || ''
-    return textsEqual(option, value) || textsEqual(button.textContent || '', value)
+    const text = button.textContent || ''
+    return (
+      textsEqual(option, value) ||
+      textsEqual(text, value) ||
+      yesNoAlias(option) === wanted ||
+      yesNoAlias(text) === wanted
+    )
   })
   if (!match) {
     throw new Error(`No matching Yes/No option for "${value}"`)
   }
-  for (const button of buttons) {
-    button.setAttribute('aria-pressed', button === match ? 'true' : 'false')
-  }
   safeClick(match)
+  match.dispatchEvent(new MouseEvent('mousedown', { bubbles: true }))
+  match.dispatchEvent(new MouseEvent('mouseup', { bubbles: true }))
+  await sleep(30)
+  const pressed = buttons.some(
+    (button) =>
+      button === match &&
+      (button.getAttribute('aria-pressed') === 'true' ||
+        button.getAttribute('aria-checked') === 'true')
+  )
+  if (!pressed) {
+    for (const button of buttons) {
+      button.setAttribute('aria-pressed', button === match ? 'true' : 'false')
+    }
+  }
 }
 
 function visibleOptions(root: ParentNode): HTMLElement[] {

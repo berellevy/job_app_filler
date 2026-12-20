@@ -76,7 +76,7 @@ export function scanLeverFields(documentRef: Document = document): InternalField
         required,
         currentValue: file.files?.[0]?.name || file.value || null,
         elements: [file],
-        name: file.name,
+        name: file.name || file.getAttribute('data-qa') || 'resume',
         fill: async () => {
           throw new Error(
             'File inputs cannot be filled programmatically from a string value'
@@ -102,7 +102,7 @@ export function scanLeverFields(documentRef: Document = document): InternalField
           label: optionLabel(radio) || radio.value,
         })),
         elements: radios,
-        name: radios[0].name,
+        name: radios[0].name || radios[0].getAttribute('data-qa') || undefined,
         fill: async (value) => fillRadioGroup(radios, valueToString(value)),
       })
       continue
@@ -127,7 +127,7 @@ export function scanLeverFields(documentRef: Document = document): InternalField
           label: optionLabel(checkbox) || checkbox.value,
         })),
         elements: checkboxes,
-        name: checkboxes[0].name,
+        name: checkboxes[0].name || checkboxes[0].getAttribute('data-qa') || undefined,
         fill: async (value) =>
           fillCheckboxGroup(checkboxes, valueToStringArray(value)),
       })
@@ -142,7 +142,7 @@ export function scanLeverFields(documentRef: Document = document): InternalField
         required,
         currentValue: checkbox.checked,
         elements: [checkbox],
-        name: checkbox.name,
+        name: checkbox.name || checkbox.getAttribute('data-qa') || undefined,
         fill: async (value) => {
           const bool = coerceBoolean(value)
           if (bool === null && typeof value === 'string') {
@@ -175,7 +175,7 @@ export function scanLeverFields(documentRef: Document = document): InternalField
         currentValue: selected || null,
         options: selectOptions(select),
         elements: [select],
-        name: select.name,
+        name: select.name || select.getAttribute('data-qa') || select.id,
         fill: async (value) => fillNativeSelect(select, valueToString(value)),
       })
       continue
@@ -190,7 +190,7 @@ export function scanLeverFields(documentRef: Document = document): InternalField
         required: required || textarea.required,
         currentValue: textarea.value || null,
         elements: [textarea],
-        name: textarea.name,
+        name: textarea.name || textarea.getAttribute('data-qa') || textarea.id,
         fill: async (value) => fillNativeText(textarea, valueToString(value)),
       })
       continue
@@ -209,7 +209,7 @@ export function scanLeverFields(documentRef: Document = document): InternalField
         required: required || input.required,
         currentValue: input.value || null,
         elements: [input],
-        name: input.name,
+        name: input.name || input.getAttribute('data-qa') || input.id,
         fill: async (value) => fillNativeText(input, valueToString(value)),
       })
     }

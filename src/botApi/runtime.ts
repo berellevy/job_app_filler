@@ -1,6 +1,7 @@
 import { sleep } from '@src/shared/utils/async'
 import { resolveAdapter } from './adapters/registry'
-import { isEmptyValue } from './text'
+import { fieldIdStableKey } from './fieldId'
+import { isEmptyValue, normalizeLabel } from './text'
 import {
   AnswerLookupFn,
   AnswerLookupHit,
@@ -120,6 +121,26 @@ export function createJafRuntime(options: JafRuntimeOptions): JafBotApi {
 
   const refreshPublicFields = async (): Promise<JafField[]> => {
     return annotate(scanInternal())
+  }
+
+  const findFieldById = (
+    fields: InternalField[],
+    id: string
+  ): InternalField | undefined => {
+    const exact = fields.find((field) => field.id === id)
+    if (exact) {
+      return exact
+    }
+    const stable = fieldIdStableKey(id)
+    const byStable = fields.filter((field) => fieldIdStableKey(field.id) === stable)
+    if (byStable.length === 1) {
+      return byStable[0]
+    }
+    const labelGuess = normalizeLabel(id.split(':')[2] || id)
+    const byLabel = fields.filter(
+      (field) => normalizeLabel(field.label).toLowerCase() === labelGuess.toLowerCase()
+    )
+    return byLabel.length === 1 ? byLabel[0] : undefined
   }
 
   const api: JafBotApi = {
@@ -244,7 +265,7 @@ export function createJafRuntime(options: JafRuntimeOptions): JafBotApi {
       isFilling = true
       try {
         for (const target of targets) {
-          const field = scanInternal().find((item) => item.id === target.id)
+          const field = findFieldById(scanInternal(), target.id)
           if (!field) {
             results.push({
               id: target.id,

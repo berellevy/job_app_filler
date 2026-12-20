@@ -9,15 +9,11 @@ export function buildFieldId(parts: {
   name?: string
   index: number
 }): string {
-  const tokens = [
-    parts.adapter,
-    slugify(parts.section || 'page') || 'page',
-    slugify(parts.label) || 'field',
-    parts.fieldType,
-    slugify(parts.name || '') || 'anon',
-    String(parts.index),
-  ]
-  return tokens.join(':')
+  const stable =
+    slugify(parts.name || '') ||
+    slugify(parts.label) ||
+    'field'
+  return [parts.adapter, stable, parts.fieldType, String(parts.index)].join(':')
 }
 
 export function assignStableIds<T extends { label: string; section?: string; fieldType: JafFieldType; name?: string }>(
@@ -27,10 +23,9 @@ export function assignStableIds<T extends { label: string; section?: string; fie
   const seen = new Map<string, number>()
   return fields.map((field) => {
     const key = [
-      field.section || '',
-      field.label,
+      slugify(field.name || ''),
+      slugify(field.label),
       field.fieldType,
-      field.name || '',
     ].join('|')
     const index = seen.get(key) || 0
     seen.set(key, index + 1)
@@ -46,4 +41,20 @@ export function assignStableIds<T extends { label: string; section?: string; fie
       }),
     }
   })
+}
+
+export function fieldIdStableKey(id: string): string {
+  const parts = id.split(':')
+  if (parts.length < 3) {
+    return id
+  }
+  // New format: adapter:stable:type:index
+  // Legacy format: adapter:section:label:type:name:index
+  if (parts.length === 4) {
+    return `${parts[1]}:${parts[2]}:${parts[3]}`
+  }
+  const type = parts[parts.length - 3]
+  const name = parts[parts.length - 2]
+  const index = parts[parts.length - 1]
+  return `${name || parts[2]}:${type}:${index}`
 }

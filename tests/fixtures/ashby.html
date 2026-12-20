@@ -1,3 +1,7 @@
+<div class="ashby-application-form-autofill-uploader">
+  <input type="file" tabindex="-1" />
+  <button type="button">Upload file</button>
+</div>
 <div class="ashby-application-form-container">
   <div class="ashby-application-form-section-container">
     <div class="ashby-application-form-field-entry" data-field-path="_systemfield_name">
@@ -35,35 +39,65 @@
         <input type="checkbox" tabindex="-1" name="work-auth" />
       </div>
     </div>
+    <div data-field-path="in-office">
+      <label class="ashby-application-form-question-title _required_">Would you be open to being in office every day?</label>
+      <div class="ashby-application-form-input-yesno">
+        <button type="button" class="ashby-application-form-input-yesno-option" aria-pressed="false" data-option="yes">Yes</button>
+        <button type="button" class="ashby-application-form-input-yesno-option" aria-pressed="false" data-option="no">No</button>
+        <input type="checkbox" class="_input_1svni_78" tabindex="-1" name="in-office" />
+      </div>
+    </div>
+    <div data-field-path="relocate">
+      <fieldset class="ashby-application-form-input-radio-group">
+        <label class="ashby-application-form-question-title _required_">Are you willing to relocate?</label>
+        <div class="ashby-application-form-input-radio-group-option">
+          <input type="radio" id="relocate-0" name="relocate-group" class="ashby-application-form-input-radio-group-option-radio" />
+          <label class="ashby-application-form-input-radio-group-option-label" for="relocate-0">Yes</label>
+        </div>
+        <div class="ashby-application-form-input-radio-group-option">
+          <input type="radio" id="relocate-1" name="relocate-group" class="ashby-application-form-input-radio-group-option-radio" />
+          <label class="ashby-application-form-input-radio-group-option-label" for="relocate-1">No</label>
+        </div>
+      </fieldset>
+    </div>
     <div class="ashby-application-form-field-entry" data-field-path="cover">
       <label class="ashby-application-form-question-title">Additional Information</label>
       <textarea placeholder="Type here..." name="cover" class="ashby-application-form-input-textarea" rows="4"></textarea>
     </div>
   </div>
-  <div class="ashby-application-form-section-container">
-    <div class="ashby-application-form-section-header">
-      <h2 class="ashby-application-form-section-header-title">Self-Identification of Veteran Status</h2>
-    </div>
-    <div class="ashby-application-form-field-entry ashby-application-form-input-radio-group" data-field-path="veteran">
-      <label class="ashby-application-form-question-title">Veteran Status</label>
-      <div class="ashby-application-form-input-radio-group-option">
-        <input type="radio" id="vet-0" name="veteran" />
-        <label class="ashby-application-form-input-radio-group-option-label" for="vet-0">I identify as a protected veteran</label>
+  <button type="submit" class="ashby-application-form-submit-button">Submit Application</button>
+</div>
+<div class="ashby-survey-form-container">
+  <div class="ashby-application-form-container">
+    <div class="ashby-application-form-section-container">
+      <div class="ashby-application-form-section-header">
+        <h2 class="ashby-application-form-section-header-title">Self-Identification of Veteran Status</h2>
       </div>
-      <div class="ashby-application-form-input-radio-group-option">
-        <input type="radio" id="vet-1" name="veteran" />
-        <label class="ashby-application-form-input-radio-group-option-label" for="vet-1">I am not a protected veteran</label>
+      <div class="ashby-application-form-field-entry ashby-application-form-input-radio-group" data-field-path="veteran">
+        <label class="ashby-application-form-question-title">Veteran Status</label>
+        <div class="ashby-application-form-input-radio-group-option">
+          <input type="radio" id="vet-0" name="veteran" />
+          <label class="ashby-application-form-input-radio-group-option-label" for="vet-0">I identify as a protected veteran</label>
+        </div>
+        <div class="ashby-application-form-input-radio-group-option">
+          <input type="radio" id="vet-1" name="veteran" />
+          <label class="ashby-application-form-input-radio-group-option-label" for="vet-1">I am not a protected veteran</label>
+        </div>
+        <div class="ashby-application-form-input-radio-group-option">
+          <input type="radio" id="vet-2" name="veteran" />
+          <label class="ashby-application-form-input-radio-group-option-label" for="vet-2">I decline to self-identify</label>
+        </div>
       </div>
-      <div class="ashby-application-form-input-radio-group-option">
-        <input type="radio" id="vet-2" name="veteran" />
-        <label class="ashby-application-form-input-radio-group-option-label" for="vet-2">I decline to self-identify</label>
+      <div data-field-path="ethnicity">
+        <label class="ashby-application-form-question-title">Which ethnicity(ies) do you identify with?</label>
+        <div><input type="checkbox" id="eth-0" name="Asian" /><label for="eth-0">Asian</label></div>
+        <div><input type="checkbox" id="eth-1" name="White" /><label for="eth-1">White</label></div>
       </div>
-    </div>
-    <div class="ashby-application-form-field-entry" data-field-path="ack">
-      <label class="ashby-application-form-question-title _required_">I confirm I have read the above.</label>
-      <input type="checkbox" id="ack-0" name="I confirm I have read the above." />
-      <label class="ashby-application-form-input-checkbox-group-option-label" for="ack-0">I confirm I have read the above.</label>
+      <div class="ashby-application-form-field-entry" data-field-path="ack">
+        <label class="ashby-application-form-question-title _required_">I confirm I have read the above.</label>
+        <input type="checkbox" id="ack-0" name="I confirm I have read the above." />
+        <label class="ashby-application-form-input-checkbox-group-option-label" for="ack-0">I confirm I have read the above.</label>
+      </div>
     </div>
   </div>
-  <button type="submit" class="ashby-application-form-submit-button">Submit Application</button>
 </div>

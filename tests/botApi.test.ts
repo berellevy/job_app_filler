@@ -113,4 +113,34 @@ describe('window.__jaf runtime API', () => {
       after.remainingEmptyRequiredFields.map((field) => field.label)
     ).not.toContain('Full name')
   })
+
+  it('keeps errored required fields in remainingEmptyRequiredFields', async () => {
+    const api = createApi()
+    const scan = await api.scanFields()
+    const country = scan.fields.find((field) => field.label === 'Country')
+    expect(country?.required).toBe(true)
+    const result = await api.fillFields({
+      [country!.id]: 'Atlantis',
+    })
+    expect(result.failed[0]?.status).toBe('error')
+    const status = await api.getStatus()
+    expect(status.fields.find((field) => field.label === 'Country')?.status).toBe(
+      'error'
+    )
+    expect(
+      status.remainingEmptyRequiredFields.map((field) => field.label)
+    ).toContain('Country')
+  })
+
+  it('reports the same field count from scanFields, fillKnown, and getStatus', async () => {
+    const api = createApi()
+    const scan = await api.scanFields()
+    const known = await api.fillKnown({ includeDynamic: false })
+    const status = await api.getStatus()
+    expect(scan.fields.length).toBe(status.totalFields)
+    expect(known.fields.length).toBe(scan.fields.length)
+    expect(status.fields.map((field) => field.id)).toEqual(
+      scan.fields.map((field) => field.id)
+    )
+  })
 })

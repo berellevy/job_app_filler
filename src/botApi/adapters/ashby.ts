@@ -1,5 +1,5 @@
 import { assignStableIds } from '../fieldId'
-import { extractSection, isRequiredControl } from '../labels'
+import { extractSection } from '../labels'
 import {
   fillCheckbox,
   fillCheckboxGroup,
@@ -33,67 +33,139 @@ interface DraftField {
   fill: (value: JafFieldValue) => Promise<void>
 }
 
-function ashbyLabel(entry: HTMLElement): string {
-  const label = entry.querySelector(
-    '.ashby-application-form-question-title, label'
+function ashbyRoots(documentRef: Document): HTMLElement[] {
+  const roots = queryAll<HTMLElement>(
+    documentRef,
+    '.ashby-application-form-container, .ashby-survey-form-container'
+  ).filter(
+    (root) =>
+      !root.classList.contains('ashby-application-form-autofill-uploader') &&
+      !root.closest('.ashby-application-form-autofill-uploader')
   )
+  return roots
+}
+
+function ashbyLabel(entry: HTMLElement): string {
+  const title = entry.querySelector(
+    '.ashby-application-form-question-title, label.ashby-application-form-question-title'
+  )
+  const titleText = normalizeLabel(title?.textContent)
+  if (titleText) {
+    return titleText
+  }
+  const label = entry.querySelector('label')
   return normalizeLabel(label?.textContent)
 }
 
-function yesNoValue(entry: HTMLElement): string | null {
-  const pressed = entry.querySelector<HTMLElement>(
-    '.ashby-application-form-input-yesno-option[aria-pressed="true"], button[aria-pressed="true"]'
+function ashbyRequired(entry: HTMLElement, label: string): boolean {
+  const title = entry.querySelector('.ashby-application-form-question-title, label')
+  if (title?.className.toString().includes('_required_')) {
+    return true
+  }
+  if (entry.querySelector('[required], [aria-required="true"]')) {
+    return true
+  }
+  return /[*✱]/.test(label)
+}
+
+function yesNoButtons(entry: HTMLElement): HTMLElement[] {
+  const explicit = queryAll<HTMLElement>(
+    entry,
+    [
+      '.ashby-application-form-input-yesno-option',
+      '.ashby-application-form-input-yesno button',
+      'button[data-option="yes"]',
+      'button[data-option="no"]',
+    ].join(',')
   )
+  if (explicit.length >= 2) {
+    return explicit
+  }
+  const textButtons = queryAll<HTMLElement>(entry, 'button').filter((button) => {
+    const text = normalizeLabel(button.textContent).toLowerCase()
+    return text === 'yes' || text === 'no'
+  })
+  return textButtons.length >= 2 ? textButtons : []
+}
+
+function yesNoValue(buttons: HTMLElement[]): string | null {
+  const pressed = buttons.find((button) => {
+    const pressedAttr = button.getAttribute('aria-pressed')
+    const checkedAttr = button.getAttribute('aria-checked')
+    const className = button.className.toString().toLowerCase()
+    return (
+      pressedAttr === 'true' ||
+      checkedAttr === 'true' ||
+      className.includes('selected') ||
+      className.includes('active')
+    )
+  })
   return pressed ? normalizeLabel(pressed.textContent) : null
 }
 
-export function scanAshbyFields(documentRef: Document = document): InternalField[] {
-  const form =
-    documentRef.querySelector<HTMLElement>(
-      '.ashby-application-form-container, .ashby-survey-form-container, [class*="ashby-application-form"]'
-    ) || documentRef.body
-  const entries = queryAll<HTMLElement>(
-    form,
-    '.ashby-application-form-field-entry, [data-field-path]'
-  )
+function collectEntries(roots: HTMLElement[]): HTMLElement[] {
+  const entries: HTMLElement[] = []
+  const seen = new Set<HTMLElement>()
+  for (const root of roots) {
+    const candidates = queryAll<HTMLElement>(
+      root,
+      '[data-field-path], .ashby-application-form-field-entry'
+    )
+    for (const entry of candidates) {
+      if (seen.has(entry)) {
+        continue
+      }
+      const ancestorEntry = entry.parentElement?.closest(
+        '[data-field-path], .ashby-application-form-field-entry'
+      )
+      if (ancestorEntry && roots.some((rootEl) => rootEl.contains(ancestorEntry))) {
+        continue
+      }
+      seen.add(entry)
+      entries.push(entry)
+    }
+  }
+  return entries
+}
 
+function radioOptionLabel(radio: HTMLInputElement): string {
+  return optionLabel(radio) || normalizeLabel(radio.value) || radio.id
+}
+
+export function scanAshbyFields(documentRef: Document = document): InternalField[] {
+  const roots = ashbyRoots(documentRef)
+  if (roots.length === 0) {
+    return scanGenericFields(documentRef, 'ashby')
+  }
+
+  const entries = collectEntries(roots)
   if (entries.length === 0) {
     return scanGenericFields(documentRef, 'ashby')
   }
 
   const drafts: DraftField[] = []
-  const seen = new Set<HTMLElement>()
 
   for (const entry of entries) {
-    if (seen.has(entry)) {
-      continue
-    }
-    seen.add(entry)
     const label = ashbyLabel(entry)
     const section = extractSection(entry)
-    const required =
-      isRequiredControl(entry, label) ||
-      Boolean(entry.querySelector('[required], [class*="_required_"]'))
+    const required = ashbyRequired(entry, label)
     const fieldPath = entry.getAttribute('data-field-path') || undefined
 
-    const yesNoButtons = queryAll<HTMLElement>(
-      entry,
-      '.ashby-application-form-input-yesno-option, .ashby-application-form-input-yesno button'
-    )
-    if (yesNoButtons.length >= 2) {
+    const buttons = yesNoButtons(entry)
+    if (buttons.length >= 2) {
       drafts.push({
         label,
         section,
         fieldType: 'radio',
         required,
-        currentValue: yesNoValue(entry),
-        options: yesNoButtons.map((button) => ({
+        currentValue: yesNoValue(buttons),
+        options: buttons.map((button) => ({
           value: button.getAttribute('data-option') || normalizeLabel(button.textContent),
           label: normalizeLabel(button.textContent),
         })),
-        elements: yesNoButtons,
+        elements: buttons,
         name: fieldPath,
-        fill: async (value) => fillYesNoButtons(yesNoButtons, valueToString(value)),
+        fill: async (value) => fillYesNoButtons(buttons, valueToString(value)),
       })
       continue
     }
@@ -127,10 +199,10 @@ export function scanAshbyFields(documentRef: Document = document): InternalField
         section,
         fieldType: 'radio',
         required,
-        currentValue: selected ? optionLabel(selected) || selected.value : null,
+        currentValue: selected ? radioOptionLabel(selected) : null,
         options: radios.map((radio) => ({
-          value: radio.value,
-          label: optionLabel(radio) || radio.value,
+          value: radio.value || radioOptionLabel(radio),
+          label: radioOptionLabel(radio),
         })),
         elements: radios,
         name: radios[0].name || fieldPath,
@@ -142,11 +214,11 @@ export function scanAshbyFields(documentRef: Document = document): InternalField
     const checkboxes = queryAll<HTMLInputElement>(
       entry,
       'input[type="checkbox"]'
-    ).filter((input) => input.tabIndex !== -1)
+    ).filter((input) => input.tabIndex !== -1 && !isHiddenControl(input))
     if (checkboxes.length > 1) {
       const selected = checkboxes
         .filter((checkbox) => checkbox.checked)
-        .map((checkbox) => optionLabel(checkbox) || checkbox.value)
+        .map((checkbox) => optionLabel(checkbox) || checkbox.name || checkbox.value)
       drafts.push({
         label,
         section,
@@ -154,11 +226,11 @@ export function scanAshbyFields(documentRef: Document = document): InternalField
         required,
         currentValue: selected,
         options: checkboxes.map((checkbox) => ({
-          value: checkbox.value || optionLabel(checkbox),
-          label: optionLabel(checkbox) || checkbox.value,
+          value: checkbox.value || checkbox.name || optionLabel(checkbox),
+          label: optionLabel(checkbox) || checkbox.name || checkbox.value,
         })),
         elements: checkboxes,
-        name: checkboxes[0].name || fieldPath,
+        name: fieldPath || checkboxes[0].name,
         fill: async (value) =>
           fillCheckboxGroup(checkboxes, valueToStringArray(value)),
       })
@@ -235,6 +307,7 @@ export function scanAshbyFields(documentRef: Document = document): InternalField
       const isDate =
         input.classList.contains('ashby-application-form-input-date') ||
         /date/i.test(input.placeholder || '')
+      const phoneLike = /phone|tel/i.test(`${label} ${input.name} ${input.id}`)
       drafts.push({
         label,
         section,
@@ -242,7 +315,7 @@ export function scanAshbyFields(documentRef: Document = document): InternalField
           ? 'date'
           : type === 'email'
             ? 'email'
-            : type === 'tel'
+            : type === 'tel' || phoneLike
               ? 'tel'
               : type === 'url'
                 ? 'url'
@@ -278,7 +351,7 @@ export const ashbyAdapter: SiteAdapter = {
   hasMeaningfulFields: (documentRef = document) =>
     Boolean(
       documentRef.querySelector(
-        '.ashby-application-form-container, .ashby-application-form-field-entry'
+        '.ashby-application-form-container, .ashby-application-form-field-entry, [data-field-path]'
       )
     ),
 }

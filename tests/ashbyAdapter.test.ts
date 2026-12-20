@@ -19,8 +19,12 @@ describe('Ashby adapter', () => {
     expect(labels).toContain(
       'Are you authorized to work in the country where the job is located?'
     )
+    expect(labels).toContain('Would you be open to being in office every day?')
+    expect(labels).toContain('Are you willing to relocate?')
     expect(labels).toContain('Additional Information')
     expect(labels).toContain('Veteran Status')
+    expect(labels).not.toContain('Yes')
+    expect(labels).not.toContain('Upload file')
   })
 
   it('normalizes Ashby field types and sections', () => {
@@ -60,6 +64,12 @@ describe('Ashby adapter', () => {
       .find((field) => field.label.startsWith('Are you authorized to work'))
       ?.fill('Yes')
     await fields
+      .find((field) => field.label === 'Would you be open to being in office every day?')
+      ?.fill('No')
+    await fields
+      .find((field) => field.label === 'Are you willing to relocate?')
+      ?.fill('Yes')
+    await fields
       .find((field) => field.label === 'Veteran Status')
       ?.fill('I decline to self-identify')
     await fields
@@ -74,9 +84,20 @@ describe('Ashby adapter', () => {
     )
     expect(
       document.querySelector<HTMLButtonElement>(
-        '.ashby-application-form-input-yesno-option[data-option="yes"]'
+        '[data-field-path="work-auth"] .ashby-application-form-input-yesno-option[data-option="yes"]'
       )?.getAttribute('aria-pressed')
     ).toBe('true')
+    expect(
+      document.querySelector<HTMLButtonElement>(
+        '[data-field-path="in-office"] .ashby-application-form-input-yesno-option[data-option="no"]'
+      )?.getAttribute('aria-pressed')
+    ).toBe('true')
+    expect(document.querySelector<HTMLInputElement>('#relocate-0')?.checked).toBe(true)
+    const rescanned = scanAshbyFields(document)
+    expect(
+      rescanned.find((field) => field.label === 'Would you be open to being in office every day?')
+        ?.currentValue
+    ).toBe('No')
     expect(document.querySelector<HTMLInputElement>('#vet-2')?.checked).toBe(true)
     expect(document.querySelector<HTMLInputElement>('#ack-0')?.checked).toBe(true)
     expect(document.querySelector<HTMLTextAreaElement>('textarea[name="cover"]')?.value).toBe(
