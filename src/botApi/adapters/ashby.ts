@@ -45,16 +45,55 @@ function ashbyRoots(documentRef: Document): HTMLElement[] {
   return roots
 }
 
+function isOptionOnlyLabel(value: string): boolean {
+  return /^(yes|no)$/i.test(normalizeLabel(value))
+}
+
 function ashbyLabel(entry: HTMLElement): string {
-  const title = entry.querySelector(
-    '.ashby-application-form-question-title, label.ashby-application-form-question-title'
+  const labelledBy = entry.getAttribute('aria-labelledby')
+  const labelledByText = labelledBy
+    ? labelledBy
+        .split(/\s+/)
+        .map((id) => normalizeLabel(document.getElementById(id)?.textContent))
+        .filter(Boolean)
+        .join(' ')
+    : ''
+  const candidates = [
+    normalizeLabel(
+      entry.querySelector(
+        '.ashby-application-form-question-title, label.ashby-application-form-question-title'
+      )?.textContent
+    ),
+    labelledByText,
+    normalizeLabel(
+      entry
+        .closest('[data-field-path], .ashby-application-form-field-entry')
+        ?.querySelector('.ashby-application-form-question-title')?.textContent
+    ),
+    normalizeLabel(
+      entry.parentElement?.querySelector(
+        ':scope > .ashby-application-form-question-title, :scope > label'
+      )?.textContent
+    ),
+  ]
+  const question = candidates.find(
+    (candidate) => candidate && !isOptionOnlyLabel(candidate)
   )
-  const titleText = normalizeLabel(title?.textContent)
-  if (titleText) {
-    return titleText
+  if (question) {
+    return question
   }
-  const label = entry.querySelector('label')
-  return normalizeLabel(label?.textContent)
+  for (const label of Array.from(entry.querySelectorAll('label'))) {
+    const text = normalizeLabel(label.textContent)
+    if (
+      text &&
+      !isOptionOnlyLabel(text) &&
+      !label.classList.contains('ashby-application-form-input-radio-group-option-label') &&
+      !label.classList.contains('ashby-application-form-input-checkbox-group-option-label')
+    ) {
+      return text
+    }
+  }
+  return ''
 }
 
 function ashbyRequired(entry: HTMLElement, label: string): boolean {

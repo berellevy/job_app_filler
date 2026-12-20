@@ -1,11 +1,17 @@
 import { SiteAdapter } from './types'
 import { scanGenericFields } from './generic'
 import { InternalField } from '../types'
+import { isInternalDropdownSearch } from '../safety'
 
 export function scanGreenhouseFields(
   documentRef: Document = document
 ): InternalField[] {
-  return scanGenericFields(documentRef, 'greenhouse')
+  return scanGenericFields(documentRef, 'greenhouse').filter((field) => {
+    if (/^search$/i.test(field.label) && field.elements.some(isInternalDropdownSearch)) {
+      return false
+    }
+    return !field.elements.every(isInternalDropdownSearch)
+  })
 }
 
 export const greenhouseAdapter: SiteAdapter = {

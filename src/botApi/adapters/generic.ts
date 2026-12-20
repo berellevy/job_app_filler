@@ -10,7 +10,7 @@ import {
   fillRadioGroup,
   optionLabel,
 } from '../nativeFill'
-import { isHiddenControl } from '../safety'
+import { isHiddenControl, isInternalDropdownSearch } from '../safety'
 import { normalizeLabel } from '../text'
 import {
   InternalField,
@@ -252,6 +252,7 @@ export function scanGenericFields(
     if (
       SKIP_INPUT_TYPES.has(type) ||
       isHiddenControl(input) ||
+      isInternalDropdownSearch(input) ||
       claimed.has(input) ||
       type === 'radio' ||
       type === 'checkbox'
@@ -288,7 +289,11 @@ export function scanGenericFields(
     documentRef,
     '[role="combobox"], [aria-haspopup="listbox"]'
   )) {
-    if (claimed.has(combo) || isHiddenControl(combo)) {
+    if (
+      claimed.has(combo) ||
+      isHiddenControl(combo) ||
+      isInternalDropdownSearch(combo)
+    ) {
       continue
     }
     if (combo.closest('select')) {

@@ -24,7 +24,40 @@ describe('Ashby adapter', () => {
     expect(labels).toContain('Additional Information')
     expect(labels).toContain('Veteran Status')
     expect(labels).not.toContain('Yes')
+    expect(labels).not.toContain('No')
     expect(labels).not.toContain('Upload file')
+    expect(
+      fields
+        .filter((field) => /office|sponsorship|authorized to work/i.test(field.label))
+        .every((field) => !/^(yes|no)$/i.test(field.label))
+    ).toBe(true)
+  })
+
+  it('uses the real Yes/No question prompt as label and fills by clicking the matching button', async () => {
+    const fields = scanAshbyFields(document)
+    const office = fields.find((field) =>
+      /office/i.test(field.label)
+    )
+    const sponsorship = fields.find((field) =>
+      /authorized to work|sponsorship/i.test(field.label)
+    )
+    expect(office?.label).toMatch(/office/i)
+    expect(office?.label).not.toMatch(/^(yes|no)$/i)
+    expect(office?.id).not.toMatch(/:yes:/)
+    expect(sponsorship?.label).toMatch(/authorized to work|sponsorship/i)
+    expect(sponsorship?.id).not.toMatch(/:yes:/)
+
+    await office?.fill('Yes')
+    await sponsorship?.fill('No')
+    const rescanned = scanAshbyFields(document)
+    expect(rescanned.find((field) => field.id === office?.id)?.label).toMatch(/office/i)
+    expect(rescanned.find((field) => field.id === office?.id)?.currentValue).toBe('Yes')
+    expect(rescanned.find((field) => field.id === sponsorship?.id)?.currentValue).toBe('No')
+    expect(
+      document.querySelector<HTMLButtonElement>(
+        '[data-field-path="in-office"] .ashby-application-form-input-yesno-option[data-option="yes"]'
+      )?.getAttribute('aria-pressed')
+    ).toBe('true')
   })
 
   it('normalizes Ashby field types and sections', () => {

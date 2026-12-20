@@ -1,0 +1,31 @@
+<form id="application_form" class="application--container">
+  <label for="first_name">First Name *</label>
+  <input id="first_name" name="first_name" type="text" required />
+
+  <label for="email">Email *</label>
+  <input id="email" name="email" type="email" required />
+
+  <fieldset class="phone-input">
+    <legend class="visually-hidden">Phone</legend>
+    <div class="phone-input__country">
+      <label id="country-label" for="country">Country *</label>
+      <input id="country" class="select__input" role="combobox" aria-labelledby="country-label" aria-required="true" type="text" />
+    </div>
+    <div class="phone-input__phone">
+      <label id="phone-label" for="phone">Phone *</label>
+      <div class="iti iti--allow-dropdown">
+        <button type="button" class="iti__selected-country" aria-label="Select country">US</button>
+        <div id="iti-0__dropdown-content" class="iti__dropdown-content" role="dialog">
+          <input id="iti-0__search-input" type="search" class="iti__search-input" placeholder="Search" role="combobox" aria-label="Search" aria-controls="iti-0__country-listbox" />
+        </div>
+        <input id="phone" class="iti__tel-input" aria-label="Phone" aria-required="true" type="tel" required />
+      </div>
+    </div>
+  </fieldset>
+
+  <label id="candidate-location-label" for="candidate-location">Location (City) *</label>
+  <input id="candidate-location" class="select__input" role="combobox" aria-labelledby="candidate-location-label" aria-required="true" type="text" />
+
+  <label for="job-search">Search jobs</label>
+  <input id="job-search" name="jobSearch" type="search" placeholder="Search jobs" />
+</form>

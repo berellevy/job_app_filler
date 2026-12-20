@@ -48,6 +48,43 @@ export function safeClick(element: HTMLElement): void {
   element.click()
 }
 
+export function isInternalDropdownSearch(element: HTMLElement): boolean {
+  const className = element.className.toString()
+  const id = element.id || ''
+  if (
+    className.includes('iti__search-input') ||
+    (id.includes('iti-') && id.includes('search-input'))
+  ) {
+    return true
+  }
+  const labelBits = [
+    element.getAttribute('aria-label') || '',
+    element.getAttribute('placeholder') || '',
+    element.getAttribute('name') || '',
+  ]
+    .join(' ')
+    .toLowerCase()
+  const looksLikeSearch =
+    element.getAttribute('type') === 'search' ||
+    /\bsearch\b/.test(labelBits)
+  if (!looksLikeSearch) {
+    return false
+  }
+  return Boolean(
+    element.closest(
+      [
+        '.iti',
+        '.iti__dropdown-content',
+        '.phone-input',
+        '.phone-input__country',
+        '.select__menu',
+        '[class*="country-list"]',
+        '[id*="country-listbox"]',
+      ].join(',')
+    )
+  )
+}
+
 export function isHiddenControl(element: HTMLElement): boolean {
   if (element.hidden || element.getAttribute('aria-hidden') === 'true') {
     return true
