@@ -1,9 +1,22 @@
 import { afterEach, describe, expect, it, vi } from 'vitest'
 import { SequentialFillEngine } from '../sequentialFillEngine'
+import { BACKGROUND_TAB_PAUSE_MESSAGE } from '../tabVisibility'
 import { EngineState } from '../types'
 import { createMutableSource, FakeField, resetDom } from './helpers'
 
+function setTabHidden(hidden: boolean): void {
+  Object.defineProperty(document, 'hidden', {
+    configurable: true,
+    get: () => hidden,
+  })
+  Object.defineProperty(document, 'visibilityState', {
+    configurable: true,
+    get: () => (hidden ? 'hidden' : 'visible'),
+  })
+}
+
 afterEach(() => {
+  setTabHidden(false)
   resetDom()
   vi.restoreAllMocks()
 })
@@ -422,6 +435,76 @@ describe('SequentialFillEngine', () => {
     expect(engine.getState().currentFieldId).toBeNull()
     expect(first.fillCalls).toBe(1)
     expect(engine.getState().fields.map((field) => field.id)).toEqual(['first'])
+  })
+
+  it('refuses to start, step, or resume while the tab is hidden', async () => {
+    const first = new FakeField({ id: 'first', top: 0 })
+    const second = new FakeField({ id: 'second', top: 30 })
+    const engine = createEngine(createMutableSource([first, second]))
+
+    setTabHidden(true)
+    await engine.start()
+    expect(engine.getState().runStatus).toBe('paused')
+    expect(engine.getState().statusMessage).toBe(BACKGROUND_TAB_PAUSE_MESSAGE)
+    expect(first.fillCalls).toBe(0)
+    expect(second.fillCalls).toBe(0)
+
+    engine.resume()
+    expect(engine.getState().runStatus).toBe('paused')
+    expect(engine.getState().statusMessage).toBe(BACKGROUND_TAB_PAUSE_MESSAGE)
+    expect(first.fillCalls).toBe(0)
+
+    engine.stop()
+    await engine.step()
+    expect(engine.getState().runStatus).toBe('paused')
+    expect(engine.getState().statusMessage).toBe(BACKGROUND_TAB_PAUSE_MESSAGE)
+    expect(first.fillCalls).toBe(0)
+    engine.destroy()
+  })
+
+  it('pauses an in-flight run when the tab goes to the background', async () => {
+    let releaseFirst: (() => void) | undefined
+    const first = new FakeField({
+      id: 'first',
+      top: 0,
+      fillImpl: (field) =>
+        new Promise<void>((resolve) => {
+          releaseFirst = () => {
+            field.value = field.answers[0]
+            resolve()
+          }
+        }),
+    })
+    const second = new FakeField({ id: 'second', top: 40 })
+    const engine = createEngine(createMutableSource([first, second]))
+
+    const started = engine.start()
+    await waitForStatus(engine, (state) => state.currentFieldId === 'first')
+    await vi.waitFor(() => {
+      expect(releaseFirst).toBeTypeOf('function')
+    })
+
+    setTabHidden(true)
+    document.dispatchEvent(new Event('visibilitychange'))
+    expect(engine.getState().runStatus).toBe('paused')
+    expect(engine.getState().statusMessage).toBe(BACKGROUND_TAB_PAUSE_MESSAGE)
+
+    releaseFirst?.()
+    await waitForStatus(
+      engine,
+      (state) => state.runStatus === 'paused' && state.counts.filled === 1
+    )
+    expect(second.fillCalls).toBe(0)
+
+    setTabHidden(false)
+    document.dispatchEvent(new Event('visibilitychange'))
+    expect(engine.getState().runStatus).toBe('paused')
+    expect(second.fillCalls).toBe(0)
+
+    engine.resume()
+    await started
+    expect(second.fillCalls).toBe(1)
+    engine.destroy()
   })
 
   it('records unmatched and error outcomes without flagging review', async () => {

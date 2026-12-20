@@ -51,6 +51,7 @@ export type EngineState = {
   processedCount: number
   totalCount: number
   counts: FillCounts
+  statusMessage: string | null
 }
 
 export type FillSettings = {

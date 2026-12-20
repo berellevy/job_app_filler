@@ -294,7 +294,7 @@ export class FillHud {
       this.collapsed ? 'Expand HUD' : 'Minimize HUD'
     )
 
-    this.nodes.status.textContent = this.statusLabel(state)
+    this.nodes.status.textContent = state.statusMessage || this.statusLabel(state)
     this.nodes.counts.textContent = `${state.counts.filled} / ${state.totalCount} filled · ${state.counts.skipped} skipped · ${state.counts.unmatched} unmatched · ${state.counts.error} error`
     this.nodes.current.textContent = state.currentFieldLabel
       ? `Current: ${state.currentFieldLabel}`

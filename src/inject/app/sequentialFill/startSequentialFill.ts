@@ -5,7 +5,9 @@ import { collectRegisteredFillableFields } from './fieldRegistry'
 import { loadFillSettings, saveFillSettings } from './fillSettings'
 import { FillHud } from './hud'
 import { attachFillShortcutListener } from './keyboardShortcut'
+import { AutoStartHandle, deferAutoStartUntilVisible } from './autoStart'
 import { SequentialFillEngine } from './sequentialFillEngine'
+import { isTabActive } from './tabVisibility'
 import { DEFAULT_FILL_SETTINGS, FillSettings } from './types'
 
 let started = false
@@ -19,6 +21,7 @@ let appearanceObserver: MutationObserver | null = null
 let lastHref = ''
 let restoreHistory: (() => void) | null = null
 let pageShowBound = false
+let autoStartHandle: AutoStartHandle | null = null
 
 function syncBadgeElements(): void {
   badges?.setFieldElements(
@@ -60,6 +63,10 @@ async function initializeRuntime(adapter: SiteFormAdapter): Promise<void> {
     })
 
     engine.subscribe((state) => {
+      if (state.runStatus !== 'idle') {
+        autoStartHandle?.cancel()
+        autoStartHandle = null
+      }
       if (state.runStatus === 'idle') {
         badges?.clear()
         return
@@ -72,8 +79,7 @@ async function initializeRuntime(adapter: SiteFormAdapter): Promise<void> {
     detachShortcut = attachFillShortcutListener(engine, () => engine?.getState().runStatus ?? 'idle')
 
     if (settings.autoStartOnPageLoad) {
-      await sleep(400)
-      await engine.start()
+      await scheduleAutoStart()
     }
   } finally {
     initializing = false
@@ -156,6 +162,27 @@ function installRouteWatchers(adapter: SiteFormAdapter): void {
   }
 }
 
+async function scheduleAutoStart(): Promise<void> {
+  if (!engine) {
+    return
+  }
+  if (!isTabActive()) {
+    autoStartHandle?.cancel()
+    autoStartHandle = deferAutoStartUntilVisible(engine)
+    return
+  }
+
+  await sleep(400)
+  if (!engine || engine.getState().runStatus !== 'idle' || !isTabActive()) {
+    if (engine && engine.getState().runStatus === 'idle' && !isTabActive()) {
+      autoStartHandle?.cancel()
+      autoStartHandle = deferAutoStartUntilVisible(engine)
+    }
+    return
+  }
+  await engine.start()
+}
+
 function onPageShow(event: PageTransitionEvent): void {
   if (!event.persisted) {
     return
@@ -202,6 +229,8 @@ export function stopSequentialFill(): void {
   appearanceObserver = null
   restoreHistory?.()
   restoreHistory = null
+  autoStartHandle?.cancel()
+  autoStartHandle = null
   engine?.stop()
   badges?.clear()
   hud?.unmount()

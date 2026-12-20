@@ -2,6 +2,7 @@ import { sleep as defaultSleep } from '@src/shared/utils/async'
 import { isElementInView } from '@src/shared/utils/scroll'
 import { sortFieldsTopToBottom } from './fieldOrder'
 import { classifyFillOutcome } from './fillOutcome'
+import { BACKGROUND_TAB_PAUSE_MESSAGE, isTabActive } from './tabVisibility'
 import {
   EngineListener,
   EngineState,
@@ -75,6 +76,7 @@ export class SequentialFillEngine {
   private processedStableKeys = new Set<string>()
 
   private runStatus: RunStatus = 'idle'
+  private statusMessage: string | null = null
   private currentFieldId: string | null = null
   private runToken = 0
   private pauseRequested = false
@@ -89,6 +91,7 @@ export class SequentialFillEngine {
   private refreshInFlight: Promise<void> | null = null
   private refreshInFlightToken: number | null = null
   private refreshPending = false
+  private visibilityBound = false
 
   constructor(source: FieldSource, options: SequentialFillEngineOptions = {}) {
     this.source = source
@@ -99,6 +102,7 @@ export class SequentialFillEngine {
     this.sleep = options.sleep ?? defaultSleep
     this.scrollFieldIntoView = options.scrollFieldIntoView ?? defaultScrollFieldIntoView
     this.observeMutations = options.observeMutations ?? true
+    this.bindVisibilityListener()
   }
 
   subscribe(listener: EngineListener): () => void {
@@ -125,11 +129,16 @@ export class SequentialFillEngine {
       ).length,
       totalCount: fields.length,
       counts: countStatuses(fields),
+      statusMessage: this.statusMessage,
     }
   }
 
   async start(): Promise<void> {
     if (this.runStatus === 'running' || this.runStatus === 'paused') {
+      return
+    }
+    if (!isTabActive()) {
+      await this.beginRun({ stepMode: false, startPaused: true })
       return
     }
     void this.beginRun({ stepMode: false })
@@ -142,6 +151,7 @@ export class SequentialFillEngine {
     }
     this.pauseRequested = true
     this.runStatus = 'paused'
+    this.statusMessage = null
     this.emit()
   }
 
@@ -149,8 +159,13 @@ export class SequentialFillEngine {
     if (this.runStatus !== 'paused') {
       return
     }
+    if (!isTabActive()) {
+      this.pauseForBackgroundTab()
+      return
+    }
     this.pauseRequested = false
     this.stepMode = false
+    this.statusMessage = null
     this.runStatus = 'running'
     this.flushResumeWaiters()
     this.emit()
@@ -160,9 +175,18 @@ export class SequentialFillEngine {
     if (this.runStatus === 'running') {
       return
     }
+    if (!isTabActive()) {
+      if (this.runStatus === 'paused') {
+        this.pauseForBackgroundTab()
+        return
+      }
+      await this.beginRun({ stepMode: true, startPaused: true })
+      return
+    }
     if (this.runStatus === 'paused') {
       this.stepMode = true
       this.pauseRequested = false
+      this.statusMessage = null
       this.runStatus = 'running'
       this.flushResumeWaiters()
       this.emit()
@@ -197,6 +221,7 @@ export class SequentialFillEngine {
     this.flushResumeWaiters()
     this.clearFillingState()
     this.runStatus = 'idle'
+    this.statusMessage = null
     this.currentFieldId = null
     this.disconnectObserver()
     this.emit()
@@ -205,18 +230,29 @@ export class SequentialFillEngine {
   destroy(): void {
     this.stop()
     this.disconnectObserver()
+    this.unbindVisibilityListener()
     this.listeners.clear()
   }
 
-  private async beginRun(options: { stepMode: boolean }): Promise<void> {
+  private async beginRun(options: { stepMode: boolean; startPaused?: boolean }): Promise<void> {
     this.runToken += 1
     const token = this.runToken
     this.resetRunState()
     this.stepMode = options.stepMode
-    this.runStatus = 'running'
+    if (options.startPaused || !isTabActive()) {
+      this.pauseRequested = true
+      this.runStatus = 'paused'
+      this.statusMessage = BACKGROUND_TAB_PAUSE_MESSAGE
+    } else {
+      this.runStatus = 'running'
+      this.statusMessage = null
+    }
     this.connectObserver()
     this.emit()
     this.loopPromise = this.runLoop(token)
+    if (options.startPaused) {
+      return
+    }
     await this.loopPromise
   }
 
@@ -248,6 +284,14 @@ export class SequentialFillEngine {
         await this.waitIfPaused(token)
         if (!this.isActive(token)) {
           break
+        }
+
+        if (!isTabActive()) {
+          this.pauseForBackgroundTab()
+          await this.waitIfPaused(token)
+          if (!this.isActive(token)) {
+            break
+          }
         }
 
         if (this.skipRequested) {
@@ -588,7 +632,37 @@ export class SequentialFillEngine {
     this.skipRequested = false
     this.pendingDiscover = false
     this.refreshPending = false
+    this.statusMessage = null
     this.clearDiscoverTimer()
+  }
+
+  private pauseForBackgroundTab(): void {
+    this.pauseRequested = true
+    this.runStatus = 'paused'
+    this.statusMessage = BACKGROUND_TAB_PAUSE_MESSAGE
+    this.emit()
+  }
+
+  private bindVisibilityListener(): void {
+    if (this.visibilityBound || typeof document === 'undefined') {
+      return
+    }
+    document.addEventListener('visibilitychange', this.handleVisibilityChange)
+    this.visibilityBound = true
+  }
+
+  private unbindVisibilityListener(): void {
+    if (!this.visibilityBound) {
+      return
+    }
+    document.removeEventListener('visibilitychange', this.handleVisibilityChange)
+    this.visibilityBound = false
+  }
+
+  private handleVisibilityChange = (): void => {
+    if (this.runStatus === 'running' && !isTabActive()) {
+      this.pauseForBackgroundTab()
+    }
   }
 
   private connectObserver(): void {
