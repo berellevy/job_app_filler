@@ -22,6 +22,14 @@ npm start
 
 This will create a **dist** folder in the project root.
 
+For live QA, prefer a production build so `inject.js` is ASCII-safe when Chrome loads it as a classic script:
+
+```bash
+npm run build
+```
+
+`npm start` also emits ASCII-only bundles, but `npm run build` is the QA path.
+
 Install the extension locally by going to your chrome extensions page by pasting **chrome://extensions/** in your address bar
 and clicking the **Load unpacked** button on the top left of the page, choosing the **dist**
 folder in the package and hitting ok.

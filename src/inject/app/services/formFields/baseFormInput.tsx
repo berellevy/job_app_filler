@@ -131,12 +131,6 @@ export abstract class BaseFormInput<AnswerType = unknown> {
     };
   }
 
-  async save(answer: Answer): Promise<Answer | undefined> {
-    const method = answer.id ? 'updateAnswer' : 'addAnswer';
-    const response = await contentScriptAPI.send<Answer>(method, answer);
-    return response.data;
-  }
-
   async deleteAnswer(id: number): Promise<boolean> {
     const res = await contentScriptAPI.send('deleteAnswer', id);
     return res.ok;
@@ -173,6 +167,6 @@ export abstract class BaseFormInput<AnswerType = unknown> {
     app: React.ReactNode,
     insertHost: (host: HTMLElement) => void,
   ) {
-    mountReactAppInShadow(app, insertHost);
+    mountReactAppInShadow(app, insertHost, { fieldId: this.uuid });
   }
 }

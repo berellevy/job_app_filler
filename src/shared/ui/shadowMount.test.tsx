@@ -1,6 +1,15 @@
 import { describe, expect, it } from 'vitest';
 import React from 'react';
-import { Button, Paper, Popper } from '@mui/material';
+import {
+  Button,
+  Dialog,
+  DialogTitle,
+  Menu,
+  MenuItem,
+  Paper,
+  Popper,
+  Tooltip,
+} from '@mui/material';
 import { waitFor } from '@testing-library/react';
 import Logo from '@src/shared/components/Logo';
 import {
@@ -114,5 +123,48 @@ describe('Shadow DOM UI isolation', () => {
     expect(logo.textContent).toBe('jaf');
 
     mount.unmount();
+  });
+
+  it('renders Popper, Dialog, Tooltip, and Menu portals inside the shadow root', async () => {
+    const mount = createShadowHost();
+    document.body.appendChild(mount.host);
+    const anchor = document.createElement('button');
+    document.body.appendChild(anchor);
+
+    renderInShadow(
+      mount,
+      <>
+        <Popper open anchorEl={anchor}>
+          <Paper data-testid="jaf-popper-paper">Popper</Paper>
+        </Popper>
+        <Dialog open>
+          <DialogTitle>Dialog title</DialogTitle>
+        </Dialog>
+        <Tooltip open title="Tooltip text">
+          <button type="button">Hover</button>
+        </Tooltip>
+        <Menu open anchorEl={anchor}>
+          <MenuItem>Menu item</MenuItem>
+        </Menu>
+      </>,
+    );
+
+    await waitFor(() => {
+      expect(
+        mount.portalContainer.querySelector('[data-testid="jaf-popper-paper"]'),
+      ).toBeTruthy();
+      expect(mount.portalContainer.textContent).toContain('Dialog title');
+      expect(mount.portalContainer.textContent).toContain('Tooltip text');
+      expect(mount.portalContainer.textContent).toContain('Menu item');
+    });
+
+    expect(document.body.textContent).not.toContain('Dialog title');
+    expect(document.body.textContent).not.toContain('Menu item');
+    expect(
+      document.body.querySelector('[data-testid="jaf-popper-paper"]'),
+    ).toBeNull();
+
+    mount.unmount();
+    anchor.remove();
   });
 });

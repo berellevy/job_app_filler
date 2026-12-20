@@ -41,6 +41,27 @@ export interface AppContextType {
   moreInfoPopper: PopperState;
 
   fieldNotice: string | null;
+  fillError: string | null;
+}
+
+export async function runHandleFill(options: {
+  fill: () => Promise<void>;
+  refresh: () => Promise<void>;
+  setDisabled: (disabled: boolean) => void;
+  setError: (message: string | null) => void;
+}): Promise<void> {
+  options.setDisabled(true);
+  options.setError(null);
+  try {
+    await options.fill();
+    await options.refresh();
+  } catch (error) {
+    const message = error instanceof Error ? error.message : String(error);
+    console.error('JAF fill failed', error);
+    options.setError(message);
+  } finally {
+    options.setDisabled(false);
+  }
 }
 
 const AppContext = createContext<AppContextType | null>(null);
@@ -59,6 +80,7 @@ export const ContextProvider: FC<{
 }> = ({ children, backend }) => {
   const [currentValue, setCurrentValue] = useState<any>(null);
   const [fillButtonDisabled, setFillButtonDisabled] = useState<boolean>(false);
+  const [fillError, setFillError] = useState<string | null>(null);
   const [editableAnswer, setEditableAnswer] = useState<LocalAnswer[]>([]);
   const editableAnswerState: EditableAnswerState =
     backend.editableAnswerHook(backend);
@@ -97,13 +119,12 @@ export const ContextProvider: FC<{
   };
 
   const handleFill = async () => {
-    setFillButtonDisabled(true);
-    try {
-      await backend.fill();
-      await refresh();
-    } finally {
-      setFillButtonDisabled(false);
-    }
+    await runHandleFill({
+      fill: () => backend.fill(),
+      refresh,
+      setDisabled: setFillButtonDisabled,
+      setError: setFillError,
+    });
   };
   const { saveButtonClickHandler } = backend;
   const moreInfoPopper = usePopperState({ init, backend });
@@ -120,6 +141,7 @@ export const ContextProvider: FC<{
     moreInfoPopper,
     editableAnswerState,
     fieldNotice,
+    fillError,
     fillButton: {
       isDisabled: fillButtonDisabled,
       onClick: handleFill,

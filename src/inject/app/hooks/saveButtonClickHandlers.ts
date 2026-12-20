@@ -26,21 +26,7 @@ const withNotice: SaveButtonClickHndler = async (
   moreInfoPopper.open();
 };
 
-const backupAnswerList: SaveButtonClickHndler = async (
-  newAnswer,
-  { editableAnswerState, backend },
-) => {
-  const { answers, init } = editableAnswerState;
-  if (answers.length === 0) {
-    await backend.save(newAnswer);
-    await init();
-  } else if (answers[0].originalAnswer.matchType === 'exact') {
-    // make a popup that says to add a new answer
-  }
-};
-
 export const saveButtonClickHandlers = {
-  backupAnswerList,
   basic,
   withNotice,
 };

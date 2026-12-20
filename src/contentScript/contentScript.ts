@@ -5,9 +5,14 @@ import { answers1010, migrate1010 } from './utils/storage/Answers1010';
 import { convert106To1010, convert1010To106 } from './utils/storage/DataStore';
 import { SavedAnswer } from './utils/storage/DataStoreTypes';
 import { migrateEducation } from './utils/storage/migrateEducationSectionNames';
-import { detectSupportedSite } from '@src/shared/utils/siteDetection';
+import {
+  detectSupportedSite,
+  isCareersLikePage,
+  shouldInjectPageScript,
+} from '@src/shared/utils/siteDetection';
 import { readPageStatus, writePageStatus } from '@src/shared/ui/status';
 import { injectPageScript } from './injectPageScript';
+import { mutationTouchesOnlyJafUi } from '@src/shared/ui/jafDom';
 
 const server = new Server(process.env.CONTENT_SCRIPT_URL);
 server.register('addAnswer', async (newAnswer: Answer) => {
@@ -32,6 +37,26 @@ server.register('deleteAnswer', async (id: number) => {
   return answers1010.delete(id);
 });
 
+let activated = false;
+let lateFormObserver: MutationObserver | null = null;
+
+function idleMessage(site: ReturnType<typeof detectSupportedSite>): string {
+  return site
+    ? 'Job App Filler is starting on this page.'
+    : 'Job App Filler is idle because this page has no supported Workday or Greenhouse form.';
+}
+
+function writeIdleStatus(): void {
+  const site = detectSupportedSite();
+  writePageStatus({
+    active: false,
+    supported: Boolean(site),
+    site,
+    host: window.location.host,
+    message: idleMessage(site),
+  });
+}
+
 function injectScript(filePath: string) {
   injectPageScript(filePath, () => {
     writePageStatus({
@@ -46,9 +71,41 @@ function injectScript(filePath: string) {
   });
 }
 
+function activatePageScripts(): void {
+  if (activated) {
+    return;
+  }
+  activated = true;
+  lateFormObserver?.disconnect();
+  lateFormObserver = null;
+  injectScript('inject.js');
+  loadApp();
+  writeIdleStatus();
+}
+
+function watchForLateEmbeddedForm(): void {
+  if (lateFormObserver || !document.body) {
+    return;
+  }
+  lateFormObserver = new MutationObserver((mutations) => {
+    if (mutationTouchesOnlyJafUi(mutations)) {
+      return;
+    }
+    if (shouldInjectPageScript()) {
+      activatePageScripts();
+    }
+  });
+  lateFormObserver.observe(document.body, {
+    childList: true,
+    subtree: true,
+  });
+}
+
 chrome.runtime.onMessage.addListener((message, _sender, sendResponse) => {
   if (message?.type === 'SHOW_WHATS_NEW') {
-    document.dispatchEvent(new CustomEvent(EVENT_LISTENER_ID));
+    if (activated) {
+      document.dispatchEvent(new CustomEvent(EVENT_LISTENER_ID));
+    }
     sendResponse({ ok: true });
     return false;
   }
@@ -72,22 +129,19 @@ chrome.runtime.onMessage.addListener((message, _sender, sendResponse) => {
 });
 
 const run = async () => {
+  writeIdleStatus();
   try {
     await answers1010.load();
     await migrate1010();
     await migrateEducation();
-    injectScript('inject.js');
-    loadApp();
-    const site = detectSupportedSite();
-    writePageStatus({
-      active: false,
-      supported: Boolean(site),
-      site,
-      host: window.location.host,
-      message: site
-        ? 'Job App Filler is starting on this page.'
-        : 'Job App Filler is idle because this page has no supported Workday or Greenhouse form.',
-    });
+    if (shouldInjectPageScript()) {
+      activatePageScripts();
+      return;
+    }
+    writeIdleStatus();
+    if (isCareersLikePage()) {
+      watchForLateEmbeddedForm();
+    }
   } catch (error) {
     console.error('JAF content script failed', error);
     writePageStatus({

@@ -25,6 +25,5 @@
       "matches": ["https://*/*", "http://*/*"]
     }
   ],
-  "permissions": ["storage", "unlimitedStorage"],
-  "host_permissions": ["https://*/*", "http://*/*"]
+  "permissions": ["storage", "unlimitedStorage"]
 }

@@ -7,6 +7,7 @@ import { createJafTheme } from '@src/shared/utils/react';
 
 export const JAF_WIDGET_CLASS = 'jaf-widget';
 export const JAF_HOST_ATTR = 'data-jaf-host';
+export const JAF_FOR_ATTR = 'data-jaf-for';
 export const JAF_CONTENT_ROOT_ID = 'jaf-content-root';
 
 const HOST_STYLE = [
@@ -61,6 +62,12 @@ const SHADOW_BASE_CSS = `
     flex-direction: row;
     align-items: center;
     gap: 6px;
+  }
+  .jaf-fill-error {
+    color: #b71c1c;
+    font-size: 12px;
+    line-height: 1.2;
+    max-width: 16rem;
   }
   .jaf-logo {
     display: inline-flex;
@@ -134,6 +141,7 @@ export type ShadowMount = {
 export type CreateShadowHostOptions = {
   id?: string;
   overlay?: boolean;
+  fieldId?: string;
 };
 
 export function createShadowHost(
@@ -142,6 +150,9 @@ export function createShadowHost(
   const host = document.createElement('div');
   host.classList.add(JAF_WIDGET_CLASS);
   host.setAttribute(JAF_HOST_ATTR, 'true');
+  if (options.fieldId) {
+    host.setAttribute(JAF_FOR_ATTR, options.fieldId);
+  }
   if (options.id) {
     host.id = options.id;
   }
@@ -211,6 +222,27 @@ export function mountReactAppInShadow(
   insertHost(mount.host);
   renderInShadow(mount, app);
   return mount;
+}
+
+export function pruneOrphanWidgetHosts(root: ParentNode = document): void {
+  const seen = new Set<string>();
+  root
+    .querySelectorAll<HTMLElement>(`[${JAF_HOST_ATTR}][${JAF_FOR_ATTR}]`)
+    .forEach((host) => {
+      const fieldId = host.getAttribute(JAF_FOR_ATTR);
+      if (!fieldId) {
+        host.remove();
+        return;
+      }
+      const field = document.querySelector(
+        `[job-app-filler="${CSS.escape(fieldId)}"]`,
+      );
+      if (!field || !field.isConnected || seen.has(fieldId)) {
+        host.remove();
+        return;
+      }
+      seen.add(fieldId);
+    });
 }
 
 export function getShadowPortalContainer(

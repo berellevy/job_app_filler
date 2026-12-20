@@ -3,6 +3,8 @@ import {
   detectEmbeddedGreenhouse,
   detectSiteFromHost,
   detectSupportedSite,
+  isCareersLikePage,
+  shouldInjectPageScript,
 } from './siteDetection';
 
 describe('site detection', () => {
@@ -43,5 +45,24 @@ describe('site detection', () => {
     expect(detectSupportedSite('job-boards.greenhouse.io', document)).toBe(
       'greenhouseReact',
     );
+  });
+
+  it('does not inject on unsupported pages such as banking or email', () => {
+    document.body.innerHTML = '<form><input type="password" /></form>';
+    expect(shouldInjectPageScript('mail.google.com', document)).toBe(false);
+    expect(shouldInjectPageScript('bank.example', document)).toBe(false);
+    expect(isCareersLikePage('bank.example', '/login')).toBe(false);
+  });
+
+  it('watches careers-like pages for late embedded forms', () => {
+    document.body.innerHTML = '<main>Open roles</main>';
+    expect(isCareersLikePage('fundraiseup.com', '/careers/4536819005/')).toBe(
+      true,
+    );
+    expect(shouldInjectPageScript('fundraiseup.com', document)).toBe(false);
+
+    document.body.innerHTML =
+      '<div class="application--container"><input /></div>';
+    expect(shouldInjectPageScript('fundraiseup.com', document)).toBe(true);
   });
 });

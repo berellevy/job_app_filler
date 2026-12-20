@@ -1,6 +1,6 @@
 import React, { FC } from 'react';
 
-import { ContextProvider } from './AppContext';
+import { ContextProvider, useAppContext } from './AppContext';
 
 import { BaseFormInput } from './services/formFields/baseFormInput';
 import { FieldWidgetButtons } from './FieldWidget/FieldWidgetButtons';
@@ -8,10 +8,16 @@ import Logo from '@src/shared/components/Logo';
 import { mountReactAppInShadow } from '@src/shared/ui/shadowMount';
 
 const Main: FC = () => {
+  const { fillError } = useAppContext();
   return (
     <div className="jaf-widget-row">
       <Logo />
       <FieldWidgetButtons />
+      {fillError ? (
+        <span className="jaf-fill-error" role="alert">
+          {fillError}
+        </span>
+      ) : null}
     </div>
   );
 };

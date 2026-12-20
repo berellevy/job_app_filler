@@ -80,3 +80,19 @@ export function isSupportedJobPage(
 ): boolean {
   return detectSupportedSite(host, root) !== null;
 }
+
+export function isCareersLikePage(
+  host: string = window.location.host,
+  pathname: string = window.location.pathname,
+): boolean {
+  return /career|jobs?|apply|greenhouse|workday|recruit|talent|opening/i.test(
+    `${host} ${pathname}`,
+  );
+}
+
+export function shouldInjectPageScript(
+  host: string = window.location.host,
+  root: ParentNode = document,
+): boolean {
+  return detectSupportedSite(host, root) !== null;
+}

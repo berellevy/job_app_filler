@@ -30,6 +30,20 @@ describe('Greenhouse label extraction', () => {
     expect(getFirstTextNodeContent(field)).toBe('Gender');
   });
 
+  it('rescans when a late form node is added beside JAF UI', () => {
+    const widget = document.createElement('div');
+    widget.className = 'jaf-widget';
+    const form = document.createElement('form');
+    form.id = 'application-form';
+    const mutation = {
+      addedNodes: [widget, form],
+      removedNodes: [],
+      target: document.body,
+    } as unknown as MutationRecord;
+
+    expect(mutationTouchesOnlyJafUi([mutation])).toBe(false);
+  });
+
   it('ignores mutations that only add JAF widgets', () => {
     const widget = document.createElement('div');
     widget.className = 'jaf-widget';

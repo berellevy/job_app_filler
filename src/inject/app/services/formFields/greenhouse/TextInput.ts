@@ -10,7 +10,7 @@ export class TextInput extends GreenhouseBaseInput<any> {
   inputElement(): HTMLInputElement {
     return getElement(
       this.element,
-      ".//input[@type='text']",
+      ".//input[@type='text' or @type='tel' or @type='email']",
     ) as HTMLInputElement;
   }
 

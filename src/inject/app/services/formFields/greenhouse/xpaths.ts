@@ -1,7 +1,7 @@
 export const xpaths = {
   TEXT_FIELD: [
     ".//div[@class='field']",
-    "[(./input[@type='text']) | (./label/input[@type='text']) ]",
+    "[(./input[@type='text' or @type='tel' or @type='email']) | (./label/input[@type='text' or @type='tel' or @type='email']) ]",
   ].join(''),
 
   SINGLE_FILE_UPLOAD: [

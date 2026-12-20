@@ -69,4 +69,28 @@ describe('answer storage', () => {
     ).toBe('Boston');
     expect(store.delete(saved.id)).toBe(true);
   });
+
+  it('updates an existing answer in place', async () => {
+    const store = new DataStore('answers1010');
+    await store.load();
+    const saved = store.add({
+      answer: 'Boston',
+      section: '',
+      fieldType: 'TextInput',
+      fieldName: 'City',
+    });
+
+    store.update({
+      ...saved,
+      answer: 'Cambridge',
+    });
+
+    expect(
+      store.search({
+        section: '',
+        fieldType: 'TextInput',
+        fieldName: 'City',
+      })[0].answer,
+    ).toBe('Cambridge');
+  });
 });
