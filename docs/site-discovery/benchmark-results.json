@@ -1,0 +1,2969 @@
+[
+  {
+    "site": "Greenhouse React (Faire)",
+    "ats": "greenhouse-react",
+    "inputUrl": "https://job-boards.greenhouse.io/faire/jobs/8872787002",
+    "status": "ok",
+    "error": null,
+    "url": "https://job-boards.greenhouse.io/faire/jobs/8872787002",
+    "title": "Job Application for Solutions Engineer at Faire",
+    "shadowHosts": [],
+    "visibleIframes": [
+      {
+        "src": "https://www.recaptcha.net/recaptcha/enterprise/anchor?ar=1&k=6LfmcbcpAAAAAChNTbhUShzUOAMj_wY9LQIvLFX0&co=aHR0cHM6Ly9qb2ItYm9hcmRzLmdyZWVuaG91c2UuaW86NDQz&hl=en&v=HzvUlBBhftrPtgXS-eyBM8Au&size=invisible&anchor-ms=20000&execute-ms=30000&ovv=CADq00gF&cb=r1167ot17uq4",
+        "id": "",
+        "title": "reCAPTCHA",
+        "visible": true
+      }
+    ],
+    "methodA": {
+      "count": 20,
+      "fields": [
+        {
+          "suite": "greenhouseReact",
+          "fieldName": "First Name",
+          "fieldType": "TextInput",
+          "container": "div.text-input-wrapper"
+        },
+        {
+          "suite": "greenhouseReact",
+          "fieldName": "Last Name",
+          "fieldType": "TextInput",
+          "container": "div.text-input-wrapper"
+        },
+        {
+          "suite": "greenhouseReact",
+          "fieldName": "Preferred First Name",
+          "fieldType": "TextInput",
+          "container": "div.text-input-wrapper"
+        },
+        {
+          "suite": "greenhouseReact",
+          "fieldName": "Email",
+          "fieldType": "TextInput",
+          "container": "div.text-input-wrapper"
+        },
+        {
+          "suite": "greenhouseReact",
+          "fieldName": "LinkedIn Profile",
+          "fieldType": "TextInput",
+          "container": "div.text-input-wrapper"
+        },
+        {
+          "suite": "greenhouseReact",
+          "fieldName": "Website",
+          "fieldType": "TextInput",
+          "container": "div.text-input-wrapper"
+        },
+        {
+          "suite": "greenhouseReact",
+          "fieldName": "Attach",
+          "fieldType": "SingleFileUpload",
+          "container": "div.file-upload"
+        },
+        {
+          "suite": "greenhouseReact",
+          "fieldName": "Attach",
+          "fieldType": "SingleFileUpload",
+          "container": "div.file-upload"
+        },
+        {
+          "suite": "greenhouseReact",
+          "fieldName": "Country",
+          "fieldType": "SimpleDropdown",
+          "container": "div.select"
+        },
+        {
+          "suite": "greenhouseReact",
+          "fieldName": "Please select your current state of residence. Select “Not in the US” if you reside outside the United States. This information helps us understand our talent pool and ensures we provide accurate resources throughout the hiring process.",
+          "fieldType": "SimpleDropdown",
+          "container": "div.select"
+        },
+        {
+          "suite": "greenhouseReact",
+          "fieldName": "This role will be in-office on a hybrid schedule, can you commit to being in-office three days per week at the location where this position is posted?",
+          "fieldType": "SimpleDropdown",
+          "container": "div.select"
+        },
+        {
+          "suite": "greenhouseReact",
+          "fieldName": "Before seeing this job posting, how familiar were you with Faire as a company? (Your response will not impact your application)",
+          "fieldType": "SimpleDropdown",
+          "container": "div.select"
+        },
+        {
+          "suite": "greenhouseReact",
+          "fieldName": "Are you a person living with a disability?",
+          "fieldType": "SimpleDropdown",
+          "container": "div.select"
+        },
+        {
+          "suite": "greenhouseReact",
+          "fieldName": "Location (City)",
+          "fieldType": "SimpleDropdown",
+          "container": "div.select"
+        },
+        {
+          "suite": "greenhouseReact",
+          "fieldName": "Do you consider yourself a member of the LGBTQIA+ community?",
+          "fieldType": "SimpleDropdown",
+          "container": "div.select"
+        },
+        {
+          "suite": "greenhouseReact",
+          "fieldName": "Which categories describe you? Select all that apply to you:",
+          "fieldType": "SimpleDropdown",
+          "container": "div.select"
+        },
+        {
+          "suite": "greenhouseReact",
+          "fieldName": "How do you currently describe your gender identity?",
+          "fieldType": "SimpleDropdown",
+          "container": "div.select"
+        },
+        {
+          "suite": "greenhouseReact",
+          "fieldName": "Do you identify as a military veteran or service member?",
+          "fieldType": "SimpleDropdown",
+          "container": "div.select"
+        },
+        {
+          "suite": "greenhouseReact",
+          "fieldName": "How did you hear about Faire? (Select all that apply)",
+          "fieldType": "SimpleDropdown",
+          "container": "fieldset.checkbox"
+        },
+        {
+          "suite": "greenhouseClassic",
+          "fieldName": "How did you hear about Faire? (Select all that apply)",
+          "fieldType": "MultiCheckbox",
+          "container": "div.field-wrapper"
+        }
+      ]
+    },
+    "methodB": {
+      "count": 30,
+      "fields": [
+        {
+          "fieldName": "First Name",
+          "via": "label[for]",
+          "fieldType": "TextInput",
+          "control": "input.input.input__single-line"
+        },
+        {
+          "fieldName": "Last Name",
+          "via": "label[for]",
+          "fieldType": "TextInput",
+          "control": "input.input.input__single-line"
+        },
+        {
+          "fieldName": "Preferred First Name",
+          "via": "label[for]",
+          "fieldType": "TextInput",
+          "control": "input.input.input__single-line"
+        },
+        {
+          "fieldName": "Email",
+          "via": "label[for]",
+          "fieldType": "TextInput",
+          "control": "input.input.input__single-line"
+        },
+        {
+          "fieldName": "Country",
+          "via": "aria-labelledby",
+          "fieldType": "SimpleDropdown",
+          "control": "input.select__input"
+        },
+        {
+          "fieldName": "Phone",
+          "via": "label[for]",
+          "fieldType": "TextInput",
+          "control": "input.input.input__single-line.iti__tel-input"
+        },
+        {
+          "fieldName": "Location (City)",
+          "via": "aria-labelledby",
+          "fieldType": "SimpleDropdown",
+          "control": "input.select__input"
+        },
+        {
+          "fieldName": "Attach",
+          "via": "label[for]",
+          "fieldType": "SingleFileUpload",
+          "control": "input.visually-hidden"
+        },
+        {
+          "fieldName": "Attach",
+          "via": "label[for]",
+          "fieldType": "SingleFileUpload",
+          "control": "input.visually-hidden"
+        },
+        {
+          "fieldName": "LinkedIn Profile",
+          "via": "label[for]",
+          "fieldType": "TextInput",
+          "control": "input.input.input__single-line"
+        },
+        {
+          "fieldName": "Website",
+          "via": "label[for]",
+          "fieldType": "TextInput",
+          "control": "input.input.input__single-line"
+        },
+        {
+          "fieldName": "Please select your current state of residence. Select “Not in the US” if you reside outside the United States. This information helps us understand our talent pool and ensures we provide accurate resources throughout the hiring process.",
+          "via": "aria-labelledby",
+          "fieldType": "SimpleDropdown",
+          "control": "input.select__input"
+        },
+        {
+          "fieldName": "This role will be in-office on a hybrid schedule, can you commit to being in-office three days per week at the location where this position is posted?",
+          "via": "aria-labelledby",
+          "fieldType": "SimpleDropdown",
+          "control": "input.select__input"
+        },
+        {
+          "fieldName": "Before seeing this job posting, how familiar were you with Faire as a company? (Your response will not impact your application)",
+          "via": "aria-labelledby",
+          "fieldType": "SimpleDropdown",
+          "control": "input.select__input"
+        },
+        {
+          "fieldName": "Answered “unaware” to previous question",
+          "via": "label[for]",
+          "fieldType": "SingleCheckbox",
+          "control": "input#question_38696969002[]_255802968002"
+        },
+        {
+          "fieldName": "Online advertisement (social media, display ads, etc.)",
+          "via": "label[for]",
+          "fieldType": "SingleCheckbox",
+          "control": "input#question_38696969002[]_255802969002"
+        },
+        {
+          "fieldName": "Billboard or outdoor advertising",
+          "via": "label[for]",
+          "fieldType": "SingleCheckbox",
+          "control": "input#question_38696969002[]_255802970002"
+        },
+        {
+          "fieldName": "Faire's website",
+          "via": "label[for]",
+          "fieldType": "SingleCheckbox",
+          "control": "input#question_38696969002[]_255802971002"
+        },
+        {
+          "fieldName": "Faire’s technical blogs (Faire.Tech, The Craft)",
+          "via": "label[for]",
+          "fieldType": "SingleCheckbox",
+          "control": "input#question_38696969002[]_255802972002"
+        },
+        {
+          "fieldName": "Someone I know personally (friend, family, former colleague)",
+          "via": "label[for]",
+          "fieldType": "SingleCheckbox",
+          "control": "input#question_38696969002[]_255802973002"
+        },
+        {
+          "fieldName": "Job posting on LinkedIn, Indeed, or other job board",
+          "via": "label[for]",
+          "fieldType": "SingleCheckbox",
+          "control": "input#question_38696969002[]_255802974002"
+        },
+        {
+          "fieldName": "LinkedIn post or content (not a job posting)",
+          "via": "label[for]",
+          "fieldType": "SingleCheckbox",
+          "control": "input#question_38696969002[]_255802975002"
+        },
+        {
+          "fieldName": "News article or media coverage",
+          "via": "label[for]",
+          "fieldType": "SingleCheckbox",
+          "control": "input#question_38696969002[]_255802976002"
+        },
+        {
+          "fieldName": "Industry event or conference",
+          "via": "label[for]",
+          "fieldType": "SingleCheckbox",
+          "control": "input#question_38696969002[]_255802977002"
+        },
+        {
+          "fieldName": "Other",
+          "via": "label[for]",
+          "fieldType": "SingleCheckbox",
+          "control": "input#question_38696969002[]_255802978002"
+        },
+        {
+          "fieldName": "Do you consider yourself a member of the LGBTQIA+ community?",
+          "via": "aria-labelledby",
+          "fieldType": "SimpleDropdown",
+          "control": "input.select__input"
+        },
+        {
+          "fieldName": "Which categories describe you? Select all that apply to you:",
+          "via": "aria-labelledby",
+          "fieldType": "SimpleDropdown",
+          "control": "input.select__input"
+        },
+        {
+          "fieldName": "How do you currently describe your gender identity?",
+          "via": "aria-labelledby",
+          "fieldType": "SimpleDropdown",
+          "control": "input.select__input"
+        },
+        {
+          "fieldName": "Do you identify as a military veteran or service member?",
+          "via": "aria-labelledby",
+          "fieldType": "SimpleDropdown",
+          "control": "input.select__input"
+        },
+        {
+          "fieldName": "Are you a person living with a disability?",
+          "via": "aria-labelledby",
+          "fieldType": "SimpleDropdown",
+          "control": "input.select__input"
+        }
+      ]
+    },
+    "methodC": {
+      "formRootSelector": "form.application--form",
+      "widgetLibraries": [
+        "react-select",
+        "greenhouse-react"
+      ],
+      "count": 20,
+      "fields": [
+        {
+          "fieldName": "First Name",
+          "titleSource": "label[for]",
+          "confidence": 0.98,
+          "fieldType": "TextInput",
+          "widgetKind": "native-text",
+          "section": "",
+          "required": true,
+          "inShadowDom": false,
+          "containerSelector": "div.text-input-wrapper",
+          "controlSelector": "input.input.input__single-line",
+          "anomalies": []
+        },
+        {
+          "fieldName": "Last Name",
+          "titleSource": "label[for]",
+          "confidence": 0.98,
+          "fieldType": "TextInput",
+          "widgetKind": "native-text",
+          "section": "",
+          "required": true,
+          "inShadowDom": false,
+          "containerSelector": "div.text-input-wrapper",
+          "controlSelector": "input.input.input__single-line",
+          "anomalies": []
+        },
+        {
+          "fieldName": "Preferred First Name",
+          "titleSource": "label[for]",
+          "confidence": 0.98,
+          "fieldType": "TextInput",
+          "widgetKind": "native-text",
+          "section": "",
+          "required": false,
+          "inShadowDom": false,
+          "containerSelector": "div.text-input-wrapper",
+          "controlSelector": "input.input.input__single-line",
+          "anomalies": []
+        },
+        {
+          "fieldName": "Email",
+          "titleSource": "label[for]",
+          "confidence": 0.98,
+          "fieldType": "TextInput",
+          "widgetKind": "native-text",
+          "section": "",
+          "required": true,
+          "inShadowDom": false,
+          "containerSelector": "div.text-input-wrapper",
+          "controlSelector": "input.input.input__single-line",
+          "anomalies": []
+        },
+        {
+          "fieldName": "Country",
+          "titleSource": "container-label",
+          "confidence": 0.92,
+          "fieldType": "SimpleDropdown",
+          "widgetKind": "react-select-single",
+          "section": "",
+          "required": true,
+          "inShadowDom": false,
+          "containerSelector": "div.select",
+          "controlSelector": "div.select__control.remix-css-13cymwt-control",
+          "anomalies": [
+            "custom-dropdown-requires-click-or-type"
+          ]
+        },
+        {
+          "fieldName": "Phone",
+          "titleSource": "label[for]",
+          "confidence": 0.98,
+          "fieldType": "TextInput",
+          "widgetKind": "native-tel",
+          "section": "",
+          "required": true,
+          "inShadowDom": false,
+          "containerSelector": "div.text-input-wrapper",
+          "controlSelector": "input.input.input__single-line.iti__tel-input",
+          "anomalies": []
+        },
+        {
+          "fieldName": "Location (City)",
+          "titleSource": "container-label",
+          "confidence": 0.92,
+          "fieldType": "SimpleDropdown",
+          "widgetKind": "react-select-single",
+          "section": "",
+          "required": true,
+          "inShadowDom": false,
+          "containerSelector": "div.select",
+          "controlSelector": "div.select__control.remix-css-13cymwt-control",
+          "anomalies": [
+            "custom-dropdown-requires-click-or-type"
+          ]
+        },
+        {
+          "fieldName": "Resume/CV",
+          "titleSource": "explicit-label-wrapper",
+          "confidence": 0.95,
+          "fieldType": "SingleFileUpload",
+          "widgetKind": "native-file",
+          "section": "",
+          "required": true,
+          "inShadowDom": false,
+          "containerSelector": "div.file-upload",
+          "controlSelector": "input.visually-hidden",
+          "anomalies": []
+        },
+        {
+          "fieldName": "Cover Letter",
+          "titleSource": "explicit-label-wrapper",
+          "confidence": 0.95,
+          "fieldType": "SingleFileUpload",
+          "widgetKind": "native-file",
+          "section": "",
+          "required": false,
+          "inShadowDom": false,
+          "containerSelector": "div.file-upload",
+          "controlSelector": "input.visually-hidden",
+          "anomalies": []
+        },
+        {
+          "fieldName": "LinkedIn Profile",
+          "titleSource": "label[for]",
+          "confidence": 0.98,
+          "fieldType": "TextInput",
+          "widgetKind": "native-text",
+          "section": "",
+          "required": false,
+          "inShadowDom": false,
+          "containerSelector": "div.text-input-wrapper",
+          "controlSelector": "input.input.input__single-line",
+          "anomalies": []
+        },
+        {
+          "fieldName": "Website",
+          "titleSource": "label[for]",
+          "confidence": 0.98,
+          "fieldType": "TextInput",
+          "widgetKind": "native-text",
+          "section": "",
+          "required": false,
+          "inShadowDom": false,
+          "containerSelector": "div.text-input-wrapper",
+          "controlSelector": "input.input.input__single-line",
+          "anomalies": []
+        },
+        {
+          "fieldName": "Please select your current state of residence. Select “Not in the US” if you reside outside the United States. This information helps us understand our talent pool and ensures we provide accurate resources throughout the hiring process.",
+          "titleSource": "container-label",
+          "confidence": 0.92,
+          "fieldType": "SimpleDropdown",
+          "widgetKind": "react-select-single",
+          "section": "",
+          "required": true,
+          "inShadowDom": false,
+          "containerSelector": "div.select",
+          "controlSelector": "div.select__control.remix-css-13cymwt-control",
+          "anomalies": [
+            "custom-dropdown-requires-click-or-type"
+          ]
+        },
+        {
+          "fieldName": "This role will be in-office on a hybrid schedule, can you commit to being in-office three days per week at the location where this position is posted?",
+          "titleSource": "container-label",
+          "confidence": 0.92,
+          "fieldType": "SimpleDropdown",
+          "widgetKind": "react-select-single",
+          "section": "",
+          "required": true,
+          "inShadowDom": false,
+          "containerSelector": "div.select",
+          "controlSelector": "div.select__control.remix-css-13cymwt-control",
+          "anomalies": [
+            "custom-dropdown-requires-click-or-type"
+          ]
+        },
+        {
+          "fieldName": "Before seeing this job posting, how familiar were you with Faire as a company? (Your response will not impact your application)",
+          "titleSource": "container-label",
+          "confidence": 0.92,
+          "fieldType": "SimpleDropdown",
+          "widgetKind": "react-select-single",
+          "section": "",
+          "required": true,
+          "inShadowDom": false,
+          "containerSelector": "div.select",
+          "controlSelector": "div.select__control.remix-css-13cymwt-control",
+          "anomalies": [
+            "custom-dropdown-requires-click-or-type"
+          ]
+        },
+        {
+          "fieldName": "How did you hear about Faire? (Select all that apply)",
+          "titleSource": "container-legend",
+          "confidence": 0.96,
+          "fieldType": "MultiCheckbox",
+          "widgetKind": "checkbox-multi",
+          "section": "",
+          "required": true,
+          "inShadowDom": false,
+          "containerSelector": "fieldset.checkbox",
+          "controlSelector": "input#question_38696969002[]_255802968002",
+          "anomalies": []
+        },
+        {
+          "fieldName": "Do you consider yourself a member of the LGBTQIA+ community?",
+          "titleSource": "container-label",
+          "confidence": 0.92,
+          "fieldType": "SimpleDropdown",
+          "widgetKind": "react-select-multi",
+          "section": "U.S. Demographic Questions",
+          "required": true,
+          "inShadowDom": false,
+          "containerSelector": "div.select",
+          "controlSelector": "div.select__control.remix-css-13cymwt-control",
+          "anomalies": [
+            "custom-dropdown-requires-click-or-type"
+          ]
+        },
+        {
+          "fieldName": "Which categories describe you? Select all that apply to you:",
+          "titleSource": "container-label",
+          "confidence": 0.92,
+          "fieldType": "SimpleDropdown",
+          "widgetKind": "react-select-multi",
+          "section": "U.S. Demographic Questions",
+          "required": true,
+          "inShadowDom": false,
+          "containerSelector": "div.select",
+          "controlSelector": "div.select__control.remix-css-13cymwt-control",
+          "anomalies": [
+            "custom-dropdown-requires-click-or-type"
+          ]
+        },
+        {
+          "fieldName": "How do you currently describe your gender identity?",
+          "titleSource": "container-label",
+          "confidence": 0.92,
+          "fieldType": "SimpleDropdown",
+          "widgetKind": "react-select-multi",
+          "section": "U.S. Demographic Questions",
+          "required": true,
+          "inShadowDom": false,
+          "containerSelector": "div.select",
+          "controlSelector": "div.select__control.remix-css-13cymwt-control",
+          "anomalies": [
+            "custom-dropdown-requires-click-or-type"
+          ]
+        },
+        {
+          "fieldName": "Do you identify as a military veteran or service member?",
+          "titleSource": "container-label",
+          "confidence": 0.92,
+          "fieldType": "SimpleDropdown",
+          "widgetKind": "react-select-multi",
+          "section": "U.S. Demographic Questions",
+          "required": true,
+          "inShadowDom": false,
+          "containerSelector": "div.select",
+          "controlSelector": "div.select__control.remix-css-13cymwt-control",
+          "anomalies": [
+            "custom-dropdown-requires-click-or-type"
+          ]
+        },
+        {
+          "fieldName": "Are you a person living with a disability?",
+          "titleSource": "container-label",
+          "confidence": 0.92,
+          "fieldType": "SimpleDropdown",
+          "widgetKind": "react-select-single",
+          "section": "U.S. Demographic Questions",
+          "required": false,
+          "inShadowDom": false,
+          "containerSelector": "div.select",
+          "controlSelector": "div.select__control.remix-css-13cymwt-control",
+          "anomalies": [
+            "custom-dropdown-requires-click-or-type"
+          ]
+        }
+      ]
+    },
+    "methodD": {
+      "url": "https://job-boards.greenhouse.io/faire/jobs/8872787002",
+      "host": "job-boards.greenhouse.io",
+      "title": "Job Application for Solutions Engineer at Faire",
+      "formRootSelector": "form.application--form",
+      "widgetLibraries": [
+        "react-select",
+        "greenhouse-react"
+      ],
+      "usesShadowDom": false,
+      "shadowHosts": [],
+      "visibleIframes": [
+        {
+          "src": "https://www.recaptcha.net/recaptcha/enterprise/anchor?ar=1&k=6LfmcbcpAAAAAChNTbhUShzUOAMj_wY9LQIvLFX0&co=aHR0cHM6Ly9qb2ItYm9hcmRzLmdyZWVuaG91c2UuaW86NDQz&hl=en&v=HzvUlBBhftrPtgXS-eyBM8Au&size=invisible&anchor-ms=20000&execute-ms=30000&ovv=CADq00gF&cb=r1167ot17uq4",
+          "id": "",
+          "title": "reCAPTCHA",
+          "visible": true
+        }
+      ],
+      "containerPatterns": [
+        {
+          "selector": "div.select",
+          "count": 10
+        },
+        {
+          "selector": "div.text-input-wrapper",
+          "count": 7
+        },
+        {
+          "selector": "div.file-upload",
+          "count": 2
+        },
+        {
+          "selector": "fieldset.checkbox",
+          "count": 1
+        }
+      ],
+      "summary": {
+        "totalFields": 20,
+        "highConfidenceTitles": 20,
+        "customWidgetCount": 10,
+        "missingTitles": 0,
+        "inShadowCount": 0,
+        "recommendedAdapterMode": "thin-custom-adapter"
+      },
+      "anomalies": [
+        "visible-iframes:1"
+      ],
+      "fields": [
+        {
+          "fieldName": "First Name",
+          "titleSource": "label[for]",
+          "confidence": 1,
+          "fieldType": "TextInput",
+          "widgetKind": "native-text",
+          "section": "",
+          "required": true,
+          "inShadowDom": false,
+          "containerSelector": "div.text-input-wrapper",
+          "controlSelector": "input.input.input__single-line",
+          "anomalies": [],
+          "ariaConfirmed": true
+        },
+        {
+          "fieldName": "Last Name",
+          "titleSource": "label[for]",
+          "confidence": 1,
+          "fieldType": "TextInput",
+          "widgetKind": "native-text",
+          "section": "",
+          "required": true,
+          "inShadowDom": false,
+          "containerSelector": "div.text-input-wrapper",
+          "controlSelector": "input.input.input__single-line",
+          "anomalies": [],
+          "ariaConfirmed": true
+        },
+        {
+          "fieldName": "Preferred First Name",
+          "titleSource": "label[for]",
+          "confidence": 1,
+          "fieldType": "TextInput",
+          "widgetKind": "native-text",
+          "section": "",
+          "required": false,
+          "inShadowDom": false,
+          "containerSelector": "div.text-input-wrapper",
+          "controlSelector": "input.input.input__single-line",
+          "anomalies": [],
+          "ariaConfirmed": true
+        },
+        {
+          "fieldName": "Email",
+          "titleSource": "label[for]",
+          "confidence": 1,
+          "fieldType": "TextInput",
+          "widgetKind": "native-text",
+          "section": "",
+          "required": true,
+          "inShadowDom": false,
+          "containerSelector": "div.text-input-wrapper",
+          "controlSelector": "input.input.input__single-line",
+          "anomalies": [],
+          "ariaConfirmed": true
+        },
+        {
+          "fieldName": "Country",
+          "titleSource": "container-label",
+          "confidence": 0.96,
+          "fieldType": "SimpleDropdown",
+          "widgetKind": "react-select-single",
+          "section": "",
+          "required": true,
+          "inShadowDom": false,
+          "containerSelector": "div.select",
+          "controlSelector": "div.select__control.remix-css-13cymwt-control",
+          "anomalies": [
+            "custom-dropdown-requires-click-or-type"
+          ],
+          "ariaConfirmed": true
+        },
+        {
+          "fieldName": "Phone",
+          "titleSource": "label[for]",
+          "confidence": 1,
+          "fieldType": "TextInput",
+          "widgetKind": "native-tel",
+          "section": "",
+          "required": true,
+          "inShadowDom": false,
+          "containerSelector": "div.text-input-wrapper",
+          "controlSelector": "input.input.input__single-line.iti__tel-input",
+          "anomalies": [],
+          "ariaConfirmed": true
+        },
+        {
+          "fieldName": "Location (City)",
+          "titleSource": "container-label",
+          "confidence": 0.96,
+          "fieldType": "SimpleDropdown",
+          "widgetKind": "react-select-single",
+          "section": "",
+          "required": true,
+          "inShadowDom": false,
+          "containerSelector": "div.select",
+          "controlSelector": "div.select__control.remix-css-13cymwt-control",
+          "anomalies": [
+            "custom-dropdown-requires-click-or-type"
+          ],
+          "ariaConfirmed": true
+        },
+        {
+          "fieldName": "Resume/CV",
+          "titleSource": "explicit-label-wrapper",
+          "confidence": 0.95,
+          "fieldType": "SingleFileUpload",
+          "widgetKind": "native-file",
+          "section": "",
+          "required": true,
+          "inShadowDom": false,
+          "containerSelector": "div.file-upload",
+          "controlSelector": "input.visually-hidden",
+          "anomalies": [],
+          "ariaConfirmed": false
+        },
+        {
+          "fieldName": "Cover Letter",
+          "titleSource": "explicit-label-wrapper",
+          "confidence": 0.95,
+          "fieldType": "SingleFileUpload",
+          "widgetKind": "native-file",
+          "section": "",
+          "required": false,
+          "inShadowDom": false,
+          "containerSelector": "div.file-upload",
+          "controlSelector": "input.visually-hidden",
+          "anomalies": [],
+          "ariaConfirmed": false
+        },
+        {
+          "fieldName": "LinkedIn Profile",
+          "titleSource": "label[for]",
+          "confidence": 1,
+          "fieldType": "TextInput",
+          "widgetKind": "native-text",
+          "section": "",
+          "required": false,
+          "inShadowDom": false,
+          "containerSelector": "div.text-input-wrapper",
+          "controlSelector": "input.input.input__single-line",
+          "anomalies": [],
+          "ariaConfirmed": true
+        },
+        {
+          "fieldName": "Website",
+          "titleSource": "label[for]",
+          "confidence": 1,
+          "fieldType": "TextInput",
+          "widgetKind": "native-text",
+          "section": "",
+          "required": false,
+          "inShadowDom": false,
+          "containerSelector": "div.text-input-wrapper",
+          "controlSelector": "input.input.input__single-line",
+          "anomalies": [],
+          "ariaConfirmed": true
+        },
+        {
+          "fieldName": "Please select your current state of residence. Select “Not in the US” if you reside outside the United States. This information helps us understand our talent pool and ensures we provide accurate resources throughout the hiring process.",
+          "titleSource": "container-label",
+          "confidence": 0.96,
+          "fieldType": "SimpleDropdown",
+          "widgetKind": "react-select-single",
+          "section": "",
+          "required": true,
+          "inShadowDom": false,
+          "containerSelector": "div.select",
+          "controlSelector": "div.select__control.remix-css-13cymwt-control",
+          "anomalies": [
+            "custom-dropdown-requires-click-or-type"
+          ],
+          "ariaConfirmed": true
+        },
+        {
+          "fieldName": "This role will be in-office on a hybrid schedule, can you commit to being in-office three days per week at the location where this position is posted?",
+          "titleSource": "container-label",
+          "confidence": 0.96,
+          "fieldType": "SimpleDropdown",
+          "widgetKind": "react-select-single",
+          "section": "",
+          "required": true,
+          "inShadowDom": false,
+          "containerSelector": "div.select",
+          "controlSelector": "div.select__control.remix-css-13cymwt-control",
+          "anomalies": [
+            "custom-dropdown-requires-click-or-type"
+          ],
+          "ariaConfirmed": true
+        },
+        {
+          "fieldName": "Before seeing this job posting, how familiar were you with Faire as a company? (Your response will not impact your application)",
+          "titleSource": "container-label",
+          "confidence": 0.96,
+          "fieldType": "SimpleDropdown",
+          "widgetKind": "react-select-single",
+          "section": "",
+          "required": true,
+          "inShadowDom": false,
+          "containerSelector": "div.select",
+          "controlSelector": "div.select__control.remix-css-13cymwt-control",
+          "anomalies": [
+            "custom-dropdown-requires-click-or-type"
+          ],
+          "ariaConfirmed": true
+        },
+        {
+          "fieldName": "How did you hear about Faire? (Select all that apply)",
+          "titleSource": "container-legend",
+          "confidence": 0.96,
+          "fieldType": "MultiCheckbox",
+          "widgetKind": "checkbox-multi",
+          "section": "",
+          "required": true,
+          "inShadowDom": false,
+          "containerSelector": "fieldset.checkbox",
+          "controlSelector": "input#question_38696969002[]_255802968002",
+          "anomalies": [],
+          "ariaConfirmed": false
+        },
+        {
+          "fieldName": "Do you consider yourself a member of the LGBTQIA+ community?",
+          "titleSource": "container-label",
+          "confidence": 0.96,
+          "fieldType": "SimpleDropdown",
+          "widgetKind": "react-select-multi",
+          "section": "U.S. Demographic Questions",
+          "required": true,
+          "inShadowDom": false,
+          "containerSelector": "div.select",
+          "controlSelector": "div.select__control.remix-css-13cymwt-control",
+          "anomalies": [
+            "custom-dropdown-requires-click-or-type"
+          ],
+          "ariaConfirmed": true
+        },
+        {
+          "fieldName": "Which categories describe you? Select all that apply to you:",
+          "titleSource": "container-label",
+          "confidence": 0.96,
+          "fieldType": "SimpleDropdown",
+          "widgetKind": "react-select-multi",
+          "section": "U.S. Demographic Questions",
+          "required": true,
+          "inShadowDom": false,
+          "containerSelector": "div.select",
+          "controlSelector": "div.select__control.remix-css-13cymwt-control",
+          "anomalies": [
+            "custom-dropdown-requires-click-or-type"
+          ],
+          "ariaConfirmed": true
+        },
+        {
+          "fieldName": "How do you currently describe your gender identity?",
+          "titleSource": "container-label",
+          "confidence": 0.96,
+          "fieldType": "SimpleDropdown",
+          "widgetKind": "react-select-multi",
+          "section": "U.S. Demographic Questions",
+          "required": true,
+          "inShadowDom": false,
+          "containerSelector": "div.select",
+          "controlSelector": "div.select__control.remix-css-13cymwt-control",
+          "anomalies": [
+            "custom-dropdown-requires-click-or-type"
+          ],
+          "ariaConfirmed": true
+        },
+        {
+          "fieldName": "Do you identify as a military veteran or service member?",
+          "titleSource": "container-label",
+          "confidence": 0.96,
+          "fieldType": "SimpleDropdown",
+          "widgetKind": "react-select-multi",
+          "section": "U.S. Demographic Questions",
+          "required": true,
+          "inShadowDom": false,
+          "containerSelector": "div.select",
+          "controlSelector": "div.select__control.remix-css-13cymwt-control",
+          "anomalies": [
+            "custom-dropdown-requires-click-or-type"
+          ],
+          "ariaConfirmed": true
+        },
+        {
+          "fieldName": "Are you a person living with a disability?",
+          "titleSource": "container-label",
+          "confidence": 0.96,
+          "fieldType": "SimpleDropdown",
+          "widgetKind": "react-select-single",
+          "section": "U.S. Demographic Questions",
+          "required": false,
+          "inShadowDom": false,
+          "containerSelector": "div.select",
+          "controlSelector": "div.select__control.remix-css-13cymwt-control",
+          "anomalies": [
+            "custom-dropdown-requires-click-or-type"
+          ],
+          "ariaConfirmed": true
+        }
+      ]
+    }
+  },
+  {
+    "site": "Lever (Blinq)",
+    "ats": "lever",
+    "inputUrl": "https://jobs.lever.co/blinq/5056e8cd-e3d6-49b6-8d6e-0436bebeac3d/apply",
+    "status": "ok",
+    "error": null,
+    "url": "https://jobs.lever.co/blinq/5056e8cd-e3d6-49b6-8d6e-0436bebeac3d/apply",
+    "title": "Blinq - Technical Sales Engineer",
+    "shadowHosts": [],
+    "visibleIframes": [
+      {
+        "src": "about:blank",
+        "id": "{\"xdOrigin\":\"https://jobs.lever.co\",\"xdChannel\":\"625b56e0-f476-4663-953a-ab8c3829d52b\",\"framework\":\"@linkedin/xdoor-sdk\",\"version\":\"0.2.23\",\"debug\":false}",
+        "title": "LinkedIn Embedded Content",
+        "visible": true
+      }
+    ],
+    "methodA": {
+      "count": 0,
+      "fields": []
+    },
+    "methodB": {
+      "count": 14,
+      "fields": [
+        {
+          "fieldName": "Resume/CV ATTACH RESUME/CVCouldn't auto-read resume.Analyzing resume...Success!",
+          "via": "wrapping-label",
+          "fieldType": "SingleFileUpload",
+          "control": "input[data-testid=\"input-resume\"]"
+        },
+        {
+          "fieldName": "Full name✱",
+          "via": "wrapping-label",
+          "fieldType": "TextInput",
+          "control": "input[data-testid=\"name-input\"]"
+        },
+        {
+          "fieldName": "Email✱",
+          "via": "wrapping-label",
+          "fieldType": "TextInput",
+          "control": "input[data-testid=\"email-input\"]"
+        },
+        {
+          "fieldName": "Phone ✱",
+          "via": "wrapping-label",
+          "fieldType": "TextInput",
+          "control": "input[data-testid=\"phone-input\"]"
+        },
+        {
+          "fieldName": "Current location ✱No location found. Try entering a different locationLoading",
+          "via": "wrapping-label",
+          "fieldType": "TextInput",
+          "control": "input[data-testid=\"location-input\"]"
+        },
+        {
+          "fieldName": "Current company ✱",
+          "via": "wrapping-label",
+          "fieldType": "TextInput",
+          "control": "input[data-testid=\"org-input\"]"
+        },
+        {
+          "fieldName": "LinkedIn URL✱",
+          "via": "wrapping-label",
+          "fieldType": "TextInput",
+          "control": "input"
+        },
+        {
+          "fieldName": "GitHub URL",
+          "via": "wrapping-label",
+          "fieldType": "TextInput",
+          "control": "input"
+        },
+        {
+          "fieldName": "Portfolio URL",
+          "via": "wrapping-label",
+          "fieldType": "TextInput",
+          "control": "input"
+        },
+        {
+          "fieldName": "Blinq",
+          "via": "wrapping-label",
+          "fieldType": "TextInput",
+          "control": "input"
+        },
+        {
+          "fieldName": "Yes",
+          "via": "wrapping-label",
+          "fieldType": "BooleanRadio",
+          "control": "input"
+        },
+        {
+          "fieldName": "Yes",
+          "via": "wrapping-label",
+          "fieldType": "BooleanRadio",
+          "control": "input"
+        },
+        {
+          "fieldName": "Yes",
+          "via": "wrapping-label",
+          "fieldType": "BooleanRadio",
+          "control": "input"
+        },
+        {
+          "fieldName": "",
+          "via": "none",
+          "fieldType": "TextInput",
+          "control": "textarea.card-field-input"
+        }
+      ]
+    },
+    "methodC": {
+      "formRootSelector": "form#application-form",
+      "widgetLibraries": [
+        "lever-form"
+      ],
+      "count": 14,
+      "fields": [
+        {
+          "fieldName": "Resume/CV",
+          "titleSource": "explicit-label-wrapper",
+          "confidence": 0.95,
+          "fieldType": "SingleFileUpload",
+          "widgetKind": "custom-file-dropzone",
+          "section": "SUBMIT YOUR APPLICATION",
+          "required": false,
+          "inShadowDom": false,
+          "containerSelector": "li.application-question.resume",
+          "controlSelector": "input[data-testid=\"input-resume\"]",
+          "anomalies": [
+            "hidden-file-input"
+          ]
+        },
+        {
+          "fieldName": "Full name",
+          "titleSource": "explicit-label-wrapper",
+          "confidence": 0.95,
+          "fieldType": "TextInput",
+          "widgetKind": "native-text",
+          "section": "SUBMIT YOUR APPLICATION",
+          "required": true,
+          "inShadowDom": false,
+          "containerSelector": "li.application-question",
+          "controlSelector": "input[data-testid=\"name-input\"]",
+          "anomalies": []
+        },
+        {
+          "fieldName": "Email",
+          "titleSource": "explicit-label-wrapper",
+          "confidence": 0.95,
+          "fieldType": "TextInput",
+          "widgetKind": "native-email",
+          "section": "SUBMIT YOUR APPLICATION",
+          "required": true,
+          "inShadowDom": false,
+          "containerSelector": "li.application-question",
+          "controlSelector": "input[data-testid=\"email-input\"]",
+          "anomalies": []
+        },
+        {
+          "fieldName": "Phone",
+          "titleSource": "explicit-label-wrapper",
+          "confidence": 0.95,
+          "fieldType": "TextInput",
+          "widgetKind": "native-text",
+          "section": "SUBMIT YOUR APPLICATION",
+          "required": true,
+          "inShadowDom": false,
+          "containerSelector": "li.application-question",
+          "controlSelector": "input[data-testid=\"phone-input\"]",
+          "anomalies": []
+        },
+        {
+          "fieldName": "Current location",
+          "titleSource": "explicit-label-wrapper",
+          "confidence": 0.95,
+          "fieldType": "TextInput",
+          "widgetKind": "native-text",
+          "section": "SUBMIT YOUR APPLICATION",
+          "required": true,
+          "inShadowDom": false,
+          "containerSelector": "li[data-testid=\"structured-contact-location-question\"]",
+          "controlSelector": "input[data-testid=\"location-input\"]",
+          "anomalies": []
+        },
+        {
+          "fieldName": "Current company",
+          "titleSource": "explicit-label-wrapper",
+          "confidence": 0.95,
+          "fieldType": "TextInput",
+          "widgetKind": "native-text",
+          "section": "SUBMIT YOUR APPLICATION",
+          "required": true,
+          "inShadowDom": false,
+          "containerSelector": "li.application-question",
+          "controlSelector": "input[data-testid=\"org-input\"]",
+          "anomalies": []
+        },
+        {
+          "fieldName": "LinkedIn URL",
+          "titleSource": "explicit-label-wrapper",
+          "confidence": 0.95,
+          "fieldType": "TextInput",
+          "widgetKind": "native-text",
+          "section": "LINKS",
+          "required": true,
+          "inShadowDom": false,
+          "containerSelector": "li.application-question",
+          "controlSelector": "input",
+          "anomalies": []
+        },
+        {
+          "fieldName": "GitHub URL",
+          "titleSource": "explicit-label-wrapper",
+          "confidence": 0.95,
+          "fieldType": "TextInput",
+          "widgetKind": "native-text",
+          "section": "LINKS",
+          "required": false,
+          "inShadowDom": false,
+          "containerSelector": "li.application-question",
+          "controlSelector": "input",
+          "anomalies": []
+        },
+        {
+          "fieldName": "Portfolio URL",
+          "titleSource": "explicit-label-wrapper",
+          "confidence": 0.95,
+          "fieldType": "TextInput",
+          "widgetKind": "native-text",
+          "section": "LINKS",
+          "required": false,
+          "inShadowDom": false,
+          "containerSelector": "li.application-question",
+          "controlSelector": "input",
+          "anomalies": []
+        },
+        {
+          "fieldName": "Blinq",
+          "titleSource": "explicit-label-wrapper",
+          "confidence": 0.95,
+          "fieldType": "TextInput",
+          "widgetKind": "native-text",
+          "section": "LINKS",
+          "required": false,
+          "inShadowDom": false,
+          "containerSelector": "li.application-question",
+          "controlSelector": "input",
+          "anomalies": []
+        },
+        {
+          "fieldName": "Are you currently located in New York or commutable to New York for meetings?",
+          "titleSource": "explicit-label-wrapper",
+          "confidence": 0.95,
+          "fieldType": "BooleanRadio",
+          "widgetKind": "radio-boolean",
+          "section": "AA - US (NEW YORK)",
+          "required": false,
+          "inShadowDom": false,
+          "containerSelector": "li.application-question.custom-question",
+          "controlSelector": "input",
+          "anomalies": []
+        },
+        {
+          "fieldName": "Do you have full working rights in the US?",
+          "titleSource": "explicit-label-wrapper",
+          "confidence": 0.95,
+          "fieldType": "BooleanRadio",
+          "widgetKind": "radio-boolean",
+          "section": "AA - US (NEW YORK)",
+          "required": false,
+          "inShadowDom": false,
+          "containerSelector": "li.application-question.custom-question",
+          "controlSelector": "input",
+          "anomalies": []
+        },
+        {
+          "fieldName": "Would you require any form of immigration sponsorship/support?",
+          "titleSource": "explicit-label-wrapper",
+          "confidence": 0.95,
+          "fieldType": "BooleanRadio",
+          "widgetKind": "radio-boolean",
+          "section": "AA - US (NEW YORK)",
+          "required": false,
+          "inShadowDom": false,
+          "containerSelector": "li.application-question.custom-question",
+          "controlSelector": "input",
+          "anomalies": []
+        },
+        {
+          "fieldName": "What are you compensation expectations for this role?",
+          "titleSource": "explicit-label-wrapper",
+          "confidence": 0.95,
+          "fieldType": "TextInput",
+          "widgetKind": "native-textarea",
+          "section": "AA - US (NEW YORK)",
+          "required": false,
+          "inShadowDom": false,
+          "containerSelector": "li.application-question.custom-question",
+          "controlSelector": "textarea.card-field-input",
+          "anomalies": []
+        }
+      ]
+    },
+    "methodD": {
+      "url": "https://jobs.lever.co/blinq/5056e8cd-e3d6-49b6-8d6e-0436bebeac3d/apply",
+      "host": "jobs.lever.co",
+      "title": "Blinq - Technical Sales Engineer",
+      "formRootSelector": "form#application-form",
+      "widgetLibraries": [
+        "lever-form"
+      ],
+      "usesShadowDom": false,
+      "shadowHosts": [],
+      "visibleIframes": [
+        {
+          "src": "about:blank",
+          "id": "{\"xdOrigin\":\"https://jobs.lever.co\",\"xdChannel\":\"625b56e0-f476-4663-953a-ab8c3829d52b\",\"framework\":\"@linkedin/xdoor-sdk\",\"version\":\"0.2.23\",\"debug\":false}",
+          "title": "LinkedIn Embedded Content",
+          "visible": true
+        }
+      ],
+      "containerPatterns": [
+        {
+          "selector": "li.application-question",
+          "count": 8
+        },
+        {
+          "selector": "li.application-question.custom-question",
+          "count": 4
+        },
+        {
+          "selector": "li.application-question.resume",
+          "count": 1
+        },
+        {
+          "selector": "li[data-testid=\"structured-contact-location-question\"]",
+          "count": 1
+        }
+      ],
+      "summary": {
+        "totalFields": 14,
+        "highConfidenceTitles": 14,
+        "customWidgetCount": 1,
+        "missingTitles": 0,
+        "inShadowCount": 0,
+        "recommendedAdapterMode": "declarative-blueprint"
+      },
+      "anomalies": [
+        "visible-iframes:1"
+      ],
+      "fields": [
+        {
+          "fieldName": "Resume/CV",
+          "titleSource": "explicit-label-wrapper",
+          "confidence": 0.95,
+          "fieldType": "SingleFileUpload",
+          "widgetKind": "custom-file-dropzone",
+          "section": "SUBMIT YOUR APPLICATION",
+          "required": false,
+          "inShadowDom": false,
+          "containerSelector": "li.application-question.resume",
+          "controlSelector": "input[data-testid=\"input-resume\"]",
+          "anomalies": [
+            "hidden-file-input"
+          ],
+          "ariaConfirmed": false
+        },
+        {
+          "fieldName": "Full name",
+          "titleSource": "explicit-label-wrapper",
+          "confidence": 0.95,
+          "fieldType": "TextInput",
+          "widgetKind": "native-text",
+          "section": "SUBMIT YOUR APPLICATION",
+          "required": true,
+          "inShadowDom": false,
+          "containerSelector": "li.application-question",
+          "controlSelector": "input[data-testid=\"name-input\"]",
+          "anomalies": [],
+          "ariaConfirmed": false
+        },
+        {
+          "fieldName": "Email",
+          "titleSource": "explicit-label-wrapper",
+          "confidence": 0.95,
+          "fieldType": "TextInput",
+          "widgetKind": "native-email",
+          "section": "SUBMIT YOUR APPLICATION",
+          "required": true,
+          "inShadowDom": false,
+          "containerSelector": "li.application-question",
+          "controlSelector": "input[data-testid=\"email-input\"]",
+          "anomalies": [],
+          "ariaConfirmed": false
+        },
+        {
+          "fieldName": "Phone",
+          "titleSource": "explicit-label-wrapper",
+          "confidence": 0.95,
+          "fieldType": "TextInput",
+          "widgetKind": "native-text",
+          "section": "SUBMIT YOUR APPLICATION",
+          "required": true,
+          "inShadowDom": false,
+          "containerSelector": "li.application-question",
+          "controlSelector": "input[data-testid=\"phone-input\"]",
+          "anomalies": [],
+          "ariaConfirmed": false
+        },
+        {
+          "fieldName": "Current location",
+          "titleSource": "explicit-label-wrapper",
+          "confidence": 0.95,
+          "fieldType": "TextInput",
+          "widgetKind": "native-text",
+          "section": "SUBMIT YOUR APPLICATION",
+          "required": true,
+          "inShadowDom": false,
+          "containerSelector": "li[data-testid=\"structured-contact-location-question\"]",
+          "controlSelector": "input[data-testid=\"location-input\"]",
+          "anomalies": [],
+          "ariaConfirmed": false
+        },
+        {
+          "fieldName": "Current company",
+          "titleSource": "explicit-label-wrapper",
+          "confidence": 0.95,
+          "fieldType": "TextInput",
+          "widgetKind": "native-text",
+          "section": "SUBMIT YOUR APPLICATION",
+          "required": true,
+          "inShadowDom": false,
+          "containerSelector": "li.application-question",
+          "controlSelector": "input[data-testid=\"org-input\"]",
+          "anomalies": [],
+          "ariaConfirmed": false
+        },
+        {
+          "fieldName": "LinkedIn URL",
+          "titleSource": "explicit-label-wrapper",
+          "confidence": 0.95,
+          "fieldType": "TextInput",
+          "widgetKind": "native-text",
+          "section": "LINKS",
+          "required": true,
+          "inShadowDom": false,
+          "containerSelector": "li.application-question",
+          "controlSelector": "input",
+          "anomalies": [],
+          "ariaConfirmed": false
+        },
+        {
+          "fieldName": "GitHub URL",
+          "titleSource": "explicit-label-wrapper",
+          "confidence": 0.99,
+          "fieldType": "TextInput",
+          "widgetKind": "native-text",
+          "section": "LINKS",
+          "required": false,
+          "inShadowDom": false,
+          "containerSelector": "li.application-question",
+          "controlSelector": "input",
+          "anomalies": [],
+          "ariaConfirmed": true
+        },
+        {
+          "fieldName": "Portfolio URL",
+          "titleSource": "explicit-label-wrapper",
+          "confidence": 0.99,
+          "fieldType": "TextInput",
+          "widgetKind": "native-text",
+          "section": "LINKS",
+          "required": false,
+          "inShadowDom": false,
+          "containerSelector": "li.application-question",
+          "controlSelector": "input",
+          "anomalies": [],
+          "ariaConfirmed": true
+        },
+        {
+          "fieldName": "Blinq",
+          "titleSource": "explicit-label-wrapper",
+          "confidence": 0.99,
+          "fieldType": "TextInput",
+          "widgetKind": "native-text",
+          "section": "LINKS",
+          "required": false,
+          "inShadowDom": false,
+          "containerSelector": "li.application-question",
+          "controlSelector": "input",
+          "anomalies": [],
+          "ariaConfirmed": true
+        },
+        {
+          "fieldName": "Are you currently located in New York or commutable to New York for meetings?",
+          "titleSource": "explicit-label-wrapper",
+          "confidence": 0.95,
+          "fieldType": "BooleanRadio",
+          "widgetKind": "radio-boolean",
+          "section": "AA - US (NEW YORK)",
+          "required": false,
+          "inShadowDom": false,
+          "containerSelector": "li.application-question.custom-question",
+          "controlSelector": "input",
+          "anomalies": [],
+          "ariaConfirmed": false
+        },
+        {
+          "fieldName": "Do you have full working rights in the US?",
+          "titleSource": "explicit-label-wrapper",
+          "confidence": 0.95,
+          "fieldType": "BooleanRadio",
+          "widgetKind": "radio-boolean",
+          "section": "AA - US (NEW YORK)",
+          "required": false,
+          "inShadowDom": false,
+          "containerSelector": "li.application-question.custom-question",
+          "controlSelector": "input",
+          "anomalies": [],
+          "ariaConfirmed": false
+        },
+        {
+          "fieldName": "Would you require any form of immigration sponsorship/support?",
+          "titleSource": "explicit-label-wrapper",
+          "confidence": 0.95,
+          "fieldType": "BooleanRadio",
+          "widgetKind": "radio-boolean",
+          "section": "AA - US (NEW YORK)",
+          "required": false,
+          "inShadowDom": false,
+          "containerSelector": "li.application-question.custom-question",
+          "controlSelector": "input",
+          "anomalies": [],
+          "ariaConfirmed": false
+        },
+        {
+          "fieldName": "What are you compensation expectations for this role?",
+          "titleSource": "explicit-label-wrapper",
+          "confidence": 0.95,
+          "fieldType": "TextInput",
+          "widgetKind": "native-textarea",
+          "section": "AA - US (NEW YORK)",
+          "required": false,
+          "inShadowDom": false,
+          "containerSelector": "li.application-question.custom-question",
+          "controlSelector": "textarea.card-field-input",
+          "anomalies": [],
+          "ariaConfirmed": false
+        }
+      ]
+    }
+  },
+  {
+    "site": "Ashby (Merge)",
+    "ats": "ashby",
+    "inputUrl": "https://jobs.ashbyhq.com/merge/fe48ba75-e5aa-43e4-91fe-560733d89c89/application",
+    "status": "ok",
+    "error": null,
+    "url": "https://jobs.ashbyhq.com/merge/fe48ba75-e5aa-43e4-91fe-560733d89c89/application",
+    "title": "Enterprise Solutions Engineer @ Merge",
+    "shadowHosts": [],
+    "visibleIframes": [],
+    "methodA": {
+      "count": 0,
+      "fields": []
+    },
+    "methodB": {
+      "count": 7,
+      "fields": [
+        {
+          "fieldName": "",
+          "via": "none",
+          "fieldType": "SingleFileUpload",
+          "control": "input"
+        },
+        {
+          "fieldName": "Name",
+          "via": "label[for]",
+          "fieldType": "TextInput",
+          "control": "input._input_80epu_28._input_1jxsh_32.ashby-application-form-input-text"
+        },
+        {
+          "fieldName": "Email",
+          "via": "label[for]",
+          "fieldType": "TextInput",
+          "control": "input._input_80epu_28._input_1jxsh_32.ashby-application-form-input-text"
+        },
+        {
+          "fieldName": "Resume",
+          "via": "label[for]",
+          "fieldType": "SingleFileUpload",
+          "control": "input#_systemfield_resume"
+        },
+        {
+          "fieldName": "Phone",
+          "via": "label[for]",
+          "fieldType": "TextInput",
+          "control": "input._input_80epu_28._input_1jxsh_32.ashby-application-form-input-text"
+        },
+        {
+          "fieldName": "Cover Letter",
+          "via": "label[for]",
+          "fieldType": "SingleFileUpload",
+          "control": "input#cover_letter"
+        },
+        {
+          "fieldName": "LinkedIn Profile",
+          "via": "label[for]",
+          "fieldType": "TextInput",
+          "control": "input._input_80epu_28._input_1jxsh_32.ashby-application-form-input-text"
+        }
+      ]
+    },
+    "methodC": {
+      "formRootSelector": "body",
+      "widgetLibraries": [
+        "ashby-react"
+      ],
+      "count": 9,
+      "fields": [
+        {
+          "fieldName": "Autofill from resume",
+          "titleSource": "structural-label-el",
+          "confidence": 0.86,
+          "fieldType": "SingleFileUpload",
+          "widgetKind": "native-file",
+          "section": "Department",
+          "required": false,
+          "inShadowDom": false,
+          "containerSelector": "div._autofillPane_1dcj3_450._container_f7cvd_28",
+          "controlSelector": "input",
+          "anomalies": []
+        },
+        {
+          "fieldName": "Name",
+          "titleSource": "explicit-label-wrapper",
+          "confidence": 0.95,
+          "fieldType": "TextInput",
+          "widgetKind": "native-text",
+          "section": "Autofill from resume",
+          "required": true,
+          "inShadowDom": false,
+          "containerSelector": "div._fieldEntry_1jxsh_28.ashby-application-form-field-entry",
+          "controlSelector": "input._input_80epu_28._input_1jxsh_32.ashby-application-form-input-text",
+          "anomalies": []
+        },
+        {
+          "fieldName": "Email",
+          "titleSource": "explicit-label-wrapper",
+          "confidence": 0.95,
+          "fieldType": "TextInput",
+          "widgetKind": "native-email",
+          "section": "Autofill from resume",
+          "required": true,
+          "inShadowDom": false,
+          "containerSelector": "div._fieldEntry_1jxsh_28.ashby-application-form-field-entry",
+          "controlSelector": "input._input_80epu_28._input_1jxsh_32.ashby-application-form-input-text",
+          "anomalies": []
+        },
+        {
+          "fieldName": "Resume",
+          "titleSource": "explicit-label-wrapper",
+          "confidence": 0.95,
+          "fieldType": "SingleFileUpload",
+          "widgetKind": "native-file",
+          "section": "Autofill from resume",
+          "required": true,
+          "inShadowDom": false,
+          "containerSelector": "div._fieldEntry_1jxsh_28.ashby-application-form-field-entry",
+          "controlSelector": "input#_systemfield_resume",
+          "anomalies": []
+        },
+        {
+          "fieldName": "Phone",
+          "titleSource": "explicit-label-wrapper",
+          "confidence": 0.95,
+          "fieldType": "TextInput",
+          "widgetKind": "native-text",
+          "section": "Autofill from resume",
+          "required": true,
+          "inShadowDom": false,
+          "containerSelector": "div._fieldEntry_1jxsh_28.ashby-application-form-field-entry",
+          "controlSelector": "input._input_80epu_28._input_1jxsh_32.ashby-application-form-input-text",
+          "anomalies": []
+        },
+        {
+          "fieldName": "Cover Letter",
+          "titleSource": "explicit-label-wrapper",
+          "confidence": 0.95,
+          "fieldType": "SingleFileUpload",
+          "widgetKind": "native-file",
+          "section": "Autofill from resume",
+          "required": false,
+          "inShadowDom": false,
+          "containerSelector": "div._fieldEntry_1jxsh_28.ashby-application-form-field-entry",
+          "controlSelector": "input#cover_letter",
+          "anomalies": []
+        },
+        {
+          "fieldName": "LinkedIn Profile",
+          "titleSource": "explicit-label-wrapper",
+          "confidence": 0.95,
+          "fieldType": "TextInput",
+          "widgetKind": "native-text",
+          "section": "Autofill from resume",
+          "required": true,
+          "inShadowDom": false,
+          "containerSelector": "div._fieldEntry_1jxsh_28.ashby-application-form-field-entry",
+          "controlSelector": "input._input_80epu_28._input_1jxsh_32.ashby-application-form-input-text",
+          "anomalies": []
+        },
+        {
+          "fieldName": "We are a fully in-office culture (5 days a week) and recognize this workplace environment isn't for everyone. Would you be open to being in office every day?",
+          "titleSource": "explicit-label-wrapper",
+          "confidence": 0.95,
+          "fieldType": "BooleanRadio",
+          "widgetKind": "custom-yesno-buttons",
+          "section": "Autofill from resume",
+          "required": false,
+          "inShadowDom": false,
+          "containerSelector": "div._fieldEntry_1jxsh_28.ashby-application-form-field-entry",
+          "controlSelector": "button._container_pjyt6_1._option_1svni_32",
+          "anomalies": [
+            "non-input-button-group"
+          ]
+        },
+        {
+          "fieldName": "Will you now or in the future require visa sponsorship?",
+          "titleSource": "explicit-label-wrapper",
+          "confidence": 0.95,
+          "fieldType": "BooleanRadio",
+          "widgetKind": "custom-yesno-buttons",
+          "section": "Autofill from resume",
+          "required": false,
+          "inShadowDom": false,
+          "containerSelector": "div._fieldEntry_1jxsh_28.ashby-application-form-field-entry",
+          "controlSelector": "button._container_pjyt6_1._option_1svni_32",
+          "anomalies": [
+            "non-input-button-group"
+          ]
+        }
+      ]
+    },
+    "methodD": {
+      "url": "https://jobs.ashbyhq.com/merge/fe48ba75-e5aa-43e4-91fe-560733d89c89/application",
+      "host": "jobs.ashbyhq.com",
+      "title": "Enterprise Solutions Engineer @ Merge",
+      "formRootSelector": "body",
+      "widgetLibraries": [
+        "ashby-react"
+      ],
+      "usesShadowDom": false,
+      "shadowHosts": [],
+      "visibleIframes": [],
+      "containerPatterns": [
+        {
+          "selector": "div._fieldEntry_1jxsh_28.ashby-application-form-field-entry",
+          "count": 8
+        },
+        {
+          "selector": "div._autofillPane_1dcj3_450._container_f7cvd_28",
+          "count": 1
+        }
+      ],
+      "summary": {
+        "totalFields": 9,
+        "highConfidenceTitles": 9,
+        "customWidgetCount": 2,
+        "missingTitles": 0,
+        "inShadowCount": 0,
+        "recommendedAdapterMode": "declarative-blueprint"
+      },
+      "anomalies": [],
+      "fields": [
+        {
+          "fieldName": "Autofill from resume",
+          "titleSource": "structural-label-el",
+          "confidence": 0.86,
+          "fieldType": "SingleFileUpload",
+          "widgetKind": "native-file",
+          "section": "Department",
+          "required": false,
+          "inShadowDom": false,
+          "containerSelector": "div._autofillPane_1dcj3_450._container_f7cvd_28",
+          "controlSelector": "input",
+          "anomalies": [],
+          "ariaConfirmed": false
+        },
+        {
+          "fieldName": "Name",
+          "titleSource": "explicit-label-wrapper",
+          "confidence": 0.99,
+          "fieldType": "TextInput",
+          "widgetKind": "native-text",
+          "section": "Autofill from resume",
+          "required": true,
+          "inShadowDom": false,
+          "containerSelector": "div._fieldEntry_1jxsh_28.ashby-application-form-field-entry",
+          "controlSelector": "input._input_80epu_28._input_1jxsh_32.ashby-application-form-input-text",
+          "anomalies": [],
+          "ariaConfirmed": true
+        },
+        {
+          "fieldName": "Email",
+          "titleSource": "explicit-label-wrapper",
+          "confidence": 0.99,
+          "fieldType": "TextInput",
+          "widgetKind": "native-email",
+          "section": "Autofill from resume",
+          "required": true,
+          "inShadowDom": false,
+          "containerSelector": "div._fieldEntry_1jxsh_28.ashby-application-form-field-entry",
+          "controlSelector": "input._input_80epu_28._input_1jxsh_32.ashby-application-form-input-text",
+          "anomalies": [],
+          "ariaConfirmed": true
+        },
+        {
+          "fieldName": "Resume",
+          "titleSource": "explicit-label-wrapper",
+          "confidence": 0.99,
+          "fieldType": "SingleFileUpload",
+          "widgetKind": "native-file",
+          "section": "Autofill from resume",
+          "required": true,
+          "inShadowDom": false,
+          "containerSelector": "div._fieldEntry_1jxsh_28.ashby-application-form-field-entry",
+          "controlSelector": "input#_systemfield_resume",
+          "anomalies": [],
+          "ariaConfirmed": true
+        },
+        {
+          "fieldName": "Phone",
+          "titleSource": "explicit-label-wrapper",
+          "confidence": 0.99,
+          "fieldType": "TextInput",
+          "widgetKind": "native-text",
+          "section": "Autofill from resume",
+          "required": true,
+          "inShadowDom": false,
+          "containerSelector": "div._fieldEntry_1jxsh_28.ashby-application-form-field-entry",
+          "controlSelector": "input._input_80epu_28._input_1jxsh_32.ashby-application-form-input-text",
+          "anomalies": [],
+          "ariaConfirmed": true
+        },
+        {
+          "fieldName": "Cover Letter",
+          "titleSource": "explicit-label-wrapper",
+          "confidence": 0.99,
+          "fieldType": "SingleFileUpload",
+          "widgetKind": "native-file",
+          "section": "Autofill from resume",
+          "required": false,
+          "inShadowDom": false,
+          "containerSelector": "div._fieldEntry_1jxsh_28.ashby-application-form-field-entry",
+          "controlSelector": "input#cover_letter",
+          "anomalies": [],
+          "ariaConfirmed": true
+        },
+        {
+          "fieldName": "LinkedIn Profile",
+          "titleSource": "explicit-label-wrapper",
+          "confidence": 0.99,
+          "fieldType": "TextInput",
+          "widgetKind": "native-text",
+          "section": "Autofill from resume",
+          "required": true,
+          "inShadowDom": false,
+          "containerSelector": "div._fieldEntry_1jxsh_28.ashby-application-form-field-entry",
+          "controlSelector": "input._input_80epu_28._input_1jxsh_32.ashby-application-form-input-text",
+          "anomalies": [],
+          "ariaConfirmed": true
+        },
+        {
+          "fieldName": "We are a fully in-office culture (5 days a week) and recognize this workplace environment isn't for everyone. Would you be open to being in office every day?",
+          "titleSource": "explicit-label-wrapper",
+          "confidence": 0.95,
+          "fieldType": "BooleanRadio",
+          "widgetKind": "custom-yesno-buttons",
+          "section": "Autofill from resume",
+          "required": false,
+          "inShadowDom": false,
+          "containerSelector": "div._fieldEntry_1jxsh_28.ashby-application-form-field-entry",
+          "controlSelector": "button._container_pjyt6_1._option_1svni_32",
+          "anomalies": [
+            "non-input-button-group"
+          ],
+          "ariaConfirmed": false
+        },
+        {
+          "fieldName": "Will you now or in the future require visa sponsorship?",
+          "titleSource": "explicit-label-wrapper",
+          "confidence": 0.95,
+          "fieldType": "BooleanRadio",
+          "widgetKind": "custom-yesno-buttons",
+          "section": "Autofill from resume",
+          "required": false,
+          "inShadowDom": false,
+          "containerSelector": "div._fieldEntry_1jxsh_28.ashby-application-form-field-entry",
+          "controlSelector": "button._container_pjyt6_1._option_1svni_32",
+          "anomalies": [
+            "non-input-button-group"
+          ],
+          "ariaConfirmed": false
+        }
+      ]
+    }
+  },
+  {
+    "site": "Rippling ATS (CareWeather)",
+    "ats": "rippling",
+    "inputUrl": "https://ats.rippling.com/careweather/jobs/4188765d-daec-497b-95d7-5d0c0e1613ef",
+    "status": "ok",
+    "error": null,
+    "url": "https://ats.rippling.com/careweather/jobs/4188765d-daec-497b-95d7-5d0c0e1613ef/apply?jobBoardSlug=careweather&jobId=4188765d-daec-497b-95d7-5d0c0e1613ef&step=application",
+    "title": "Apply - Full-stack Spacecraft Engineer",
+    "shadowHosts": [],
+    "visibleIframes": [],
+    "methodA": {
+      "count": 0,
+      "fields": []
+    },
+    "methodB": {
+      "count": 25,
+      "fields": [
+        {
+          "fieldName": "",
+          "via": "none",
+          "fieldType": "SingleFileUpload",
+          "control": "input[data-testid=\"input-resume\"]"
+        },
+        {
+          "fieldName": "First name",
+          "via": "aria-labelledby",
+          "fieldType": "TextInput",
+          "control": "input[data-testid=\"input-first_name\"]"
+        },
+        {
+          "fieldName": "Last name",
+          "via": "aria-labelledby",
+          "fieldType": "TextInput",
+          "control": "input[data-testid=\"input-last_name\"]"
+        },
+        {
+          "fieldName": "Email",
+          "via": "aria-labelledby",
+          "fieldType": "TextInput",
+          "control": "input[data-testid=\"input-email\"]"
+        },
+        {
+          "fieldName": "Pronouns",
+          "via": "aria-labelledby",
+          "fieldType": "SimpleDropdown",
+          "control": "input[data-testid=\"input-select-search-input\"]"
+        },
+        {
+          "fieldName": "Current company",
+          "via": "aria-labelledby",
+          "fieldType": "TextInput",
+          "control": "input[data-testid=\"input-current_company\"]"
+        },
+        {
+          "fieldName": "Search",
+          "via": "aria-label",
+          "fieldType": "SimpleDropdown",
+          "control": "input[data-testid=\"input-select-search-input\"]"
+        },
+        {
+          "fieldName": "Phone number",
+          "via": "aria-labelledby",
+          "fieldType": "TextInput",
+          "control": "input[data-testid=\"input-phone_number\"]"
+        },
+        {
+          "fieldName": "Location",
+          "via": "aria-labelledby",
+          "fieldType": "TextInput",
+          "control": "input[data-testid=\"input-undefined\"]"
+        },
+        {
+          "fieldName": "Select",
+          "via": "aria-label",
+          "fieldType": "SimpleDropdown",
+          "control": "div.etc2niq6"
+        },
+        {
+          "fieldName": "",
+          "via": "none",
+          "fieldType": "TextInput",
+          "control": "textarea.e1057g892"
+        },
+        {
+          "fieldName": "",
+          "via": "none",
+          "fieldType": "TextInput",
+          "control": "textarea.e1057g892"
+        },
+        {
+          "fieldName": "",
+          "via": "none",
+          "fieldType": "TextInput",
+          "control": "textarea.e1057g892"
+        },
+        {
+          "fieldName": "",
+          "via": "none",
+          "fieldType": "TextInput",
+          "control": "textarea.e1057g892"
+        },
+        {
+          "fieldName": "",
+          "via": "none",
+          "fieldType": "TextInput",
+          "control": "textarea.e1057g892"
+        },
+        {
+          "fieldName": "",
+          "via": "none",
+          "fieldType": "TextInput",
+          "control": "textarea.e1057g892"
+        },
+        {
+          "fieldName": "",
+          "via": "none",
+          "fieldType": "TextInput",
+          "control": "textarea.e1057g892"
+        },
+        {
+          "fieldName": "",
+          "via": "none",
+          "fieldType": "SingleFileUpload",
+          "control": "input[data-testid=\"input-customQuestions.6afb345a5e85d02701507cbc.b476cc03-2d53-4154-9b4d-9dddd82296ea\"]"
+        },
+        {
+          "fieldName": "",
+          "via": "none",
+          "fieldType": "TextInput",
+          "control": "input[data-testid=\"input-customQuestions.6afb345a5e85d02701507cbc.f68f3cef-ac18-4729-809e-63b1e9b4cb63\"]"
+        },
+        {
+          "fieldName": "",
+          "via": "none",
+          "fieldType": "SingleFileUpload",
+          "control": "input[data-testid=\"input-customQuestions.6afb345a5e85d02701507cbc.3512bb87-111c-4b10-b22a-bfeca02b18c7\"]"
+        },
+        {
+          "fieldName": "Gender",
+          "via": "aria-labelledby",
+          "fieldType": "SimpleDropdown",
+          "control": "div.etc2niq6"
+        },
+        {
+          "fieldName": "Please identify your race",
+          "via": "aria-labelledby",
+          "fieldType": "SimpleDropdown",
+          "control": "input[data-testid=\"input-select-search-input\"]"
+        },
+        {
+          "fieldName": "Are you Hispanic/Latino?",
+          "via": "aria-labelledby",
+          "fieldType": "SimpleDropdown",
+          "control": "div.etc2niq6"
+        },
+        {
+          "fieldName": "Veteran Status",
+          "via": "aria-labelledby",
+          "fieldType": "SimpleDropdown",
+          "control": "div.etc2niq6"
+        },
+        {
+          "fieldName": "",
+          "via": "none",
+          "fieldType": "BooleanRadio",
+          "control": "div[data-testid=\"sms_opt_in\"]"
+        }
+      ]
+    },
+    "methodC": {
+      "formRootSelector": "form",
+      "widgetLibraries": [
+        "rippling-ui"
+      ],
+      "count": 25,
+      "fields": [
+        {
+          "fieldName": "The résumé will be parsed to fill in the application details",
+          "titleSource": "structural-label-el",
+          "confidence": 0.86,
+          "fieldType": "SingleFileUpload",
+          "widgetKind": "custom-file-dropzone",
+          "section": "",
+          "required": false,
+          "inShadowDom": false,
+          "containerSelector": "div.eun831x6",
+          "controlSelector": "input[data-testid=\"input-resume\"]",
+          "anomalies": [
+            "hidden-file-input"
+          ]
+        },
+        {
+          "fieldName": "First name",
+          "titleSource": "aria-labelledby",
+          "confidence": 0.95,
+          "fieldType": "TextInput",
+          "widgetKind": "native-text",
+          "section": "",
+          "required": true,
+          "inShadowDom": false,
+          "containerSelector": "div[data-testid=\"field\"]",
+          "controlSelector": "input[data-testid=\"input-first_name\"]",
+          "anomalies": []
+        },
+        {
+          "fieldName": "Last name",
+          "titleSource": "aria-labelledby",
+          "confidence": 0.95,
+          "fieldType": "TextInput",
+          "widgetKind": "native-text",
+          "section": "",
+          "required": true,
+          "inShadowDom": false,
+          "containerSelector": "div[data-testid=\"field\"]",
+          "controlSelector": "input[data-testid=\"input-last_name\"]",
+          "anomalies": []
+        },
+        {
+          "fieldName": "Email",
+          "titleSource": "aria-labelledby",
+          "confidence": 0.95,
+          "fieldType": "TextInput",
+          "widgetKind": "native-text",
+          "section": "",
+          "required": true,
+          "inShadowDom": false,
+          "containerSelector": "div[data-testid=\"field\"]",
+          "controlSelector": "input[data-testid=\"input-email\"]",
+          "anomalies": []
+        },
+        {
+          "fieldName": "Pronouns",
+          "titleSource": "aria-labelledby",
+          "confidence": 0.95,
+          "fieldType": "SimpleDropdown",
+          "widgetKind": "aria-combobox",
+          "section": "",
+          "required": false,
+          "inShadowDom": false,
+          "containerSelector": "div[data-testid=\"pronouns_strategy\"]",
+          "controlSelector": "input[data-testid=\"input-select-search-input\"]",
+          "anomalies": [
+            "custom-dropdown-requires-click-or-type"
+          ]
+        },
+        {
+          "fieldName": "Current company",
+          "titleSource": "aria-labelledby",
+          "confidence": 0.95,
+          "fieldType": "TextInput",
+          "widgetKind": "native-text",
+          "section": "",
+          "required": false,
+          "inShadowDom": false,
+          "containerSelector": "div[data-testid=\"field\"]",
+          "controlSelector": "input[data-testid=\"input-current_company\"]",
+          "anomalies": []
+        },
+        {
+          "fieldName": "ZkpFxxCgsH",
+          "titleSource": "name-attr",
+          "confidence": 0.5,
+          "fieldType": "SimpleDropdown",
+          "widgetKind": "aria-combobox",
+          "section": "",
+          "required": true,
+          "inShadowDom": false,
+          "containerSelector": "div[data-testid=\"phone_number-code\"]",
+          "controlSelector": "input[data-testid=\"input-select-search-input\"]",
+          "anomalies": [
+            "low-confidence-title",
+            "custom-dropdown-requires-click-or-type"
+          ]
+        },
+        {
+          "fieldName": "Phone number",
+          "titleSource": "structural-label-el",
+          "confidence": 0.86,
+          "fieldType": "SimpleDropdown",
+          "widgetKind": "aria-combobox",
+          "section": "",
+          "required": true,
+          "inShadowDom": false,
+          "containerSelector": "div[data-testid=\"field\"]",
+          "controlSelector": "input[data-testid=\"input-select-search-input\"]",
+          "anomalies": [
+            "custom-dropdown-requires-click-or-type"
+          ]
+        },
+        {
+          "fieldName": "Location",
+          "titleSource": "aria-labelledby",
+          "confidence": 0.95,
+          "fieldType": "SimpleDropdown",
+          "widgetKind": "aria-combobox",
+          "section": "",
+          "required": true,
+          "inShadowDom": false,
+          "containerSelector": "div[data-testid=\"field\"]",
+          "controlSelector": "input[data-testid=\"input-undefined\"]",
+          "anomalies": [
+            "custom-dropdown-requires-click-or-type"
+          ]
+        },
+        {
+          "fieldName": "How would you like to share your portfolio?",
+          "titleSource": "preceding-sibling",
+          "confidence": 0.78,
+          "fieldType": "SimpleDropdown",
+          "widgetKind": "aria-combobox",
+          "section": "",
+          "required": true,
+          "inShadowDom": false,
+          "containerSelector": "div[data-testid=\"field\"]",
+          "controlSelector": "div.etc2niq6",
+          "anomalies": [
+            "custom-dropdown-requires-click-or-type"
+          ]
+        },
+        {
+          "fieldName": "What are you looking for in a new role? What do you think your decision is most likely to come down to?",
+          "titleSource": "structural-label-el",
+          "confidence": 0.86,
+          "fieldType": "TextInput",
+          "widgetKind": "native-textarea",
+          "section": "",
+          "required": true,
+          "inShadowDom": false,
+          "containerSelector": "div.marginY--36",
+          "controlSelector": "textarea.e1057g892",
+          "anomalies": []
+        },
+        {
+          "fieldName": "Imagine you could snap your fingers and have the perfect job. What does it look like, and what would you do every day?",
+          "titleSource": "structural-label-el",
+          "confidence": 0.86,
+          "fieldType": "TextInput",
+          "widgetKind": "native-textarea",
+          "section": "",
+          "required": true,
+          "inShadowDom": false,
+          "containerSelector": "div.marginY--36",
+          "controlSelector": "textarea.e1057g892",
+          "anomalies": []
+        },
+        {
+          "fieldName": "Do you like wearing many hats?",
+          "titleSource": "structural-label-el",
+          "confidence": 0.86,
+          "fieldType": "TextInput",
+          "widgetKind": "native-textarea",
+          "section": "",
+          "required": true,
+          "inShadowDom": false,
+          "containerSelector": "div.marginY--36",
+          "controlSelector": "textarea.e1057g892",
+          "anomalies": []
+        },
+        {
+          "fieldName": "Have you built anything with AI? Tell us about it.",
+          "titleSource": "structural-label-el",
+          "confidence": 0.86,
+          "fieldType": "TextInput",
+          "widgetKind": "native-textarea",
+          "section": "",
+          "required": true,
+          "inShadowDom": false,
+          "containerSelector": "div.marginY--36",
+          "controlSelector": "textarea.e1057g892",
+          "anomalies": []
+        },
+        {
+          "fieldName": "What interests you about Care Weather and this job?",
+          "titleSource": "structural-label-el",
+          "confidence": 0.86,
+          "fieldType": "TextInput",
+          "widgetKind": "native-textarea",
+          "section": "",
+          "required": true,
+          "inShadowDom": false,
+          "containerSelector": "div.marginY--36",
+          "controlSelector": "textarea.e1057g892",
+          "anomalies": []
+        },
+        {
+          "fieldName": "Are you willing to relocate to work onsite in Springville, Utah, or do you already live nearby?",
+          "titleSource": "structural-label-el",
+          "confidence": 0.86,
+          "fieldType": "TextInput",
+          "widgetKind": "native-textarea",
+          "section": "",
+          "required": true,
+          "inShadowDom": false,
+          "containerSelector": "div.marginY--36",
+          "controlSelector": "textarea.e1057g892",
+          "anomalies": []
+        },
+        {
+          "fieldName": "",
+          "titleSource": "none",
+          "confidence": 0,
+          "fieldType": "TextInput",
+          "widgetKind": "native-textarea",
+          "section": "",
+          "required": true,
+          "inShadowDom": false,
+          "containerSelector": "div.marginY--36",
+          "controlSelector": "textarea.e1057g892",
+          "anomalies": [
+            "missing-title",
+            "low-confidence-title"
+          ]
+        },
+        {
+          "fieldName": "",
+          "titleSource": "none",
+          "confidence": 0,
+          "fieldType": "SingleFileUpload",
+          "widgetKind": "custom-file-dropzone",
+          "section": "",
+          "required": true,
+          "inShadowDom": false,
+          "containerSelector": "div.eun831x6",
+          "controlSelector": "input[data-testid=\"input-customQuestions.6afb345a5e85d02701507cbc.b476cc03-2d53-4154-9b4d-9dddd82296ea\"]",
+          "anomalies": [
+            "missing-title",
+            "low-confidence-title",
+            "hidden-file-input"
+          ]
+        },
+        {
+          "fieldName": "Portfolio URL",
+          "titleSource": "structural-label-el",
+          "confidence": 0.86,
+          "fieldType": "TextInput",
+          "widgetKind": "native-text",
+          "section": "",
+          "required": false,
+          "inShadowDom": false,
+          "containerSelector": "div.marginY--36",
+          "controlSelector": "input[data-testid=\"input-customQuestions.6afb345a5e85d02701507cbc.f68f3cef-ac18-4729-809e-63b1e9b4cb63\"]",
+          "anomalies": []
+        },
+        {
+          "fieldName": "",
+          "titleSource": "none",
+          "confidence": 0,
+          "fieldType": "SingleFileUpload",
+          "widgetKind": "custom-file-dropzone",
+          "section": "",
+          "required": true,
+          "inShadowDom": false,
+          "containerSelector": "div.eun831x6",
+          "controlSelector": "input[data-testid=\"input-customQuestions.6afb345a5e85d02701507cbc.3512bb87-111c-4b10-b22a-bfeca02b18c7\"]",
+          "anomalies": [
+            "missing-title",
+            "low-confidence-title",
+            "hidden-file-input"
+          ]
+        },
+        {
+          "fieldName": "Gender",
+          "titleSource": "aria-labelledby",
+          "confidence": 0.95,
+          "fieldType": "SimpleDropdown",
+          "widgetKind": "aria-combobox",
+          "section": "",
+          "required": false,
+          "inShadowDom": false,
+          "containerSelector": "div[data-testid=\"field\"]",
+          "controlSelector": "div.etc2niq6",
+          "anomalies": [
+            "custom-dropdown-requires-click-or-type"
+          ]
+        },
+        {
+          "fieldName": "Please identify your race",
+          "titleSource": "aria-labelledby",
+          "confidence": 0.95,
+          "fieldType": "SimpleDropdown",
+          "widgetKind": "aria-combobox",
+          "section": "",
+          "required": false,
+          "inShadowDom": false,
+          "containerSelector": "div[data-testid=\"eeoc.race\"]",
+          "controlSelector": "input[data-testid=\"input-select-search-input\"]",
+          "anomalies": [
+            "custom-dropdown-requires-click-or-type"
+          ]
+        },
+        {
+          "fieldName": "Are you Hispanic/Latino?",
+          "titleSource": "aria-labelledby",
+          "confidence": 0.95,
+          "fieldType": "SimpleDropdown",
+          "widgetKind": "aria-combobox",
+          "section": "",
+          "required": false,
+          "inShadowDom": false,
+          "containerSelector": "div[data-testid=\"field\"]",
+          "controlSelector": "div.etc2niq6",
+          "anomalies": [
+            "custom-dropdown-requires-click-or-type"
+          ]
+        },
+        {
+          "fieldName": "Veteran Status",
+          "titleSource": "aria-labelledby",
+          "confidence": 0.95,
+          "fieldType": "SimpleDropdown",
+          "widgetKind": "aria-combobox",
+          "section": "",
+          "required": false,
+          "inShadowDom": false,
+          "containerSelector": "div[data-testid=\"field\"]",
+          "controlSelector": "div.etc2niq6",
+          "anomalies": [
+            "custom-dropdown-requires-click-or-type"
+          ]
+        },
+        {
+          "fieldName": "Yes - I consent to receiving text messages",
+          "titleSource": "structural-label-el",
+          "confidence": 0.86,
+          "fieldType": "BooleanRadio",
+          "widgetKind": "radio-boolean",
+          "section": "",
+          "required": false,
+          "inShadowDom": false,
+          "containerSelector": "div.paddingX--16",
+          "controlSelector": "input[data-testid=\"radio-sms_opt_in\"]",
+          "anomalies": []
+        }
+      ]
+    },
+    "methodD": {
+      "url": "https://ats.rippling.com/careweather/jobs/4188765d-daec-497b-95d7-5d0c0e1613ef/apply?jobBoardSlug=careweather&jobId=4188765d-daec-497b-95d7-5d0c0e1613ef&step=application",
+      "host": "ats.rippling.com",
+      "title": "Apply - Full-stack Spacecraft Engineer",
+      "formRootSelector": "form",
+      "widgetLibraries": [
+        "rippling-ui"
+      ],
+      "usesShadowDom": false,
+      "shadowHosts": [],
+      "visibleIframes": [],
+      "containerPatterns": [
+        {
+          "selector": "div[data-testid=\"field\"]",
+          "count": 10
+        },
+        {
+          "selector": "div.marginY--36",
+          "count": 8
+        },
+        {
+          "selector": "div.eun831x6",
+          "count": 3
+        },
+        {
+          "selector": "div[data-testid=\"pronouns_strategy\"]",
+          "count": 1
+        },
+        {
+          "selector": "div[data-testid=\"phone_number-code\"]",
+          "count": 1
+        },
+        {
+          "selector": "div[data-testid=\"eeoc.race\"]",
+          "count": 1
+        },
+        {
+          "selector": "div.paddingX--16",
+          "count": 1
+        }
+      ],
+      "summary": {
+        "totalFields": 25,
+        "highConfidenceTitles": 20,
+        "customWidgetCount": 12,
+        "missingTitles": 3,
+        "inShadowCount": 0,
+        "recommendedAdapterMode": "thin-custom-adapter"
+      },
+      "anomalies": [
+        "missing-titles:3"
+      ],
+      "fields": [
+        {
+          "fieldName": "The résumé will be parsed to fill in the application details",
+          "titleSource": "structural-label-el",
+          "confidence": 0.86,
+          "fieldType": "SingleFileUpload",
+          "widgetKind": "custom-file-dropzone",
+          "section": "",
+          "required": false,
+          "inShadowDom": false,
+          "containerSelector": "div.eun831x6",
+          "controlSelector": "input[data-testid=\"input-resume\"]",
+          "anomalies": [
+            "hidden-file-input"
+          ],
+          "ariaConfirmed": false
+        },
+        {
+          "fieldName": "First name",
+          "titleSource": "aria-labelledby",
+          "confidence": 0.99,
+          "fieldType": "TextInput",
+          "widgetKind": "native-text",
+          "section": "",
+          "required": true,
+          "inShadowDom": false,
+          "containerSelector": "div[data-testid=\"field\"]",
+          "controlSelector": "input[data-testid=\"input-first_name\"]",
+          "anomalies": [],
+          "ariaConfirmed": true
+        },
+        {
+          "fieldName": "Last name",
+          "titleSource": "aria-labelledby",
+          "confidence": 0.99,
+          "fieldType": "TextInput",
+          "widgetKind": "native-text",
+          "section": "",
+          "required": true,
+          "inShadowDom": false,
+          "containerSelector": "div[data-testid=\"field\"]",
+          "controlSelector": "input[data-testid=\"input-last_name\"]",
+          "anomalies": [],
+          "ariaConfirmed": true
+        },
+        {
+          "fieldName": "Email",
+          "titleSource": "aria-labelledby",
+          "confidence": 0.99,
+          "fieldType": "TextInput",
+          "widgetKind": "native-text",
+          "section": "",
+          "required": true,
+          "inShadowDom": false,
+          "containerSelector": "div[data-testid=\"field\"]",
+          "controlSelector": "input[data-testid=\"input-email\"]",
+          "anomalies": [],
+          "ariaConfirmed": true
+        },
+        {
+          "fieldName": "Pronouns",
+          "titleSource": "aria-labelledby",
+          "confidence": 0.99,
+          "fieldType": "SimpleDropdown",
+          "widgetKind": "aria-combobox",
+          "section": "",
+          "required": false,
+          "inShadowDom": false,
+          "containerSelector": "div[data-testid=\"pronouns_strategy\"]",
+          "controlSelector": "input[data-testid=\"input-select-search-input\"]",
+          "anomalies": [
+            "custom-dropdown-requires-click-or-type"
+          ],
+          "ariaConfirmed": true
+        },
+        {
+          "fieldName": "Current company",
+          "titleSource": "aria-labelledby",
+          "confidence": 0.99,
+          "fieldType": "TextInput",
+          "widgetKind": "native-text",
+          "section": "",
+          "required": false,
+          "inShadowDom": false,
+          "containerSelector": "div[data-testid=\"field\"]",
+          "controlSelector": "input[data-testid=\"input-current_company\"]",
+          "anomalies": [],
+          "ariaConfirmed": true
+        },
+        {
+          "fieldName": "ZkpFxxCgsH",
+          "titleSource": "name-attr",
+          "confidence": 0.5,
+          "fieldType": "SimpleDropdown",
+          "widgetKind": "aria-combobox",
+          "section": "",
+          "required": true,
+          "inShadowDom": false,
+          "containerSelector": "div[data-testid=\"phone_number-code\"]",
+          "controlSelector": "input[data-testid=\"input-select-search-input\"]",
+          "anomalies": [
+            "low-confidence-title",
+            "custom-dropdown-requires-click-or-type"
+          ],
+          "ariaConfirmed": false
+        },
+        {
+          "fieldName": "Phone number",
+          "titleSource": "structural-label-el",
+          "confidence": 0.9,
+          "fieldType": "SimpleDropdown",
+          "widgetKind": "aria-combobox",
+          "section": "",
+          "required": true,
+          "inShadowDom": false,
+          "containerSelector": "div[data-testid=\"field\"]",
+          "controlSelector": "input[data-testid=\"input-select-search-input\"]",
+          "anomalies": [
+            "custom-dropdown-requires-click-or-type"
+          ],
+          "ariaConfirmed": true
+        },
+        {
+          "fieldName": "Location",
+          "titleSource": "aria-labelledby",
+          "confidence": 0.99,
+          "fieldType": "SimpleDropdown",
+          "widgetKind": "aria-combobox",
+          "section": "",
+          "required": true,
+          "inShadowDom": false,
+          "containerSelector": "div[data-testid=\"field\"]",
+          "controlSelector": "input[data-testid=\"input-undefined\"]",
+          "anomalies": [
+            "custom-dropdown-requires-click-or-type"
+          ],
+          "ariaConfirmed": true
+        },
+        {
+          "fieldName": "How would you like to share your portfolio?",
+          "titleSource": "preceding-sibling",
+          "confidence": 0.78,
+          "fieldType": "SimpleDropdown",
+          "widgetKind": "aria-combobox",
+          "section": "",
+          "required": true,
+          "inShadowDom": false,
+          "containerSelector": "div[data-testid=\"field\"]",
+          "controlSelector": "div.etc2niq6",
+          "anomalies": [
+            "custom-dropdown-requires-click-or-type"
+          ],
+          "ariaConfirmed": false
+        },
+        {
+          "fieldName": "What are you looking for in a new role? What do you think your decision is most likely to come down to?",
+          "titleSource": "structural-label-el",
+          "confidence": 0.86,
+          "fieldType": "TextInput",
+          "widgetKind": "native-textarea",
+          "section": "",
+          "required": true,
+          "inShadowDom": false,
+          "containerSelector": "div.marginY--36",
+          "controlSelector": "textarea.e1057g892",
+          "anomalies": [],
+          "ariaConfirmed": false
+        },
+        {
+          "fieldName": "Imagine you could snap your fingers and have the perfect job. What does it look like, and what would you do every day?",
+          "titleSource": "structural-label-el",
+          "confidence": 0.86,
+          "fieldType": "TextInput",
+          "widgetKind": "native-textarea",
+          "section": "",
+          "required": true,
+          "inShadowDom": false,
+          "containerSelector": "div.marginY--36",
+          "controlSelector": "textarea.e1057g892",
+          "anomalies": [],
+          "ariaConfirmed": false
+        },
+        {
+          "fieldName": "Do you like wearing many hats?",
+          "titleSource": "structural-label-el",
+          "confidence": 0.86,
+          "fieldType": "TextInput",
+          "widgetKind": "native-textarea",
+          "section": "",
+          "required": true,
+          "inShadowDom": false,
+          "containerSelector": "div.marginY--36",
+          "controlSelector": "textarea.e1057g892",
+          "anomalies": [],
+          "ariaConfirmed": false
+        },
+        {
+          "fieldName": "Have you built anything with AI? Tell us about it.",
+          "titleSource": "structural-label-el",
+          "confidence": 0.86,
+          "fieldType": "TextInput",
+          "widgetKind": "native-textarea",
+          "section": "",
+          "required": true,
+          "inShadowDom": false,
+          "containerSelector": "div.marginY--36",
+          "controlSelector": "textarea.e1057g892",
+          "anomalies": [],
+          "ariaConfirmed": false
+        },
+        {
+          "fieldName": "What interests you about Care Weather and this job?",
+          "titleSource": "structural-label-el",
+          "confidence": 0.86,
+          "fieldType": "TextInput",
+          "widgetKind": "native-textarea",
+          "section": "",
+          "required": true,
+          "inShadowDom": false,
+          "containerSelector": "div.marginY--36",
+          "controlSelector": "textarea.e1057g892",
+          "anomalies": [],
+          "ariaConfirmed": false
+        },
+        {
+          "fieldName": "Are you willing to relocate to work onsite in Springville, Utah, or do you already live nearby?",
+          "titleSource": "structural-label-el",
+          "confidence": 0.86,
+          "fieldType": "TextInput",
+          "widgetKind": "native-textarea",
+          "section": "",
+          "required": true,
+          "inShadowDom": false,
+          "containerSelector": "div.marginY--36",
+          "controlSelector": "textarea.e1057g892",
+          "anomalies": [],
+          "ariaConfirmed": false
+        },
+        {
+          "fieldName": "",
+          "titleSource": "none",
+          "confidence": 0,
+          "fieldType": "TextInput",
+          "widgetKind": "native-textarea",
+          "section": "",
+          "required": true,
+          "inShadowDom": false,
+          "containerSelector": "div.marginY--36",
+          "controlSelector": "textarea.e1057g892",
+          "anomalies": [
+            "missing-title",
+            "low-confidence-title"
+          ],
+          "ariaConfirmed": false
+        },
+        {
+          "fieldName": "",
+          "titleSource": "none",
+          "confidence": 0,
+          "fieldType": "SingleFileUpload",
+          "widgetKind": "custom-file-dropzone",
+          "section": "",
+          "required": true,
+          "inShadowDom": false,
+          "containerSelector": "div.eun831x6",
+          "controlSelector": "input[data-testid=\"input-customQuestions.6afb345a5e85d02701507cbc.b476cc03-2d53-4154-9b4d-9dddd82296ea\"]",
+          "anomalies": [
+            "missing-title",
+            "low-confidence-title",
+            "hidden-file-input"
+          ],
+          "ariaConfirmed": false
+        },
+        {
+          "fieldName": "Portfolio URL",
+          "titleSource": "structural-label-el",
+          "confidence": 0.86,
+          "fieldType": "TextInput",
+          "widgetKind": "native-text",
+          "section": "",
+          "required": false,
+          "inShadowDom": false,
+          "containerSelector": "div.marginY--36",
+          "controlSelector": "input[data-testid=\"input-customQuestions.6afb345a5e85d02701507cbc.f68f3cef-ac18-4729-809e-63b1e9b4cb63\"]",
+          "anomalies": [],
+          "ariaConfirmed": false
+        },
+        {
+          "fieldName": "",
+          "titleSource": "none",
+          "confidence": 0,
+          "fieldType": "SingleFileUpload",
+          "widgetKind": "custom-file-dropzone",
+          "section": "",
+          "required": true,
+          "inShadowDom": false,
+          "containerSelector": "div.eun831x6",
+          "controlSelector": "input[data-testid=\"input-customQuestions.6afb345a5e85d02701507cbc.3512bb87-111c-4b10-b22a-bfeca02b18c7\"]",
+          "anomalies": [
+            "missing-title",
+            "low-confidence-title",
+            "hidden-file-input"
+          ],
+          "ariaConfirmed": false
+        },
+        {
+          "fieldName": "Gender",
+          "titleSource": "aria-labelledby",
+          "confidence": 0.99,
+          "fieldType": "SimpleDropdown",
+          "widgetKind": "aria-combobox",
+          "section": "",
+          "required": false,
+          "inShadowDom": false,
+          "containerSelector": "div[data-testid=\"field\"]",
+          "controlSelector": "div.etc2niq6",
+          "anomalies": [
+            "custom-dropdown-requires-click-or-type"
+          ],
+          "ariaConfirmed": true
+        },
+        {
+          "fieldName": "Please identify your race",
+          "titleSource": "aria-labelledby",
+          "confidence": 0.99,
+          "fieldType": "SimpleDropdown",
+          "widgetKind": "aria-combobox",
+          "section": "",
+          "required": false,
+          "inShadowDom": false,
+          "containerSelector": "div[data-testid=\"eeoc.race\"]",
+          "controlSelector": "input[data-testid=\"input-select-search-input\"]",
+          "anomalies": [
+            "custom-dropdown-requires-click-or-type"
+          ],
+          "ariaConfirmed": true
+        },
+        {
+          "fieldName": "Are you Hispanic/Latino?",
+          "titleSource": "aria-labelledby",
+          "confidence": 0.99,
+          "fieldType": "SimpleDropdown",
+          "widgetKind": "aria-combobox",
+          "section": "",
+          "required": false,
+          "inShadowDom": false,
+          "containerSelector": "div[data-testid=\"field\"]",
+          "controlSelector": "div.etc2niq6",
+          "anomalies": [
+            "custom-dropdown-requires-click-or-type"
+          ],
+          "ariaConfirmed": true
+        },
+        {
+          "fieldName": "Veteran Status",
+          "titleSource": "aria-labelledby",
+          "confidence": 0.99,
+          "fieldType": "SimpleDropdown",
+          "widgetKind": "aria-combobox",
+          "section": "",
+          "required": false,
+          "inShadowDom": false,
+          "containerSelector": "div[data-testid=\"field\"]",
+          "controlSelector": "div.etc2niq6",
+          "anomalies": [
+            "custom-dropdown-requires-click-or-type"
+          ],
+          "ariaConfirmed": true
+        },
+        {
+          "fieldName": "Yes - I consent to receiving text messages",
+          "titleSource": "structural-label-el",
+          "confidence": 0.86,
+          "fieldType": "BooleanRadio",
+          "widgetKind": "radio-boolean",
+          "section": "",
+          "required": false,
+          "inShadowDom": false,
+          "containerSelector": "div.paddingX--16",
+          "controlSelector": "input[data-testid=\"radio-sms_opt_in\"]",
+          "anomalies": [],
+          "ariaConfirmed": false
+        }
+      ]
+    }
+  },
+  {
+    "site": "SmartRecruiters (Experian)",
+    "ats": "smartrecruiters",
+    "inputUrl": "https://jobs.smartrecruiters.com/oneclick-ui/company/Experian/publication/0e088f27-9794-41cf-8483-5399c74d562d?dcr_ci=Experian",
+    "status": "ok",
+    "error": null,
+    "url": "https://jobs.smartrecruiters.com/Experian/744000127086519-solution-engineer",
+    "title": "Experian Solution Engineer | SmartRecruiters",
+    "shadowHosts": [
+      "spl-toaster",
+      "spl-job-location",
+      "spl-icon.c-spl-job-location__icon",
+      "spl-icon",
+      "spl-icon",
+      "spl-icon",
+      "spl-icon",
+      "spl-icon",
+      "spl-icon"
+    ],
+    "visibleIframes": [],
+    "methodA": {
+      "count": 0,
+      "fields": []
+    },
+    "methodB": {
+      "count": 0,
+      "fields": []
+    },
+    "methodC": {
+      "formRootSelector": "body",
+      "widgetLibraries": [
+        "smartrecruiters-shadow-wc"
+      ],
+      "count": 0,
+      "fields": []
+    },
+    "methodD": {
+      "url": "https://jobs.smartrecruiters.com/Experian/744000127086519-solution-engineer",
+      "host": "jobs.smartrecruiters.com",
+      "title": "Experian Solution Engineer | SmartRecruiters",
+      "formRootSelector": "body",
+      "widgetLibraries": [
+        "smartrecruiters-shadow-wc"
+      ],
+      "usesShadowDom": true,
+      "shadowHosts": [
+        "spl-toaster",
+        "spl-job-location",
+        "spl-icon.c-spl-job-location__icon",
+        "spl-icon",
+        "spl-icon",
+        "spl-icon",
+        "spl-icon",
+        "spl-icon",
+        "spl-icon"
+      ],
+      "visibleIframes": [],
+      "containerPatterns": [],
+      "summary": {
+        "totalFields": 0,
+        "highConfidenceTitles": 0,
+        "customWidgetCount": 0,
+        "missingTitles": 0,
+        "inShadowCount": 0,
+        "recommendedAdapterMode": "thin-custom-adapter"
+      },
+      "anomalies": [
+        "shadow-dom-hosts:9"
+      ],
+      "fields": []
+    }
+  },
+  {
+    "site": "Workday (SHI)",
+    "ats": "workday",
+    "inputUrl": "https://shi.wd12.myworkdayjobs.com/en-US/shicareers/job/Solutions-Engineer---Agents---Automation_JR3109-1",
+    "status": "ok",
+    "error": null,
+    "url": "https://shi.wd12.myworkdayjobs.com/en-US/shicareers/job/Solutions-Engineer---Agents---Automation_JR3109-1",
+    "title": "Careers",
+    "shadowHosts": [],
+    "visibleIframes": [],
+    "methodA": {
+      "count": 0,
+      "fields": []
+    },
+    "methodB": {
+      "count": 0,
+      "fields": []
+    },
+    "methodC": {
+      "formRootSelector": "body",
+      "widgetLibraries": [],
+      "count": 0,
+      "fields": []
+    },
+    "methodD": {
+      "url": "https://shi.wd12.myworkdayjobs.com/en-US/shicareers/job/Solutions-Engineer---Agents---Automation_JR3109-1",
+      "host": "shi.wd12.myworkdayjobs.com",
+      "title": "Careers",
+      "formRootSelector": "body",
+      "widgetLibraries": [],
+      "usesShadowDom": false,
+      "shadowHosts": [],
+      "visibleIframes": [],
+      "containerPatterns": [],
+      "summary": {
+        "totalFields": 0,
+        "highConfidenceTitles": 0,
+        "customWidgetCount": 0,
+        "missingTitles": 0,
+        "inShadowCount": 0,
+        "recommendedAdapterMode": "declarative-blueprint"
+      },
+      "anomalies": [],
+      "fields": []
+    }
+  }
+]

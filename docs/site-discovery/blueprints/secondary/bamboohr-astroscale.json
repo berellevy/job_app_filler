@@ -1,0 +1,577 @@
+[
+  {
+    "site": "https://astroscale.bamboohr.com/careers/468",
+    "ats": "unknown",
+    "inputUrl": "https://astroscale.bamboohr.com/careers/468",
+    "status": "ok",
+    "error": null,
+    "url": "https://astroscale.bamboohr.com/careers/468",
+    "title": "BambooHR",
+    "shadowHosts": [],
+    "visibleIframes": [
+      {
+        "src": "https://www.google.com/recaptcha/api2/anchor?ar=1&k=6LfZ4KEsAAAAAP7osErua7mOIzcdDjnUdaZfp08m&co=aHR0cHM6Ly9hc3Ryb3NjYWxlLmJhbWJvb2hyLmNvbTo0NDM.&hl=en&v=HzvUlBBhftrPtgXS-eyBM8Au&size=normal&anchor-ms=20000&execute-ms=30000&ovv=CADq00gF&cb=5y2in1rzw5x",
+        "id": "",
+        "title": "reCAPTCHA",
+        "visible": true
+      }
+    ],
+    "methodA": {
+      "count": 0,
+      "fields": []
+    },
+    "methodB": {
+      "count": 14,
+      "fields": [
+        {
+          "fieldName": "Please leave this field blank",
+          "via": "label[for]",
+          "fieldType": "TextInput",
+          "control": "input#nickname_hpcsaf"
+        },
+        {
+          "fieldName": "First Name",
+          "via": "label[for]",
+          "fieldType": "TextInput",
+          "control": "input.MuiInputBase-input.fabric-1jyar4d-input"
+        },
+        {
+          "fieldName": "Last Name",
+          "via": "label[for]",
+          "fieldType": "TextInput",
+          "control": "input.MuiInputBase-input.fabric-1jyar4d-input"
+        },
+        {
+          "fieldName": "Email",
+          "via": "label[for]",
+          "fieldType": "TextInput",
+          "control": "input.MuiInputBase-input.fabric-1jyar4d-input"
+        },
+        {
+          "fieldName": "Phone",
+          "via": "label[for]",
+          "fieldType": "TextInput",
+          "control": "input.MuiInputBase-input.fabric-1jyar4d-input"
+        },
+        {
+          "fieldName": "Address",
+          "via": "label[for]",
+          "fieldType": "TextInput",
+          "control": "input.MuiInputBase-input.fabric-1jyar4d-input"
+        },
+        {
+          "fieldName": "City",
+          "via": "label[for]",
+          "fieldType": "TextInput",
+          "control": "input.MuiInputBase-input.fabric-1jyar4d-input"
+        },
+        {
+          "fieldName": "Province",
+          "via": "label[for]",
+          "fieldType": "TextInput",
+          "control": "input.MuiInputBase-input.fabric-1jyar4d-input"
+        },
+        {
+          "fieldName": "Postal Code",
+          "via": "label[for]",
+          "fieldType": "TextInput",
+          "control": "input.MuiInputBase-input.fabric-1jyar4d-input"
+        },
+        {
+          "fieldName": "file-input",
+          "via": "aria-label",
+          "fieldType": "SingleFileUpload",
+          "control": "input.fabric-bc1bde-input"
+        },
+        {
+          "fieldName": "Date Available",
+          "via": "label[for]",
+          "fieldType": "TextInput",
+          "control": "input.MuiInputBase-input.fabric-sir8jm-input.MuiInputBase-inputAdornedEnd"
+        },
+        {
+          "fieldName": "Desired Pay",
+          "via": "label[for]",
+          "fieldType": "TextInput",
+          "control": "input.MuiInputBase-input.fabric-1jyar4d-input"
+        },
+        {
+          "fieldName": "Website, Blog or Portfolio",
+          "via": "label[for]",
+          "fieldType": "TextInput",
+          "control": "input.MuiInputBase-input.fabric-1jyar4d-input"
+        },
+        {
+          "fieldName": "LinkedIn URL",
+          "via": "label[for]",
+          "fieldType": "TextInput",
+          "control": "input.MuiInputBase-input.fabric-1h9yyem-input.MuiInputBase-inputAdornedStart"
+        }
+      ]
+    },
+    "methodC": {
+      "formRootSelector": "main#micro-container2",
+      "widgetLibraries": [],
+      "count": 15,
+      "fields": [
+        {
+          "fieldName": "Please leave this field blank",
+          "titleSource": "label[for]",
+          "confidence": 0.98,
+          "fieldType": "TextInput",
+          "widgetKind": "native-text",
+          "section": "",
+          "required": false,
+          "inShadowDom": false,
+          "containerSelector": "div.fabric-9rky23-root.MuiBox-root",
+          "controlSelector": "input#nickname_hpcsaf",
+          "anomalies": []
+        },
+        {
+          "fieldName": "First Name",
+          "titleSource": "label[for]",
+          "confidence": 0.98,
+          "fieldType": "TextInput",
+          "widgetKind": "native-text",
+          "section": "",
+          "required": true,
+          "inShadowDom": false,
+          "containerSelector": "div.MuiFormControl-root.fabric-alku5b-root",
+          "controlSelector": "input.MuiInputBase-input.fabric-1jyar4d-input",
+          "anomalies": []
+        },
+        {
+          "fieldName": "Last Name",
+          "titleSource": "label[for]",
+          "confidence": 0.98,
+          "fieldType": "TextInput",
+          "widgetKind": "native-text",
+          "section": "",
+          "required": true,
+          "inShadowDom": false,
+          "containerSelector": "div.MuiFormControl-root.fabric-alku5b-root",
+          "controlSelector": "input.MuiInputBase-input.fabric-1jyar4d-input",
+          "anomalies": []
+        },
+        {
+          "fieldName": "Email",
+          "titleSource": "label[for]",
+          "confidence": 0.98,
+          "fieldType": "TextInput",
+          "widgetKind": "native-text",
+          "section": "",
+          "required": true,
+          "inShadowDom": false,
+          "containerSelector": "div.MuiFormControl-root.fabric-alku5b-root",
+          "controlSelector": "input.MuiInputBase-input.fabric-1jyar4d-input",
+          "anomalies": []
+        },
+        {
+          "fieldName": "Phone",
+          "titleSource": "label[for]",
+          "confidence": 0.98,
+          "fieldType": "TextInput",
+          "widgetKind": "native-text",
+          "section": "",
+          "required": true,
+          "inShadowDom": false,
+          "containerSelector": "div.MuiFormControl-root.fabric-alku5b-root",
+          "controlSelector": "input.MuiInputBase-input.fabric-1jyar4d-input",
+          "anomalies": []
+        },
+        {
+          "fieldName": "Address",
+          "titleSource": "label[for]",
+          "confidence": 0.98,
+          "fieldType": "TextInput",
+          "widgetKind": "native-text",
+          "section": "",
+          "required": true,
+          "inShadowDom": false,
+          "containerSelector": "div.MuiFormControl-root.fabric-alku5b-root",
+          "controlSelector": "input.MuiInputBase-input.fabric-1jyar4d-input",
+          "anomalies": []
+        },
+        {
+          "fieldName": "City",
+          "titleSource": "label[for]",
+          "confidence": 0.98,
+          "fieldType": "TextInput",
+          "widgetKind": "native-text",
+          "section": "",
+          "required": true,
+          "inShadowDom": false,
+          "containerSelector": "div.MuiFormControl-root.fabric-alku5b-root",
+          "controlSelector": "input.MuiInputBase-input.fabric-1jyar4d-input",
+          "anomalies": []
+        },
+        {
+          "fieldName": "Province",
+          "titleSource": "label[for]",
+          "confidence": 0.98,
+          "fieldType": "TextInput",
+          "widgetKind": "native-text",
+          "section": "",
+          "required": true,
+          "inShadowDom": false,
+          "containerSelector": "div.MuiFormControl-root.fabric-alku5b-root",
+          "controlSelector": "input.MuiInputBase-input.fabric-1jyar4d-input",
+          "anomalies": []
+        },
+        {
+          "fieldName": "Postal Code",
+          "titleSource": "label[for]",
+          "confidence": 0.98,
+          "fieldType": "TextInput",
+          "widgetKind": "native-text",
+          "section": "",
+          "required": true,
+          "inShadowDom": false,
+          "containerSelector": "div.MuiFormControl-root.fabric-alku5b-root",
+          "controlSelector": "input.MuiInputBase-input.fabric-1jyar4d-input",
+          "anomalies": []
+        },
+        {
+          "fieldName": "Resume",
+          "titleSource": "structural-label-el",
+          "confidence": 0.86,
+          "fieldType": "SingleFileUpload",
+          "widgetKind": "custom-file-dropzone",
+          "section": "",
+          "required": true,
+          "inShadowDom": false,
+          "containerSelector": "div.fabric-5qovnk-root.MuiBox-root",
+          "controlSelector": "input.fabric-bc1bde-input",
+          "anomalies": [
+            "hidden-file-input"
+          ]
+        },
+        {
+          "fieldName": "Date Available",
+          "titleSource": "label[for]",
+          "confidence": 0.98,
+          "fieldType": "TextInput",
+          "widgetKind": "native-text",
+          "section": "",
+          "required": false,
+          "inShadowDom": false,
+          "containerSelector": "div.MuiFormControl-root.fabric-alku5b-root",
+          "controlSelector": "input.MuiInputBase-input.fabric-sir8jm-input.MuiInputBase-inputAdornedEnd",
+          "anomalies": []
+        },
+        {
+          "fieldName": "Desired Pay",
+          "titleSource": "label[for]",
+          "confidence": 0.98,
+          "fieldType": "TextInput",
+          "widgetKind": "native-text",
+          "section": "",
+          "required": false,
+          "inShadowDom": false,
+          "containerSelector": "div.MuiFormControl-root.fabric-alku5b-root",
+          "controlSelector": "input.MuiInputBase-input.fabric-1jyar4d-input",
+          "anomalies": []
+        },
+        {
+          "fieldName": "Website, Blog or Portfolio",
+          "titleSource": "label[for]",
+          "confidence": 0.98,
+          "fieldType": "TextInput",
+          "widgetKind": "native-text",
+          "section": "",
+          "required": false,
+          "inShadowDom": false,
+          "containerSelector": "div.MuiFormControl-root.fabric-alku5b-root",
+          "controlSelector": "input.MuiInputBase-input.fabric-1jyar4d-input",
+          "anomalies": []
+        },
+        {
+          "fieldName": "LinkedIn URL",
+          "titleSource": "label[for]",
+          "confidence": 0.98,
+          "fieldType": "TextInput",
+          "widgetKind": "native-text",
+          "section": "",
+          "required": false,
+          "inShadowDom": false,
+          "containerSelector": "div.MuiFormControl-root.fabric-alku5b-root",
+          "controlSelector": "input.MuiInputBase-input.fabric-1h9yyem-input.MuiInputBase-inputAdornedStart",
+          "anomalies": []
+        },
+        {
+          "fieldName": "Link to This Job",
+          "titleSource": "label[for]",
+          "confidence": 0.98,
+          "fieldType": "TextInput",
+          "widgetKind": "native-text",
+          "section": "",
+          "required": false,
+          "inShadowDom": false,
+          "containerSelector": "div.MuiFormControl-root.MuiFormControl-fullWidth.fabric-alku5b-root",
+          "controlSelector": "input.MuiInputBase-input.fabric-13ida71-input.Mui-readOnly",
+          "anomalies": []
+        }
+      ]
+    },
+    "methodD": {
+      "url": "https://astroscale.bamboohr.com/careers/468",
+      "host": "astroscale.bamboohr.com",
+      "title": "BambooHR",
+      "formRootSelector": "main#micro-container2",
+      "widgetLibraries": [],
+      "usesShadowDom": false,
+      "shadowHosts": [],
+      "visibleIframes": [
+        {
+          "src": "https://www.google.com/recaptcha/api2/anchor?ar=1&k=6LfZ4KEsAAAAAP7osErua7mOIzcdDjnUdaZfp08m&co=aHR0cHM6Ly9hc3Ryb3NjYWxlLmJhbWJvb2hyLmNvbTo0NDM.&hl=en&v=HzvUlBBhftrPtgXS-eyBM8Au&size=normal&anchor-ms=20000&execute-ms=30000&ovv=CADq00gF&cb=5y2in1rzw5x",
+          "id": "",
+          "title": "reCAPTCHA",
+          "visible": true
+        }
+      ],
+      "containerPatterns": [
+        {
+          "selector": "div.MuiFormControl-root.fabric-alku5b-root",
+          "count": 12
+        },
+        {
+          "selector": "div.fabric-9rky23-root.MuiBox-root",
+          "count": 1
+        },
+        {
+          "selector": "div.fabric-5qovnk-root.MuiBox-root",
+          "count": 1
+        },
+        {
+          "selector": "div.MuiFormControl-root.MuiFormControl-fullWidth.fabric-alku5b-root",
+          "count": 1
+        }
+      ],
+      "summary": {
+        "totalFields": 15,
+        "highConfidenceTitles": 15,
+        "customWidgetCount": 1,
+        "missingTitles": 0,
+        "inShadowCount": 0,
+        "recommendedAdapterMode": "declarative-blueprint"
+      },
+      "anomalies": [
+        "visible-iframes:1"
+      ],
+      "fields": [
+        {
+          "fieldName": "Please leave this field blank",
+          "titleSource": "label[for]",
+          "confidence": 1,
+          "fieldType": "TextInput",
+          "widgetKind": "native-text",
+          "section": "",
+          "required": false,
+          "inShadowDom": false,
+          "containerSelector": "div.fabric-9rky23-root.MuiBox-root",
+          "controlSelector": "input#nickname_hpcsaf",
+          "anomalies": [],
+          "ariaConfirmed": true
+        },
+        {
+          "fieldName": "First Name",
+          "titleSource": "label[for]",
+          "confidence": 1,
+          "fieldType": "TextInput",
+          "widgetKind": "native-text",
+          "section": "",
+          "required": true,
+          "inShadowDom": false,
+          "containerSelector": "div.MuiFormControl-root.fabric-alku5b-root",
+          "controlSelector": "input.MuiInputBase-input.fabric-1jyar4d-input",
+          "anomalies": [],
+          "ariaConfirmed": true
+        },
+        {
+          "fieldName": "Last Name",
+          "titleSource": "label[for]",
+          "confidence": 1,
+          "fieldType": "TextInput",
+          "widgetKind": "native-text",
+          "section": "",
+          "required": true,
+          "inShadowDom": false,
+          "containerSelector": "div.MuiFormControl-root.fabric-alku5b-root",
+          "controlSelector": "input.MuiInputBase-input.fabric-1jyar4d-input",
+          "anomalies": [],
+          "ariaConfirmed": true
+        },
+        {
+          "fieldName": "Email",
+          "titleSource": "label[for]",
+          "confidence": 1,
+          "fieldType": "TextInput",
+          "widgetKind": "native-text",
+          "section": "",
+          "required": true,
+          "inShadowDom": false,
+          "containerSelector": "div.MuiFormControl-root.fabric-alku5b-root",
+          "controlSelector": "input.MuiInputBase-input.fabric-1jyar4d-input",
+          "anomalies": [],
+          "ariaConfirmed": true
+        },
+        {
+          "fieldName": "Phone",
+          "titleSource": "label[for]",
+          "confidence": 1,
+          "fieldType": "TextInput",
+          "widgetKind": "native-text",
+          "section": "",
+          "required": true,
+          "inShadowDom": false,
+          "containerSelector": "div.MuiFormControl-root.fabric-alku5b-root",
+          "controlSelector": "input.MuiInputBase-input.fabric-1jyar4d-input",
+          "anomalies": [],
+          "ariaConfirmed": true
+        },
+        {
+          "fieldName": "Address",
+          "titleSource": "label[for]",
+          "confidence": 1,
+          "fieldType": "TextInput",
+          "widgetKind": "native-text",
+          "section": "",
+          "required": true,
+          "inShadowDom": false,
+          "containerSelector": "div.MuiFormControl-root.fabric-alku5b-root",
+          "controlSelector": "input.MuiInputBase-input.fabric-1jyar4d-input",
+          "anomalies": [],
+          "ariaConfirmed": true
+        },
+        {
+          "fieldName": "City",
+          "titleSource": "label[for]",
+          "confidence": 1,
+          "fieldType": "TextInput",
+          "widgetKind": "native-text",
+          "section": "",
+          "required": true,
+          "inShadowDom": false,
+          "containerSelector": "div.MuiFormControl-root.fabric-alku5b-root",
+          "controlSelector": "input.MuiInputBase-input.fabric-1jyar4d-input",
+          "anomalies": [],
+          "ariaConfirmed": true
+        },
+        {
+          "fieldName": "Province",
+          "titleSource": "label[for]",
+          "confidence": 1,
+          "fieldType": "TextInput",
+          "widgetKind": "native-text",
+          "section": "",
+          "required": true,
+          "inShadowDom": false,
+          "containerSelector": "div.MuiFormControl-root.fabric-alku5b-root",
+          "controlSelector": "input.MuiInputBase-input.fabric-1jyar4d-input",
+          "anomalies": [],
+          "ariaConfirmed": true
+        },
+        {
+          "fieldName": "Postal Code",
+          "titleSource": "label[for]",
+          "confidence": 1,
+          "fieldType": "TextInput",
+          "widgetKind": "native-text",
+          "section": "",
+          "required": true,
+          "inShadowDom": false,
+          "containerSelector": "div.MuiFormControl-root.fabric-alku5b-root",
+          "controlSelector": "input.MuiInputBase-input.fabric-1jyar4d-input",
+          "anomalies": [],
+          "ariaConfirmed": true
+        },
+        {
+          "fieldName": "Resume",
+          "titleSource": "structural-label-el",
+          "confidence": 0.86,
+          "fieldType": "SingleFileUpload",
+          "widgetKind": "custom-file-dropzone",
+          "section": "",
+          "required": true,
+          "inShadowDom": false,
+          "containerSelector": "div.fabric-5qovnk-root.MuiBox-root",
+          "controlSelector": "input.fabric-bc1bde-input",
+          "anomalies": [
+            "hidden-file-input"
+          ],
+          "ariaConfirmed": false
+        },
+        {
+          "fieldName": "Date Available",
+          "titleSource": "label[for]",
+          "confidence": 1,
+          "fieldType": "TextInput",
+          "widgetKind": "native-text",
+          "section": "",
+          "required": false,
+          "inShadowDom": false,
+          "containerSelector": "div.MuiFormControl-root.fabric-alku5b-root",
+          "controlSelector": "input.MuiInputBase-input.fabric-sir8jm-input.MuiInputBase-inputAdornedEnd",
+          "anomalies": [],
+          "ariaConfirmed": true
+        },
+        {
+          "fieldName": "Desired Pay",
+          "titleSource": "label[for]",
+          "confidence": 1,
+          "fieldType": "TextInput",
+          "widgetKind": "native-text",
+          "section": "",
+          "required": false,
+          "inShadowDom": false,
+          "containerSelector": "div.MuiFormControl-root.fabric-alku5b-root",
+          "controlSelector": "input.MuiInputBase-input.fabric-1jyar4d-input",
+          "anomalies": [],
+          "ariaConfirmed": true
+        },
+        {
+          "fieldName": "Website, Blog or Portfolio",
+          "titleSource": "label[for]",
+          "confidence": 1,
+          "fieldType": "TextInput",
+          "widgetKind": "native-text",
+          "section": "",
+          "required": false,
+          "inShadowDom": false,
+          "containerSelector": "div.MuiFormControl-root.fabric-alku5b-root",
+          "controlSelector": "input.MuiInputBase-input.fabric-1jyar4d-input",
+          "anomalies": [],
+          "ariaConfirmed": true
+        },
+        {
+          "fieldName": "LinkedIn URL",
+          "titleSource": "label[for]",
+          "confidence": 1,
+          "fieldType": "TextInput",
+          "widgetKind": "native-text",
+          "section": "",
+          "required": false,
+          "inShadowDom": false,
+          "containerSelector": "div.MuiFormControl-root.fabric-alku5b-root",
+          "controlSelector": "input.MuiInputBase-input.fabric-1h9yyem-input.MuiInputBase-inputAdornedStart",
+          "anomalies": [],
+          "ariaConfirmed": true
+        },
+        {
+          "fieldName": "Link to This Job",
+          "titleSource": "label[for]",
+          "confidence": 0.98,
+          "fieldType": "TextInput",
+          "widgetKind": "native-text",
+          "section": "",
+          "required": false,
+          "inShadowDom": false,
+          "containerSelector": "div.MuiFormControl-root.MuiFormControl-fullWidth.fabric-alku5b-root",
+          "controlSelector": "input.MuiInputBase-input.fabric-13ida71-input.Mui-readOnly",
+          "anomalies": [],
+          "ariaConfirmed": false
+        }
+      ]
+    }
+  }
+]

@@ -1,0 +1,483 @@
+[
+  {
+    "site": "https://jobs.smartrecruiters.com/BoschGroup/744000166679609",
+    "ats": "unknown",
+    "inputUrl": "https://jobs.smartrecruiters.com/BoschGroup/744000166679609",
+    "status": "ok",
+    "error": null,
+    "url": "https://jobs.smartrecruiters.com/oneclick-ui/company/BoschGroup/publication/a911d565-d3b8-4805-afa9-64189392a3d0?dcr_ci=BoschGroup",
+    "title": "Easy apply - Sales Engineer - Automation & Electrification (East Region) - Rexroth",
+    "shadowHosts": [
+      "spl-icon.spl-me-05.topbar-location-icon",
+      "spl-icon.spl-mx-05",
+      "spl-wrapper",
+      "spl-context-provider#ef22130a-60c5-4337-b071-f8b61449c0e4",
+      "spl-typography-title[data-testid=\"section-title\"]",
+      "spl-typography-body.spl-mt-1",
+      "spl-form-field",
+      "spl-internal-form-field",
+      "spl-typography-body",
+      "spl-dropzone[data-testid=\"apply-with-resume-container\"]"
+    ],
+    "visibleIframes": [
+      {
+        "src": "about:blank",
+        "id": "{\"xdOrigin\":\"https://jobs.smartrecruiters.com\",\"xdChannel\":\"5374a87a-d8d8-47d0-9cd9-9e724847a712\",\"framework\":\"@linkedin/xdoor-sdk\",\"version\":\"0.2.23\",\"debug\":false}",
+        "title": "LinkedIn Embedded Content",
+        "visible": true
+      }
+    ],
+    "methodA": {
+      "count": 0,
+      "fields": []
+    },
+    "methodB": {
+      "count": 0,
+      "fields": []
+    },
+    "methodC": {
+      "formRootSelector": "main",
+      "widgetLibraries": [
+        "smartrecruiters-shadow-wc"
+      ],
+      "count": 12,
+      "fields": [
+        {
+          "fieldName": "Choose a file or drop it here",
+          "titleSource": "label[for]",
+          "confidence": 0.98,
+          "fieldType": "SingleFileUpload",
+          "widgetKind": "custom-file-dropzone",
+          "section": "",
+          "required": false,
+          "inShadowDom": true,
+          "containerSelector": "div.c-spl-dropzone-wrapper.c-spl-dropzone",
+          "controlSelector": "input#spl-dropzone-file-input-2",
+          "anomalies": [
+            "hidden-file-input",
+            "inside-shadow-dom"
+          ]
+        },
+        {
+          "fieldName": "First name",
+          "titleSource": "explicit-label-wrapper",
+          "confidence": 0.95,
+          "fieldType": "TextInput",
+          "widgetKind": "native-text",
+          "section": "",
+          "required": true,
+          "inShadowDom": true,
+          "containerSelector": "spl-internal-form-field",
+          "controlSelector": "input.c-spl-input",
+          "anomalies": [
+            "inside-shadow-dom"
+          ]
+        },
+        {
+          "fieldName": "Last name",
+          "titleSource": "explicit-label-wrapper",
+          "confidence": 0.95,
+          "fieldType": "TextInput",
+          "widgetKind": "native-text",
+          "section": "",
+          "required": true,
+          "inShadowDom": true,
+          "containerSelector": "spl-internal-form-field",
+          "controlSelector": "input.c-spl-input",
+          "anomalies": [
+            "inside-shadow-dom"
+          ]
+        },
+        {
+          "fieldName": "Email",
+          "titleSource": "explicit-label-wrapper",
+          "confidence": 0.95,
+          "fieldType": "TextInput",
+          "widgetKind": "native-email",
+          "section": "",
+          "required": true,
+          "inShadowDom": true,
+          "containerSelector": "spl-internal-form-field",
+          "controlSelector": "input.c-spl-input",
+          "anomalies": [
+            "inside-shadow-dom"
+          ]
+        },
+        {
+          "fieldName": "Confirm your email",
+          "titleSource": "explicit-label-wrapper",
+          "confidence": 0.95,
+          "fieldType": "TextInput",
+          "widgetKind": "native-email",
+          "section": "",
+          "required": true,
+          "inShadowDom": true,
+          "containerSelector": "spl-internal-form-field",
+          "controlSelector": "input.c-spl-input",
+          "anomalies": [
+            "inside-shadow-dom"
+          ]
+        },
+        {
+          "fieldName": "City",
+          "titleSource": "explicit-label-wrapper",
+          "confidence": 0.95,
+          "fieldType": "SimpleDropdown",
+          "widgetKind": "aria-combobox",
+          "section": "",
+          "required": true,
+          "inShadowDom": true,
+          "containerSelector": "spl-internal-form-field",
+          "controlSelector": "input.c-spl-input",
+          "anomalies": [
+            "custom-dropdown-requires-click-or-type",
+            "inside-shadow-dom"
+          ]
+        },
+        {
+          "fieldName": "Country code",
+          "titleSource": "aria-label",
+          "confidence": 0.8,
+          "fieldType": "SimpleDropdown",
+          "widgetKind": "aria-combobox",
+          "section": "",
+          "required": false,
+          "inShadowDom": true,
+          "containerSelector": "spl-internal-form-field",
+          "controlSelector": "button.c-spl-select-field",
+          "anomalies": [
+            "custom-dropdown-requires-click-or-type",
+            "inside-shadow-dom"
+          ]
+        },
+        {
+          "fieldName": "Phone number",
+          "titleSource": "aria-label",
+          "confidence": 0.8,
+          "fieldType": "TextInput",
+          "widgetKind": "native-tel",
+          "section": "",
+          "required": true,
+          "inShadowDom": true,
+          "containerSelector": "spl-internal-form-field",
+          "controlSelector": "input.c-spl-input",
+          "anomalies": [
+            "inside-shadow-dom"
+          ]
+        },
+        {
+          "fieldName": "LinkedIn",
+          "titleSource": "explicit-label-wrapper",
+          "confidence": 0.95,
+          "fieldType": "TextInput",
+          "widgetKind": "native-text",
+          "section": "",
+          "required": false,
+          "inShadowDom": true,
+          "containerSelector": "spl-internal-form-field",
+          "controlSelector": "input.c-spl-input",
+          "anomalies": [
+            "inside-shadow-dom"
+          ]
+        },
+        {
+          "fieldName": "Website",
+          "titleSource": "explicit-label-wrapper",
+          "confidence": 0.95,
+          "fieldType": "TextInput",
+          "widgetKind": "native-text",
+          "section": "",
+          "required": false,
+          "inShadowDom": true,
+          "containerSelector": "spl-internal-form-field",
+          "controlSelector": "input.c-spl-input",
+          "anomalies": [
+            "inside-shadow-dom"
+          ]
+        },
+        {
+          "fieldName": "Choose a file or drop it here",
+          "titleSource": "label[for]",
+          "confidence": 0.98,
+          "fieldType": "SingleFileUpload",
+          "widgetKind": "custom-file-dropzone",
+          "section": "",
+          "required": false,
+          "inShadowDom": true,
+          "containerSelector": "div.c-spl-dropzone-wrapper.c-spl-dropzone",
+          "controlSelector": "input#spl-dropzone-file-input-1",
+          "anomalies": [
+            "hidden-file-input",
+            "inside-shadow-dom"
+          ]
+        },
+        {
+          "fieldName": "Let the company know about your interest working there",
+          "titleSource": "explicit-label-wrapper",
+          "confidence": 0.95,
+          "fieldType": "TextInput",
+          "widgetKind": "native-textarea",
+          "section": "",
+          "required": false,
+          "inShadowDom": true,
+          "containerSelector": "spl-internal-form-field",
+          "controlSelector": "textarea.c-spl-textarea.c-spl-textarea--none.c-spl-textarea--default",
+          "anomalies": [
+            "inside-shadow-dom"
+          ]
+        }
+      ]
+    },
+    "methodD": {
+      "url": "https://jobs.smartrecruiters.com/oneclick-ui/company/BoschGroup/publication/a911d565-d3b8-4805-afa9-64189392a3d0?dcr_ci=BoschGroup",
+      "host": "jobs.smartrecruiters.com",
+      "title": "Easy apply - Sales Engineer - Automation & Electrification (East Region) - Rexroth",
+      "formRootSelector": "main",
+      "widgetLibraries": [
+        "smartrecruiters-shadow-wc"
+      ],
+      "usesShadowDom": true,
+      "shadowHosts": [
+        "spl-icon.spl-me-05.topbar-location-icon",
+        "spl-icon.spl-mx-05",
+        "spl-wrapper",
+        "spl-context-provider#ef22130a-60c5-4337-b071-f8b61449c0e4",
+        "spl-typography-title[data-testid=\"section-title\"]",
+        "spl-typography-body.spl-mt-1",
+        "spl-form-field",
+        "spl-internal-form-field",
+        "spl-typography-body",
+        "spl-dropzone[data-testid=\"apply-with-resume-container\"]"
+      ],
+      "visibleIframes": [
+        {
+          "src": "about:blank",
+          "id": "{\"xdOrigin\":\"https://jobs.smartrecruiters.com\",\"xdChannel\":\"5374a87a-d8d8-47d0-9cd9-9e724847a712\",\"framework\":\"@linkedin/xdoor-sdk\",\"version\":\"0.2.23\",\"debug\":false}",
+          "title": "LinkedIn Embedded Content",
+          "visible": true
+        }
+      ],
+      "containerPatterns": [
+        {
+          "selector": "spl-internal-form-field",
+          "count": 10
+        },
+        {
+          "selector": "div.c-spl-dropzone-wrapper.c-spl-dropzone",
+          "count": 2
+        }
+      ],
+      "summary": {
+        "totalFields": 12,
+        "highConfidenceTitles": 10,
+        "customWidgetCount": 4,
+        "missingTitles": 0,
+        "inShadowCount": 12,
+        "recommendedAdapterMode": "thin-custom-adapter"
+      },
+      "anomalies": [
+        "shadow-dom-hosts:1804",
+        "fields-in-shadow-dom:12",
+        "visible-iframes:1"
+      ],
+      "fields": [
+        {
+          "fieldName": "Choose a file or drop it here",
+          "titleSource": "label[for]",
+          "confidence": 0.98,
+          "fieldType": "SingleFileUpload",
+          "widgetKind": "custom-file-dropzone",
+          "section": "",
+          "required": false,
+          "inShadowDom": true,
+          "containerSelector": "div.c-spl-dropzone-wrapper.c-spl-dropzone",
+          "controlSelector": "input#spl-dropzone-file-input-2",
+          "anomalies": [
+            "hidden-file-input",
+            "inside-shadow-dom"
+          ],
+          "ariaConfirmed": false
+        },
+        {
+          "fieldName": "First name",
+          "titleSource": "explicit-label-wrapper",
+          "confidence": 0.95,
+          "fieldType": "TextInput",
+          "widgetKind": "native-text",
+          "section": "",
+          "required": true,
+          "inShadowDom": true,
+          "containerSelector": "spl-internal-form-field",
+          "controlSelector": "input.c-spl-input",
+          "anomalies": [
+            "inside-shadow-dom"
+          ],
+          "ariaConfirmed": false
+        },
+        {
+          "fieldName": "Last name",
+          "titleSource": "explicit-label-wrapper",
+          "confidence": 0.95,
+          "fieldType": "TextInput",
+          "widgetKind": "native-text",
+          "section": "",
+          "required": true,
+          "inShadowDom": true,
+          "containerSelector": "spl-internal-form-field",
+          "controlSelector": "input.c-spl-input",
+          "anomalies": [
+            "inside-shadow-dom"
+          ],
+          "ariaConfirmed": false
+        },
+        {
+          "fieldName": "Email",
+          "titleSource": "explicit-label-wrapper",
+          "confidence": 0.95,
+          "fieldType": "TextInput",
+          "widgetKind": "native-email",
+          "section": "",
+          "required": true,
+          "inShadowDom": true,
+          "containerSelector": "spl-internal-form-field",
+          "controlSelector": "input.c-spl-input",
+          "anomalies": [
+            "inside-shadow-dom"
+          ],
+          "ariaConfirmed": false
+        },
+        {
+          "fieldName": "Confirm your email",
+          "titleSource": "explicit-label-wrapper",
+          "confidence": 0.95,
+          "fieldType": "TextInput",
+          "widgetKind": "native-email",
+          "section": "",
+          "required": true,
+          "inShadowDom": true,
+          "containerSelector": "spl-internal-form-field",
+          "controlSelector": "input.c-spl-input",
+          "anomalies": [
+            "inside-shadow-dom"
+          ],
+          "ariaConfirmed": false
+        },
+        {
+          "fieldName": "City",
+          "titleSource": "explicit-label-wrapper",
+          "confidence": 0.95,
+          "fieldType": "SimpleDropdown",
+          "widgetKind": "aria-combobox",
+          "section": "",
+          "required": true,
+          "inShadowDom": true,
+          "containerSelector": "spl-internal-form-field",
+          "controlSelector": "input.c-spl-input",
+          "anomalies": [
+            "custom-dropdown-requires-click-or-type",
+            "inside-shadow-dom"
+          ],
+          "ariaConfirmed": false
+        },
+        {
+          "fieldName": "Country code",
+          "titleSource": "aria-label",
+          "confidence": 0.8,
+          "fieldType": "SimpleDropdown",
+          "widgetKind": "aria-combobox",
+          "section": "",
+          "required": false,
+          "inShadowDom": true,
+          "containerSelector": "spl-internal-form-field",
+          "controlSelector": "button.c-spl-select-field",
+          "anomalies": [
+            "custom-dropdown-requires-click-or-type",
+            "inside-shadow-dom"
+          ],
+          "ariaConfirmed": false
+        },
+        {
+          "fieldName": "Phone number",
+          "titleSource": "aria-label",
+          "confidence": 0.8,
+          "fieldType": "TextInput",
+          "widgetKind": "native-tel",
+          "section": "",
+          "required": true,
+          "inShadowDom": true,
+          "containerSelector": "spl-internal-form-field",
+          "controlSelector": "input.c-spl-input",
+          "anomalies": [
+            "inside-shadow-dom"
+          ],
+          "ariaConfirmed": false
+        },
+        {
+          "fieldName": "LinkedIn",
+          "titleSource": "explicit-label-wrapper",
+          "confidence": 0.95,
+          "fieldType": "TextInput",
+          "widgetKind": "native-text",
+          "section": "",
+          "required": false,
+          "inShadowDom": true,
+          "containerSelector": "spl-internal-form-field",
+          "controlSelector": "input.c-spl-input",
+          "anomalies": [
+            "inside-shadow-dom"
+          ],
+          "ariaConfirmed": false
+        },
+        {
+          "fieldName": "Website",
+          "titleSource": "explicit-label-wrapper",
+          "confidence": 0.95,
+          "fieldType": "TextInput",
+          "widgetKind": "native-text",
+          "section": "",
+          "required": false,
+          "inShadowDom": true,
+          "containerSelector": "spl-internal-form-field",
+          "controlSelector": "input.c-spl-input",
+          "anomalies": [
+            "inside-shadow-dom"
+          ],
+          "ariaConfirmed": false
+        },
+        {
+          "fieldName": "Choose a file or drop it here",
+          "titleSource": "label[for]",
+          "confidence": 0.98,
+          "fieldType": "SingleFileUpload",
+          "widgetKind": "custom-file-dropzone",
+          "section": "",
+          "required": false,
+          "inShadowDom": true,
+          "containerSelector": "div.c-spl-dropzone-wrapper.c-spl-dropzone",
+          "controlSelector": "input#spl-dropzone-file-input-1",
+          "anomalies": [
+            "hidden-file-input",
+            "inside-shadow-dom"
+          ],
+          "ariaConfirmed": false
+        },
+        {
+          "fieldName": "Let the company know about your interest working there",
+          "titleSource": "explicit-label-wrapper",
+          "confidence": 0.95,
+          "fieldType": "TextInput",
+          "widgetKind": "native-textarea",
+          "section": "",
+          "required": false,
+          "inShadowDom": true,
+          "containerSelector": "spl-internal-form-field",
+          "controlSelector": "textarea.c-spl-textarea.c-spl-textarea--none.c-spl-textarea--default",
+          "anomalies": [
+            "inside-shadow-dom"
+          ],
+          "ariaConfirmed": false
+        }
+      ]
+    }
+  }
+]
