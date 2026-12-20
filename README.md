@@ -10,6 +10,8 @@ on tedious job sites such as workday, icims, etc.
 - Open source.
 - User's data isn't sent _anywhere_.
 
+Bot API for AI agents: see [BOT_API.md](BOT_API.md).
+
 ## Quickstart
 
 To get started, clone the repo, install the packages and run webpack.

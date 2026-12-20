@@ -1,0 +1,70 @@
+<main>
+  <h1>Careers</h1>
+  <form id="job-apply">
+    <h2>Contact</h2>
+    <label for="full-name">Full name *</label>
+    <input id="full-name" name="fullName" type="text" required />
+
+    <label>
+      Email address
+      <input name="email" type="email" required aria-required="true" />
+    </label>
+
+    <div>
+      <span id="phone-label">Phone</span>
+      <input name="phone" type="tel" aria-labelledby="phone-label" />
+    </div>
+
+    <label for="site">Portfolio</label>
+    <input id="site" name="website" type="url" placeholder="https://" />
+
+    <label for="years">Years of experience</label>
+    <input id="years" name="years" type="number" />
+
+    <label for="summary">Summary</label>
+    <textarea id="summary" name="summary"></textarea>
+
+    <fieldset>
+      <legend>Work authorization</legend>
+      <label><input type="radio" name="auth" value="yes" required /> Yes</label>
+      <label><input type="radio" name="auth" value="no" required /> No</label>
+    </fieldset>
+
+    <fieldset>
+      <legend>Skills</legend>
+      <label><input type="checkbox" name="skills" value="ts" /> TypeScript</label>
+      <label><input type="checkbox" name="skills" value="react" /> React</label>
+    </fieldset>
+
+    <label for="country">Country</label>
+    <select id="country" name="country" required>
+      <option value="">Select...</option>
+      <option value="us">United States</option>
+      <option value="ca">Canada</option>
+    </select>
+
+    <label for="start">Start date</label>
+    <input id="start" name="start" type="date" />
+
+    <label for="pwd">Account password</label>
+    <input id="pwd" name="password" type="password" />
+
+    <label for="resume">Resume</label>
+    <input id="resume" name="resume" type="file" />
+
+    <label>
+      <input id="agree" name="agree" type="checkbox" />
+      I agree to the terms
+    </label>
+
+    <label for="office">Office</label>
+    <input id="office" role="combobox" aria-autocomplete="list" aria-controls="office-list" />
+    <ul id="office-list" role="listbox">
+      <li role="option">New York</li>
+      <li role="option">Remote</li>
+    </ul>
+
+    <button type="submit">Submit application</button>
+    <button type="button">Continue</button>
+  </form>
+</main>

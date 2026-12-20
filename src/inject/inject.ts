@@ -10,14 +10,17 @@ const inputRegistrars: [string, InputSetup][] = [
   ['boards.greenhouse.io', greenhouse],
   ['boards.eu.greenhouse.io', greenhouse],
 ]
-const getRegisterInput = (domain: string): InputSetup => {
+const getRegisterInput = (domain: string): InputSetup | undefined => {
   return inputRegistrars.find((site) => {
     return domain.endsWith(site[0])
-  })[1]
+  })?.[1]
 }
 
 const run = async () => {
   const RegisterInputs = getRegisterInput(window.location.host)
+  if (!RegisterInputs) {
+    return
+  }
   const observer = new MutationObserver(async (_) => {
     RegisterInputs(document)
   })
