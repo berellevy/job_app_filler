@@ -1,0 +1,997 @@
+{
+  "url": "https://jobs.smartrecruiters.com/oneclick-ui/company/Experian/publication/e3c2656b-59ac-43c3-a6e3-f861f6824b3c?dcr_ci=Experian",
+  "title": "Easy apply - Integration Engineer- Implementation - Experian",
+  "shadowHosts": [
+    "spl-icon.spl-me-05.topbar-location-icon",
+    "spl-wrapper",
+    "spl-context-provider",
+    "spl-typography-title[data-testid=\"section-title\"]",
+    "spl-typography-body.spl-mt-1",
+    "spl-form-field",
+    "spl-internal-form-field",
+    "spl-typography-body",
+    "spl-dropzone[data-testid=\"apply-with-resume-container\"]",
+    "spl-divider"
+  ],
+  "visibleIframes": [
+    {
+      "src": "about:blank",
+      "id": "{\"xdOrigin\":\"https://jobs.smartrecruiters.com\",\"xdChannel\":\"cde7434a-3108-42ea-b392-a29a7e3e2e79\",\"framework\":\"@linkedin/xdoor-sdk\",\"version\":\"0.2.23\",\"debug\":false}",
+      "title": "LinkedIn Embedded Content",
+      "visible": true
+    }
+  ],
+  "methodA": {
+    "count": 0,
+    "fields": []
+  },
+  "methodB": {
+    "count": 1,
+    "fields": [
+      {
+        "fieldName": "Upload profile image",
+        "via": "aria-label",
+        "fieldType": "SingleFileUpload",
+        "control": "input.file-upload-input"
+      }
+    ]
+  },
+  "methodC": {
+    "formRootSelector": "main",
+    "widgetLibraries": [
+      "smartrecruiters-shadow-wc"
+    ],
+    "count": 28,
+    "fields": [
+      {
+        "fieldName": "Upload profile image",
+        "titleSource": "aria-label",
+        "confidence": 0.8,
+        "fieldType": "SingleFileUpload",
+        "widgetKind": "custom-file-dropzone",
+        "section": "",
+        "required": false,
+        "inShadowDom": false,
+        "containerSelector": "oc-avatar",
+        "controlSelector": "input.file-upload-input",
+        "anomalies": [
+          "hidden-file-input"
+        ]
+      },
+      {
+        "fieldName": "Choose a file or drop it here",
+        "titleSource": "label[for]",
+        "confidence": 0.98,
+        "fieldType": "SingleFileUpload",
+        "widgetKind": "custom-file-dropzone",
+        "section": "",
+        "required": false,
+        "inShadowDom": true,
+        "containerSelector": "div.c-spl-dropzone-wrapper.c-spl-dropzone",
+        "controlSelector": "input#spl-dropzone-file-input-2",
+        "anomalies": [
+          "hidden-file-input",
+          "inside-shadow-dom"
+        ]
+      },
+      {
+        "fieldName": "First name",
+        "titleSource": "explicit-label-wrapper",
+        "confidence": 0.95,
+        "fieldType": "TextInput",
+        "widgetKind": "native-text",
+        "section": "",
+        "required": true,
+        "inShadowDom": true,
+        "containerSelector": "spl-internal-form-field",
+        "controlSelector": "input.c-spl-input",
+        "anomalies": [
+          "inside-shadow-dom"
+        ]
+      },
+      {
+        "fieldName": "Last name",
+        "titleSource": "explicit-label-wrapper",
+        "confidence": 0.95,
+        "fieldType": "TextInput",
+        "widgetKind": "native-text",
+        "section": "",
+        "required": true,
+        "inShadowDom": true,
+        "containerSelector": "spl-internal-form-field",
+        "controlSelector": "input.c-spl-input",
+        "anomalies": [
+          "inside-shadow-dom"
+        ]
+      },
+      {
+        "fieldName": "Email",
+        "titleSource": "explicit-label-wrapper",
+        "confidence": 0.95,
+        "fieldType": "TextInput",
+        "widgetKind": "native-email",
+        "section": "",
+        "required": true,
+        "inShadowDom": true,
+        "containerSelector": "spl-internal-form-field",
+        "controlSelector": "input.c-spl-input",
+        "anomalies": [
+          "inside-shadow-dom"
+        ]
+      },
+      {
+        "fieldName": "Confirm your email",
+        "titleSource": "explicit-label-wrapper",
+        "confidence": 0.95,
+        "fieldType": "TextInput",
+        "widgetKind": "native-email",
+        "section": "",
+        "required": true,
+        "inShadowDom": true,
+        "containerSelector": "spl-internal-form-field",
+        "controlSelector": "input.c-spl-input",
+        "anomalies": [
+          "inside-shadow-dom"
+        ]
+      },
+      {
+        "fieldName": "City",
+        "titleSource": "explicit-label-wrapper",
+        "confidence": 0.95,
+        "fieldType": "SimpleDropdown",
+        "widgetKind": "aria-combobox",
+        "section": "",
+        "required": true,
+        "inShadowDom": true,
+        "containerSelector": "spl-internal-form-field",
+        "controlSelector": "input.c-spl-input",
+        "anomalies": [
+          "custom-dropdown-requires-click-or-type",
+          "inside-shadow-dom"
+        ]
+      },
+      {
+        "fieldName": "Country code",
+        "titleSource": "aria-label",
+        "confidence": 0.8,
+        "fieldType": "SimpleDropdown",
+        "widgetKind": "aria-combobox",
+        "section": "",
+        "required": false,
+        "inShadowDom": true,
+        "containerSelector": "spl-internal-form-field",
+        "controlSelector": "button.c-spl-select-field",
+        "anomalies": [
+          "custom-dropdown-requires-click-or-type",
+          "inside-shadow-dom"
+        ]
+      },
+      {
+        "fieldName": "Phone number",
+        "titleSource": "aria-label",
+        "confidence": 0.8,
+        "fieldType": "TextInput",
+        "widgetKind": "native-tel",
+        "section": "",
+        "required": true,
+        "inShadowDom": true,
+        "containerSelector": "spl-internal-form-field",
+        "controlSelector": "input.c-spl-input",
+        "anomalies": [
+          "inside-shadow-dom"
+        ]
+      },
+      {
+        "fieldName": "Title",
+        "titleSource": "explicit-label-wrapper",
+        "confidence": 0.95,
+        "fieldType": "SimpleDropdown",
+        "widgetKind": "aria-combobox",
+        "section": "",
+        "required": true,
+        "inShadowDom": true,
+        "containerSelector": "spl-internal-form-field",
+        "controlSelector": "input.c-spl-input",
+        "anomalies": [
+          "custom-dropdown-requires-click-or-type",
+          "inside-shadow-dom"
+        ]
+      },
+      {
+        "fieldName": "Company",
+        "titleSource": "explicit-label-wrapper",
+        "confidence": 0.95,
+        "fieldType": "SimpleDropdown",
+        "widgetKind": "aria-combobox",
+        "section": "",
+        "required": false,
+        "inShadowDom": true,
+        "containerSelector": "spl-internal-form-field",
+        "controlSelector": "input.c-spl-input",
+        "anomalies": [
+          "custom-dropdown-requires-click-or-type",
+          "inside-shadow-dom"
+        ]
+      },
+      {
+        "fieldName": "Office location",
+        "titleSource": "explicit-label-wrapper",
+        "confidence": 0.95,
+        "fieldType": "SimpleDropdown",
+        "widgetKind": "aria-combobox",
+        "section": "",
+        "required": false,
+        "inShadowDom": true,
+        "containerSelector": "spl-internal-form-field",
+        "controlSelector": "input.c-spl-input",
+        "anomalies": [
+          "custom-dropdown-requires-click-or-type",
+          "inside-shadow-dom"
+        ]
+      },
+      {
+        "fieldName": "Description",
+        "titleSource": "explicit-label-wrapper",
+        "confidence": 0.95,
+        "fieldType": "TextInput",
+        "widgetKind": "native-textarea",
+        "section": "",
+        "required": false,
+        "inShadowDom": true,
+        "containerSelector": "spl-internal-form-field",
+        "controlSelector": "textarea.c-spl-textarea.c-spl-textarea--none.c-spl-textarea--default",
+        "anomalies": [
+          "inside-shadow-dom"
+        ]
+      },
+      {
+        "fieldName": "Jan",
+        "titleSource": "structural-label-el",
+        "confidence": 0.86,
+        "fieldType": "TextInput",
+        "widgetKind": "native-text",
+        "section": "",
+        "required": true,
+        "inShadowDom": true,
+        "containerSelector": "div.c-spl-date-picker-wrapper",
+        "controlSelector": "input.c-spl-input.c-spl-date-picker-input.flatpickr-input",
+        "anomalies": [
+          "inside-shadow-dom"
+        ]
+      },
+      {
+        "fieldName": "Jan",
+        "titleSource": "structural-label-el",
+        "confidence": 0.86,
+        "fieldType": "TextInput",
+        "widgetKind": "native-text",
+        "section": "",
+        "required": true,
+        "inShadowDom": true,
+        "containerSelector": "div.c-spl-date-picker-wrapper",
+        "controlSelector": "input.c-spl-input.c-spl-date-picker-input.flatpickr-input",
+        "anomalies": [
+          "inside-shadow-dom"
+        ]
+      },
+      {
+        "fieldName": "Institution",
+        "titleSource": "explicit-label-wrapper",
+        "confidence": 0.95,
+        "fieldType": "SimpleDropdown",
+        "widgetKind": "aria-combobox",
+        "section": "",
+        "required": true,
+        "inShadowDom": true,
+        "containerSelector": "spl-internal-form-field",
+        "controlSelector": "input.c-spl-input",
+        "anomalies": [
+          "custom-dropdown-requires-click-or-type",
+          "inside-shadow-dom"
+        ]
+      },
+      {
+        "fieldName": "Major",
+        "titleSource": "explicit-label-wrapper",
+        "confidence": 0.95,
+        "fieldType": "TextInput",
+        "widgetKind": "native-text",
+        "section": "",
+        "required": false,
+        "inShadowDom": true,
+        "containerSelector": "spl-internal-form-field",
+        "controlSelector": "input.c-spl-input",
+        "anomalies": [
+          "inside-shadow-dom"
+        ]
+      },
+      {
+        "fieldName": "Degree",
+        "titleSource": "explicit-label-wrapper",
+        "confidence": 0.95,
+        "fieldType": "TextInput",
+        "widgetKind": "native-text",
+        "section": "",
+        "required": false,
+        "inShadowDom": true,
+        "containerSelector": "spl-internal-form-field",
+        "controlSelector": "input.c-spl-input",
+        "anomalies": [
+          "inside-shadow-dom"
+        ]
+      },
+      {
+        "fieldName": "School location",
+        "titleSource": "explicit-label-wrapper",
+        "confidence": 0.95,
+        "fieldType": "SimpleDropdown",
+        "widgetKind": "aria-combobox",
+        "section": "",
+        "required": false,
+        "inShadowDom": true,
+        "containerSelector": "spl-internal-form-field",
+        "controlSelector": "input.c-spl-input",
+        "anomalies": [
+          "custom-dropdown-requires-click-or-type",
+          "inside-shadow-dom"
+        ]
+      },
+      {
+        "fieldName": "Description",
+        "titleSource": "explicit-label-wrapper",
+        "confidence": 0.95,
+        "fieldType": "TextInput",
+        "widgetKind": "native-textarea",
+        "section": "",
+        "required": false,
+        "inShadowDom": true,
+        "containerSelector": "spl-internal-form-field",
+        "controlSelector": "textarea.c-spl-textarea.c-spl-textarea--none.c-spl-textarea--default",
+        "anomalies": [
+          "inside-shadow-dom"
+        ]
+      },
+      {
+        "fieldName": "Jan",
+        "titleSource": "structural-label-el",
+        "confidence": 0.86,
+        "fieldType": "TextInput",
+        "widgetKind": "native-text",
+        "section": "",
+        "required": false,
+        "inShadowDom": true,
+        "containerSelector": "div.c-spl-date-picker-wrapper",
+        "controlSelector": "input.c-spl-input.c-spl-date-picker-input.flatpickr-input",
+        "anomalies": [
+          "inside-shadow-dom"
+        ]
+      },
+      {
+        "fieldName": "Jan",
+        "titleSource": "structural-label-el",
+        "confidence": 0.86,
+        "fieldType": "TextInput",
+        "widgetKind": "native-text",
+        "section": "",
+        "required": false,
+        "inShadowDom": true,
+        "containerSelector": "div.c-spl-date-picker-wrapper",
+        "controlSelector": "input.c-spl-input.c-spl-date-picker-input.flatpickr-input",
+        "anomalies": [
+          "inside-shadow-dom"
+        ]
+      },
+      {
+        "fieldName": "LinkedIn",
+        "titleSource": "explicit-label-wrapper",
+        "confidence": 0.95,
+        "fieldType": "TextInput",
+        "widgetKind": "native-text",
+        "section": "",
+        "required": false,
+        "inShadowDom": true,
+        "containerSelector": "spl-internal-form-field",
+        "controlSelector": "input.c-spl-input",
+        "anomalies": [
+          "inside-shadow-dom"
+        ]
+      },
+      {
+        "fieldName": "Facebook",
+        "titleSource": "explicit-label-wrapper",
+        "confidence": 0.95,
+        "fieldType": "TextInput",
+        "widgetKind": "native-text",
+        "section": "",
+        "required": false,
+        "inShadowDom": true,
+        "containerSelector": "spl-internal-form-field",
+        "controlSelector": "input.c-spl-input",
+        "anomalies": [
+          "inside-shadow-dom"
+        ]
+      },
+      {
+        "fieldName": "X (fka Twitter)",
+        "titleSource": "explicit-label-wrapper",
+        "confidence": 0.95,
+        "fieldType": "TextInput",
+        "widgetKind": "native-text",
+        "section": "",
+        "required": false,
+        "inShadowDom": true,
+        "containerSelector": "spl-internal-form-field",
+        "controlSelector": "input.c-spl-input",
+        "anomalies": [
+          "inside-shadow-dom"
+        ]
+      },
+      {
+        "fieldName": "Website",
+        "titleSource": "explicit-label-wrapper",
+        "confidence": 0.95,
+        "fieldType": "TextInput",
+        "widgetKind": "native-text",
+        "section": "",
+        "required": false,
+        "inShadowDom": true,
+        "containerSelector": "spl-internal-form-field",
+        "controlSelector": "input.c-spl-input",
+        "anomalies": [
+          "inside-shadow-dom"
+        ]
+      },
+      {
+        "fieldName": "Choose a file or drop it here",
+        "titleSource": "label[for]",
+        "confidence": 0.98,
+        "fieldType": "SingleFileUpload",
+        "widgetKind": "custom-file-dropzone",
+        "section": "",
+        "required": false,
+        "inShadowDom": true,
+        "containerSelector": "div.c-spl-dropzone-wrapper.c-spl-dropzone",
+        "controlSelector": "input#spl-dropzone-file-input-1",
+        "anomalies": [
+          "hidden-file-input",
+          "inside-shadow-dom"
+        ]
+      },
+      {
+        "fieldName": "Let the company know about your interest working there",
+        "titleSource": "explicit-label-wrapper",
+        "confidence": 0.95,
+        "fieldType": "TextInput",
+        "widgetKind": "native-textarea",
+        "section": "",
+        "required": false,
+        "inShadowDom": true,
+        "containerSelector": "spl-internal-form-field",
+        "controlSelector": "textarea.c-spl-textarea.c-spl-textarea--none.c-spl-textarea--default",
+        "anomalies": [
+          "inside-shadow-dom"
+        ]
+      }
+    ]
+  },
+  "methodD": {
+    "url": "https://jobs.smartrecruiters.com/oneclick-ui/company/Experian/publication/e3c2656b-59ac-43c3-a6e3-f861f6824b3c?dcr_ci=Experian",
+    "host": "jobs.smartrecruiters.com",
+    "title": "Easy apply - Integration Engineer- Implementation - Experian",
+    "formRootSelector": "main",
+    "widgetLibraries": [
+      "smartrecruiters-shadow-wc"
+    ],
+    "usesShadowDom": true,
+    "shadowHosts": [
+      "spl-icon.spl-me-05.topbar-location-icon",
+      "spl-wrapper",
+      "spl-context-provider",
+      "spl-typography-title[data-testid=\"section-title\"]",
+      "spl-typography-body.spl-mt-1",
+      "spl-form-field",
+      "spl-internal-form-field",
+      "spl-typography-body",
+      "spl-dropzone[data-testid=\"apply-with-resume-container\"]",
+      "spl-divider"
+    ],
+    "visibleIframes": [
+      {
+        "src": "about:blank",
+        "id": "{\"xdOrigin\":\"https://jobs.smartrecruiters.com\",\"xdChannel\":\"cde7434a-3108-42ea-b392-a29a7e3e2e79\",\"framework\":\"@linkedin/xdoor-sdk\",\"version\":\"0.2.23\",\"debug\":false}",
+        "title": "LinkedIn Embedded Content",
+        "visible": true
+      }
+    ],
+    "containerPatterns": [
+      {
+        "selector": "spl-internal-form-field",
+        "count": 21
+      },
+      {
+        "selector": "div.c-spl-date-picker-wrapper",
+        "count": 4
+      },
+      {
+        "selector": "div.c-spl-dropzone-wrapper.c-spl-dropzone",
+        "count": 2
+      },
+      {
+        "selector": "oc-avatar",
+        "count": 1
+      }
+    ],
+    "summary": {
+      "totalFields": 28,
+      "highConfidenceTitles": 25,
+      "customWidgetCount": 10,
+      "missingTitles": 0,
+      "inShadowCount": 27,
+      "recommendedAdapterMode": "thin-custom-adapter"
+    },
+    "anomalies": [
+      "shadow-dom-hosts:1939",
+      "fields-in-shadow-dom:27",
+      "visible-iframes:1"
+    ],
+    "fields": [
+      {
+        "fieldName": "Upload profile image",
+        "titleSource": "aria-label",
+        "confidence": 0.84,
+        "fieldType": "SingleFileUpload",
+        "widgetKind": "custom-file-dropzone",
+        "section": "",
+        "required": false,
+        "inShadowDom": false,
+        "containerSelector": "oc-avatar",
+        "controlSelector": "input.file-upload-input",
+        "anomalies": [
+          "hidden-file-input"
+        ],
+        "ariaConfirmed": true
+      },
+      {
+        "fieldName": "Choose a file or drop it here",
+        "titleSource": "label[for]",
+        "confidence": 0.98,
+        "fieldType": "SingleFileUpload",
+        "widgetKind": "custom-file-dropzone",
+        "section": "",
+        "required": false,
+        "inShadowDom": true,
+        "containerSelector": "div.c-spl-dropzone-wrapper.c-spl-dropzone",
+        "controlSelector": "input#spl-dropzone-file-input-2",
+        "anomalies": [
+          "hidden-file-input",
+          "inside-shadow-dom"
+        ],
+        "ariaConfirmed": false
+      },
+      {
+        "fieldName": "First name",
+        "titleSource": "explicit-label-wrapper",
+        "confidence": 0.95,
+        "fieldType": "TextInput",
+        "widgetKind": "native-text",
+        "section": "",
+        "required": true,
+        "inShadowDom": true,
+        "containerSelector": "spl-internal-form-field",
+        "controlSelector": "input.c-spl-input",
+        "anomalies": [
+          "inside-shadow-dom"
+        ],
+        "ariaConfirmed": false
+      },
+      {
+        "fieldName": "Last name",
+        "titleSource": "explicit-label-wrapper",
+        "confidence": 0.95,
+        "fieldType": "TextInput",
+        "widgetKind": "native-text",
+        "section": "",
+        "required": true,
+        "inShadowDom": true,
+        "containerSelector": "spl-internal-form-field",
+        "controlSelector": "input.c-spl-input",
+        "anomalies": [
+          "inside-shadow-dom"
+        ],
+        "ariaConfirmed": false
+      },
+      {
+        "fieldName": "Email",
+        "titleSource": "explicit-label-wrapper",
+        "confidence": 0.95,
+        "fieldType": "TextInput",
+        "widgetKind": "native-email",
+        "section": "",
+        "required": true,
+        "inShadowDom": true,
+        "containerSelector": "spl-internal-form-field",
+        "controlSelector": "input.c-spl-input",
+        "anomalies": [
+          "inside-shadow-dom"
+        ],
+        "ariaConfirmed": false
+      },
+      {
+        "fieldName": "Confirm your email",
+        "titleSource": "explicit-label-wrapper",
+        "confidence": 0.95,
+        "fieldType": "TextInput",
+        "widgetKind": "native-email",
+        "section": "",
+        "required": true,
+        "inShadowDom": true,
+        "containerSelector": "spl-internal-form-field",
+        "controlSelector": "input.c-spl-input",
+        "anomalies": [
+          "inside-shadow-dom"
+        ],
+        "ariaConfirmed": false
+      },
+      {
+        "fieldName": "City",
+        "titleSource": "explicit-label-wrapper",
+        "confidence": 0.95,
+        "fieldType": "SimpleDropdown",
+        "widgetKind": "aria-combobox",
+        "section": "",
+        "required": true,
+        "inShadowDom": true,
+        "containerSelector": "spl-internal-form-field",
+        "controlSelector": "input.c-spl-input",
+        "anomalies": [
+          "custom-dropdown-requires-click-or-type",
+          "inside-shadow-dom"
+        ],
+        "ariaConfirmed": false
+      },
+      {
+        "fieldName": "Country code",
+        "titleSource": "aria-label",
+        "confidence": 0.8,
+        "fieldType": "SimpleDropdown",
+        "widgetKind": "aria-combobox",
+        "section": "",
+        "required": false,
+        "inShadowDom": true,
+        "containerSelector": "spl-internal-form-field",
+        "controlSelector": "button.c-spl-select-field",
+        "anomalies": [
+          "custom-dropdown-requires-click-or-type",
+          "inside-shadow-dom"
+        ],
+        "ariaConfirmed": false
+      },
+      {
+        "fieldName": "Phone number",
+        "titleSource": "aria-label",
+        "confidence": 0.8,
+        "fieldType": "TextInput",
+        "widgetKind": "native-tel",
+        "section": "",
+        "required": true,
+        "inShadowDom": true,
+        "containerSelector": "spl-internal-form-field",
+        "controlSelector": "input.c-spl-input",
+        "anomalies": [
+          "inside-shadow-dom"
+        ],
+        "ariaConfirmed": false
+      },
+      {
+        "fieldName": "Title",
+        "titleSource": "explicit-label-wrapper",
+        "confidence": 0.95,
+        "fieldType": "SimpleDropdown",
+        "widgetKind": "aria-combobox",
+        "section": "",
+        "required": true,
+        "inShadowDom": true,
+        "containerSelector": "spl-internal-form-field",
+        "controlSelector": "input.c-spl-input",
+        "anomalies": [
+          "custom-dropdown-requires-click-or-type",
+          "inside-shadow-dom"
+        ],
+        "ariaConfirmed": false
+      },
+      {
+        "fieldName": "Company",
+        "titleSource": "explicit-label-wrapper",
+        "confidence": 0.95,
+        "fieldType": "SimpleDropdown",
+        "widgetKind": "aria-combobox",
+        "section": "",
+        "required": false,
+        "inShadowDom": true,
+        "containerSelector": "spl-internal-form-field",
+        "controlSelector": "input.c-spl-input",
+        "anomalies": [
+          "custom-dropdown-requires-click-or-type",
+          "inside-shadow-dom"
+        ],
+        "ariaConfirmed": false
+      },
+      {
+        "fieldName": "Office location",
+        "titleSource": "explicit-label-wrapper",
+        "confidence": 0.95,
+        "fieldType": "SimpleDropdown",
+        "widgetKind": "aria-combobox",
+        "section": "",
+        "required": false,
+        "inShadowDom": true,
+        "containerSelector": "spl-internal-form-field",
+        "controlSelector": "input.c-spl-input",
+        "anomalies": [
+          "custom-dropdown-requires-click-or-type",
+          "inside-shadow-dom"
+        ],
+        "ariaConfirmed": false
+      },
+      {
+        "fieldName": "Description",
+        "titleSource": "explicit-label-wrapper",
+        "confidence": 0.95,
+        "fieldType": "TextInput",
+        "widgetKind": "native-textarea",
+        "section": "",
+        "required": false,
+        "inShadowDom": true,
+        "containerSelector": "spl-internal-form-field",
+        "controlSelector": "textarea.c-spl-textarea.c-spl-textarea--none.c-spl-textarea--default",
+        "anomalies": [
+          "inside-shadow-dom"
+        ],
+        "ariaConfirmed": false
+      },
+      {
+        "fieldName": "Jan",
+        "titleSource": "structural-label-el",
+        "confidence": 0.86,
+        "fieldType": "TextInput",
+        "widgetKind": "native-text",
+        "section": "",
+        "required": true,
+        "inShadowDom": true,
+        "containerSelector": "div.c-spl-date-picker-wrapper",
+        "controlSelector": "input.c-spl-input.c-spl-date-picker-input.flatpickr-input",
+        "anomalies": [
+          "inside-shadow-dom"
+        ],
+        "ariaConfirmed": false
+      },
+      {
+        "fieldName": "Jan",
+        "titleSource": "structural-label-el",
+        "confidence": 0.86,
+        "fieldType": "TextInput",
+        "widgetKind": "native-text",
+        "section": "",
+        "required": true,
+        "inShadowDom": true,
+        "containerSelector": "div.c-spl-date-picker-wrapper",
+        "controlSelector": "input.c-spl-input.c-spl-date-picker-input.flatpickr-input",
+        "anomalies": [
+          "inside-shadow-dom"
+        ],
+        "ariaConfirmed": false
+      },
+      {
+        "fieldName": "Institution",
+        "titleSource": "explicit-label-wrapper",
+        "confidence": 0.95,
+        "fieldType": "SimpleDropdown",
+        "widgetKind": "aria-combobox",
+        "section": "",
+        "required": true,
+        "inShadowDom": true,
+        "containerSelector": "spl-internal-form-field",
+        "controlSelector": "input.c-spl-input",
+        "anomalies": [
+          "custom-dropdown-requires-click-or-type",
+          "inside-shadow-dom"
+        ],
+        "ariaConfirmed": false
+      },
+      {
+        "fieldName": "Major",
+        "titleSource": "explicit-label-wrapper",
+        "confidence": 0.95,
+        "fieldType": "TextInput",
+        "widgetKind": "native-text",
+        "section": "",
+        "required": false,
+        "inShadowDom": true,
+        "containerSelector": "spl-internal-form-field",
+        "controlSelector": "input.c-spl-input",
+        "anomalies": [
+          "inside-shadow-dom"
+        ],
+        "ariaConfirmed": false
+      },
+      {
+        "fieldName": "Degree",
+        "titleSource": "explicit-label-wrapper",
+        "confidence": 0.95,
+        "fieldType": "TextInput",
+        "widgetKind": "native-text",
+        "section": "",
+        "required": false,
+        "inShadowDom": true,
+        "containerSelector": "spl-internal-form-field",
+        "controlSelector": "input.c-spl-input",
+        "anomalies": [
+          "inside-shadow-dom"
+        ],
+        "ariaConfirmed": false
+      },
+      {
+        "fieldName": "School location",
+        "titleSource": "explicit-label-wrapper",
+        "confidence": 0.95,
+        "fieldType": "SimpleDropdown",
+        "widgetKind": "aria-combobox",
+        "section": "",
+        "required": false,
+        "inShadowDom": true,
+        "containerSelector": "spl-internal-form-field",
+        "controlSelector": "input.c-spl-input",
+        "anomalies": [
+          "custom-dropdown-requires-click-or-type",
+          "inside-shadow-dom"
+        ],
+        "ariaConfirmed": false
+      },
+      {
+        "fieldName": "Description",
+        "titleSource": "explicit-label-wrapper",
+        "confidence": 0.95,
+        "fieldType": "TextInput",
+        "widgetKind": "native-textarea",
+        "section": "",
+        "required": false,
+        "inShadowDom": true,
+        "containerSelector": "spl-internal-form-field",
+        "controlSelector": "textarea.c-spl-textarea.c-spl-textarea--none.c-spl-textarea--default",
+        "anomalies": [
+          "inside-shadow-dom"
+        ],
+        "ariaConfirmed": false
+      },
+      {
+        "fieldName": "Jan",
+        "titleSource": "structural-label-el",
+        "confidence": 0.86,
+        "fieldType": "TextInput",
+        "widgetKind": "native-text",
+        "section": "",
+        "required": false,
+        "inShadowDom": true,
+        "containerSelector": "div.c-spl-date-picker-wrapper",
+        "controlSelector": "input.c-spl-input.c-spl-date-picker-input.flatpickr-input",
+        "anomalies": [
+          "inside-shadow-dom"
+        ],
+        "ariaConfirmed": false
+      },
+      {
+        "fieldName": "Jan",
+        "titleSource": "structural-label-el",
+        "confidence": 0.86,
+        "fieldType": "TextInput",
+        "widgetKind": "native-text",
+        "section": "",
+        "required": false,
+        "inShadowDom": true,
+        "containerSelector": "div.c-spl-date-picker-wrapper",
+        "controlSelector": "input.c-spl-input.c-spl-date-picker-input.flatpickr-input",
+        "anomalies": [
+          "inside-shadow-dom"
+        ],
+        "ariaConfirmed": false
+      },
+      {
+        "fieldName": "LinkedIn",
+        "titleSource": "explicit-label-wrapper",
+        "confidence": 0.95,
+        "fieldType": "TextInput",
+        "widgetKind": "native-text",
+        "section": "",
+        "required": false,
+        "inShadowDom": true,
+        "containerSelector": "spl-internal-form-field",
+        "controlSelector": "input.c-spl-input",
+        "anomalies": [
+          "inside-shadow-dom"
+        ],
+        "ariaConfirmed": false
+      },
+      {
+        "fieldName": "Facebook",
+        "titleSource": "explicit-label-wrapper",
+        "confidence": 0.95,
+        "fieldType": "TextInput",
+        "widgetKind": "native-text",
+        "section": "",
+        "required": false,
+        "inShadowDom": true,
+        "containerSelector": "spl-internal-form-field",
+        "controlSelector": "input.c-spl-input",
+        "anomalies": [
+          "inside-shadow-dom"
+        ],
+        "ariaConfirmed": false
+      },
+      {
+        "fieldName": "X (fka Twitter)",
+        "titleSource": "explicit-label-wrapper",
+        "confidence": 0.95,
+        "fieldType": "TextInput",
+        "widgetKind": "native-text",
+        "section": "",
+        "required": false,
+        "inShadowDom": true,
+        "containerSelector": "spl-internal-form-field",
+        "controlSelector": "input.c-spl-input",
+        "anomalies": [
+          "inside-shadow-dom"
+        ],
+        "ariaConfirmed": false
+      },
+      {
+        "fieldName": "Website",
+        "titleSource": "explicit-label-wrapper",
+        "confidence": 0.95,
+        "fieldType": "TextInput",
+        "widgetKind": "native-text",
+        "section": "",
+        "required": false,
+        "inShadowDom": true,
+        "containerSelector": "spl-internal-form-field",
+        "controlSelector": "input.c-spl-input",
+        "anomalies": [
+          "inside-shadow-dom"
+        ],
+        "ariaConfirmed": false
+      },
+      {
+        "fieldName": "Choose a file or drop it here",
+        "titleSource": "label[for]",
+        "confidence": 0.98,
+        "fieldType": "SingleFileUpload",
+        "widgetKind": "custom-file-dropzone",
+        "section": "",
+        "required": false,
+        "inShadowDom": true,
+        "containerSelector": "div.c-spl-dropzone-wrapper.c-spl-dropzone",
+        "controlSelector": "input#spl-dropzone-file-input-1",
+        "anomalies": [
+          "hidden-file-input",
+          "inside-shadow-dom"
+        ],
+        "ariaConfirmed": false
+      },
+      {
+        "fieldName": "Let the company know about your interest working there",
+        "titleSource": "explicit-label-wrapper",
+        "confidence": 0.95,
+        "fieldType": "TextInput",
+        "widgetKind": "native-textarea",
+        "section": "",
+        "required": false,
+        "inShadowDom": true,
+        "containerSelector": "spl-internal-form-field",
+        "controlSelector": "textarea.c-spl-textarea.c-spl-textarea--none.c-spl-textarea--default",
+        "anomalies": [
+          "inside-shadow-dom"
+        ],
+        "ariaConfirmed": false
+      }
+    ]
+  }
+}

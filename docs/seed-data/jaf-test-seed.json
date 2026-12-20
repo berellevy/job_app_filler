@@ -1,0 +1,1865 @@
+{
+  "answers1010": {
+    "store": [
+      [
+        0,
+        {
+          "id": 0,
+          "section": "",
+          "fieldType": "TextInput",
+          "fieldName": "First Name",
+          "answer": "Berel"
+        }
+      ],
+      [
+        1,
+        {
+          "id": 1,
+          "section": "",
+          "fieldType": "TextInput",
+          "fieldName": "First name",
+          "answer": "Berel"
+        }
+      ],
+      [
+        2,
+        {
+          "id": 2,
+          "section": "",
+          "fieldType": "TextInput",
+          "fieldName": "Last Name",
+          "answer": "Test"
+        }
+      ],
+      [
+        3,
+        {
+          "id": 3,
+          "section": "",
+          "fieldType": "TextInput",
+          "fieldName": "Last name",
+          "answer": "Test"
+        }
+      ],
+      [
+        4,
+        {
+          "id": 4,
+          "section": "",
+          "fieldType": "TextInput",
+          "fieldName": "Preferred First Name",
+          "answer": "Berel"
+        }
+      ],
+      [
+        5,
+        {
+          "id": 5,
+          "section": "",
+          "fieldType": "TextInput",
+          "fieldName": "Full name",
+          "answer": "Berel Test"
+        }
+      ],
+      [
+        6,
+        {
+          "id": 6,
+          "section": "",
+          "fieldType": "TextInput",
+          "fieldName": "Name",
+          "answer": "Berel Test"
+        }
+      ],
+      [
+        7,
+        {
+          "id": 7,
+          "section": "",
+          "fieldType": "TextInput",
+          "fieldName": "Email",
+          "answer": "berel.test@example.com"
+        }
+      ],
+      [
+        8,
+        {
+          "id": 8,
+          "section": "",
+          "fieldType": "TextInput",
+          "fieldName": "Confirm your email",
+          "answer": "berel.test@example.com"
+        }
+      ],
+      [
+        9,
+        {
+          "id": 9,
+          "section": "",
+          "fieldType": "TextInput",
+          "fieldName": "Email Address",
+          "answer": "berel.test@example.com",
+          "page": "Create Account"
+        }
+      ],
+      [
+        10,
+        {
+          "id": 10,
+          "section": "",
+          "fieldType": "TextInput",
+          "fieldName": "Phone",
+          "answer": "(555) 010-2026"
+        }
+      ],
+      [
+        11,
+        {
+          "id": 11,
+          "section": "",
+          "fieldType": "TextInput",
+          "fieldName": "Phone number",
+          "answer": "(555) 010-2026"
+        }
+      ],
+      [
+        12,
+        {
+          "id": 12,
+          "section": "Phone",
+          "fieldType": "TextInput",
+          "fieldName": "Phone Number",
+          "answer": "(555) 010-2026",
+          "page": "My Information"
+        }
+      ],
+      [
+        13,
+        {
+          "id": 13,
+          "section": "",
+          "fieldType": "SimpleDropdown",
+          "fieldName": "Country",
+          "answer": [
+            "United States of America",
+            "United States"
+          ]
+        }
+      ],
+      [
+        14,
+        {
+          "id": 14,
+          "section": "Phone",
+          "fieldType": "SimpleDropdown",
+          "fieldName": "Country Phone Code",
+          "answer": [
+            "United States of America (+1)"
+          ],
+          "page": "My Information"
+        }
+      ],
+      [
+        15,
+        {
+          "id": 15,
+          "section": "",
+          "fieldType": "SimpleDropdown",
+          "fieldName": "Country code",
+          "answer": [
+            "+1",
+            "United States (+1)"
+          ]
+        }
+      ],
+      [
+        16,
+        {
+          "id": 16,
+          "section": "Phone",
+          "fieldType": "SimpleDropdown",
+          "fieldName": "Phone Device Type",
+          "answer": [
+            "Mobile"
+          ],
+          "page": "My Information"
+        }
+      ],
+      [
+        17,
+        {
+          "id": 17,
+          "section": "",
+          "fieldType": "SimpleDropdown",
+          "fieldName": "Pronouns",
+          "answer": [
+            "He/him"
+          ]
+        }
+      ],
+      [
+        18,
+        {
+          "id": 18,
+          "section": "",
+          "fieldType": "TextInput",
+          "fieldName": "Location",
+          "answer": "New York, NY"
+        }
+      ],
+      [
+        19,
+        {
+          "id": 19,
+          "section": "",
+          "fieldType": "TextInput",
+          "fieldName": "Location (City)",
+          "answer": "New York, NY"
+        }
+      ],
+      [
+        20,
+        {
+          "id": 20,
+          "section": "",
+          "fieldType": "TextInput",
+          "fieldName": "Current location",
+          "answer": "New York, NY"
+        }
+      ],
+      [
+        21,
+        {
+          "id": 21,
+          "section": "",
+          "fieldType": "SimpleDropdown",
+          "fieldName": "City",
+          "answer": [
+            "New York",
+            "New York, NY"
+          ]
+        }
+      ],
+      [
+        22,
+        {
+          "id": 22,
+          "section": "Address",
+          "fieldType": "TextInput",
+          "fieldName": "City",
+          "answer": "New York",
+          "page": "My Information"
+        }
+      ],
+      [
+        23,
+        {
+          "id": 23,
+          "section": "",
+          "fieldType": "TextInput",
+          "fieldName": "Address",
+          "answer": "123 Test Street"
+        }
+      ],
+      [
+        24,
+        {
+          "id": 24,
+          "section": "Address",
+          "fieldType": "TextInput",
+          "fieldName": "Address Line 1",
+          "answer": "123 Test Street",
+          "page": "My Information"
+        }
+      ],
+      [
+        25,
+        {
+          "id": 25,
+          "section": "Address",
+          "fieldType": "TextInput",
+          "fieldName": "Postal Code",
+          "answer": "10001",
+          "page": "My Information"
+        }
+      ],
+      [
+        26,
+        {
+          "id": 26,
+          "section": "Address",
+          "fieldType": "SimpleDropdown",
+          "fieldName": "State",
+          "answer": [
+            "New York",
+            "NY"
+          ],
+          "page": "My Information"
+        }
+      ],
+      [
+        27,
+        {
+          "id": 27,
+          "section": "",
+          "fieldType": "TextInput",
+          "fieldName": "Province",
+          "answer": "New York"
+        }
+      ],
+      [
+        28,
+        {
+          "id": 28,
+          "section": "",
+          "fieldType": "SimpleDropdown",
+          "fieldName": "Please select your current state of residence. Select “Not in the US” if you reside outside the United States. This information helps us understand our talent pool and ensures we provide accurate resources throughout the hiring process.",
+          "answer": [
+            "New York"
+          ]
+        }
+      ],
+      [
+        29,
+        {
+          "id": 29,
+          "section": "",
+          "fieldType": "TextInput",
+          "fieldName": "LinkedIn Profile",
+          "answer": "https://linkedin.com/in/berel-test"
+        }
+      ],
+      [
+        30,
+        {
+          "id": 30,
+          "section": "",
+          "fieldType": "TextInput",
+          "fieldName": "LinkedIn URL",
+          "answer": "https://linkedin.com/in/berel-test"
+        }
+      ],
+      [
+        31,
+        {
+          "id": 31,
+          "section": "",
+          "fieldType": "TextInput",
+          "fieldName": "LinkedIn",
+          "answer": "https://linkedin.com/in/berel-test"
+        }
+      ],
+      [
+        32,
+        {
+          "id": 32,
+          "section": "",
+          "fieldType": "TextInput",
+          "fieldName": "LinkedIn Link",
+          "answer": "https://linkedin.com/in/berel-test"
+        }
+      ],
+      [
+        33,
+        {
+          "id": 33,
+          "section": "",
+          "fieldType": "TextInput",
+          "fieldName": "GitHub URL",
+          "answer": "https://github.com/berel-test"
+        }
+      ],
+      [
+        34,
+        {
+          "id": 34,
+          "section": "",
+          "fieldType": "TextInput",
+          "fieldName": "Website",
+          "answer": "https://berel-test.example.com"
+        }
+      ],
+      [
+        35,
+        {
+          "id": 35,
+          "section": "",
+          "fieldType": "TextInput",
+          "fieldName": "Portfolio URL",
+          "answer": "https://berel-test.example.com"
+        }
+      ],
+      [
+        36,
+        {
+          "id": 36,
+          "section": "",
+          "fieldType": "TextInput",
+          "fieldName": "Website, Blog or Portfolio",
+          "answer": "https://berel-test.example.com"
+        }
+      ],
+      [
+        37,
+        {
+          "id": 37,
+          "section": "",
+          "fieldType": "TextInput",
+          "fieldName": "Website link",
+          "answer": "https://berel-test.example.com"
+        }
+      ],
+      [
+        38,
+        {
+          "id": 38,
+          "section": "",
+          "fieldType": "SimpleDropdown",
+          "fieldName": "How would you like to share your portfolio?",
+          "answer": [
+            "Portfolio URL",
+            "Link"
+          ]
+        }
+      ],
+      [
+        39,
+        {
+          "id": 39,
+          "section": "",
+          "fieldType": "SingleFileUpload",
+          "fieldName": "Resume/CV",
+          "answer": {
+            "name": "Berel_Test_Resume.pdf",
+            "size": 943,
+            "type": "application/pdf",
+            "body": "data:application/pdf;base64,JVBERi0xLjQKMSAwIG9iago8PCAvVHlwZSAvQ2F0YWxvZyAvUGFnZXMgMiAwIFIgPj4KZW5kb2JqCjIgMCBvYmoKPDwgL1R5cGUgL1BhZ2VzIC9LaWRzIFszIDAgUl0gL0NvdW50IDEgPj4KZW5kb2JqCjMgMCBvYmoKPDwgL1R5cGUgL1BhZ2UgL1BhcmVudCAyIDAgUiAvTWVkaWFCb3ggWzAgMCA2MTIgNzkyXSAvQ29udGVudHMgNCAwIFIgL1Jlc291cmNlcyA8PCAvRm9udCA8PCAvRjEgNSAwIFIgPj4gPj4gPj4KZW5kb2JqCjQgMCBvYmoKPDwgL0xlbmd0aCAzOTggPj4Kc3RyZWFtCkJUIC9GMSAxMiBUZiA1MCA3NDAgVGQgMTYgVEwKKEJlcmVsIFRlc3QgLSBTb2x1dGlvbnMgRW5naW5lZXIgXChURVNUIFJFU1VNRVwpKSAnCihFbWFpbDogYmVyZWwudGVzdEBleGFtcGxlLmNvbSB8IFBob25lOiBcKDU1NVwpIDAxMC0yMDI2KSAnCihOZXcgWW9yaywgTlkgfCBsaW5rZWRpbi5jb20vaW4vYmVyZWwtdGVzdCkgJwooKSAnCihFeHBlcmllbmNlKSAnCihTb2x1dGlvbnMgRW5naW5lZXIgLSBFeGFtcGxlU2hpcCBcKEphbiAyMDI1IC0gUHJlc2VudFwpKSAnCihTb2Z0d2FyZSBFbmdpbmVlciAtIEV4YW1wbGUgTG9naXN0aWNzIENvIFwoSnVsIDIwMjEgLSBTZXAgMjAyNFwpKSAnCigpICcKKFRoaXMgaXMgc3ludGhldGljIHRlc3QgZGF0YSBmb3IgSm9iIEFwcCBGaWxsZXIgUUEuKSAnCkVUCmVuZHN0cmVhbQplbmRvYmoKNSAwIG9iago8PCAvVHlwZSAvRm9udCAvU3VidHlwZSAvVHlwZTEgL0Jhc2VGb250IC9IZWx2ZXRpY2EgPj4KZW5kb2JqCnhyZWYKMCA2CjAwMDAwMDAwMDAgNjU1MzUgZiAKMDAwMDAwMDAwOSAwMDAwMCBuIAowMDAwMDAwMDU4IDAwMDAwIG4gCjAwMDAwMDAxMTUgMDAwMDAgbiAKMDAwMDAwMDI0MSAwMDAwMCBuIAowMDAwMDAwNjkwIDAwMDAwIG4gCnRyYWlsZXIKPDwgL1NpemUgNiAvUm9vdCAxIDAgUiA+PgpzdGFydHhyZWYKNzYwCiUlRU9GCg==",
+            "lastModified": 1797777600000
+          }
+        }
+      ],
+      [
+        40,
+        {
+          "id": 40,
+          "section": "",
+          "fieldType": "SingleFileUpload",
+          "fieldName": "Resume",
+          "answer": {
+            "name": "Berel_Test_Resume.pdf",
+            "size": 943,
+            "type": "application/pdf",
+            "body": "data:application/pdf;base64,JVBERi0xLjQKMSAwIG9iago8PCAvVHlwZSAvQ2F0YWxvZyAvUGFnZXMgMiAwIFIgPj4KZW5kb2JqCjIgMCBvYmoKPDwgL1R5cGUgL1BhZ2VzIC9LaWRzIFszIDAgUl0gL0NvdW50IDEgPj4KZW5kb2JqCjMgMCBvYmoKPDwgL1R5cGUgL1BhZ2UgL1BhcmVudCAyIDAgUiAvTWVkaWFCb3ggWzAgMCA2MTIgNzkyXSAvQ29udGVudHMgNCAwIFIgL1Jlc291cmNlcyA8PCAvRm9udCA8PCAvRjEgNSAwIFIgPj4gPj4gPj4KZW5kb2JqCjQgMCBvYmoKPDwgL0xlbmd0aCAzOTggPj4Kc3RyZWFtCkJUIC9GMSAxMiBUZiA1MCA3NDAgVGQgMTYgVEwKKEJlcmVsIFRlc3QgLSBTb2x1dGlvbnMgRW5naW5lZXIgXChURVNUIFJFU1VNRVwpKSAnCihFbWFpbDogYmVyZWwudGVzdEBleGFtcGxlLmNvbSB8IFBob25lOiBcKDU1NVwpIDAxMC0yMDI2KSAnCihOZXcgWW9yaywgTlkgfCBsaW5rZWRpbi5jb20vaW4vYmVyZWwtdGVzdCkgJwooKSAnCihFeHBlcmllbmNlKSAnCihTb2x1dGlvbnMgRW5naW5lZXIgLSBFeGFtcGxlU2hpcCBcKEphbiAyMDI1IC0gUHJlc2VudFwpKSAnCihTb2Z0d2FyZSBFbmdpbmVlciAtIEV4YW1wbGUgTG9naXN0aWNzIENvIFwoSnVsIDIwMjEgLSBTZXAgMjAyNFwpKSAnCigpICcKKFRoaXMgaXMgc3ludGhldGljIHRlc3QgZGF0YSBmb3IgSm9iIEFwcCBGaWxsZXIgUUEuKSAnCkVUCmVuZHN0cmVhbQplbmRvYmoKNSAwIG9iago8PCAvVHlwZSAvRm9udCAvU3VidHlwZSAvVHlwZTEgL0Jhc2VGb250IC9IZWx2ZXRpY2EgPj4KZW5kb2JqCnhyZWYKMCA2CjAwMDAwMDAwMDAgNjU1MzUgZiAKMDAwMDAwMDAwOSAwMDAwMCBuIAowMDAwMDAwMDU4IDAwMDAwIG4gCjAwMDAwMDAxMTUgMDAwMDAgbiAKMDAwMDAwMDI0MSAwMDAwMCBuIAowMDAwMDAwNjkwIDAwMDAwIG4gCnRyYWlsZXIKPDwgL1NpemUgNiAvUm9vdCAxIDAgUiA+PgpzdGFydHhyZWYKNzYwCiUlRU9GCg==",
+            "lastModified": 1797777600000
+          }
+        }
+      ],
+      [
+        41,
+        {
+          "id": 41,
+          "section": "",
+          "fieldType": "SingleFileUpload",
+          "fieldName": "Cover Letter",
+          "answer": {
+            "name": "Berel_Test_Cover_Letter.pdf",
+            "size": 731,
+            "type": "application/pdf",
+            "body": "data:application/pdf;base64,JVBERi0xLjQKMSAwIG9iago8PCAvVHlwZSAvQ2F0YWxvZyAvUGFnZXMgMiAwIFIgPj4KZW5kb2JqCjIgMCBvYmoKPDwgL1R5cGUgL1BhZ2VzIC9LaWRzIFszIDAgUl0gL0NvdW50IDEgPj4KZW5kb2JqCjMgMCBvYmoKPDwgL1R5cGUgL1BhZ2UgL1BhcmVudCAyIDAgUiAvTWVkaWFCb3ggWzAgMCA2MTIgNzkyXSAvQ29udGVudHMgNCAwIFIgL1Jlc291cmNlcyA8PCAvRm9udCA8PCAvRjEgNSAwIFIgPj4gPj4gPj4KZW5kb2JqCjQgMCBvYmoKPDwgL0xlbmd0aCAxODYgPj4Kc3RyZWFtCkJUIC9GMSAxMiBUZiA1MCA3NDAgVGQgMTYgVEwKKENvdmVyIExldHRlciAtIEJlcmVsIFRlc3QgXChURVNUIERBVEFcKSkgJwooRGVhciBIaXJpbmcgVGVhbSwpICcKKEkgYW0gZXhjaXRlZCB0byBhcHBseSBmb3IgdGhlIFNvbHV0aW9ucyBFbmdpbmVlciByb2xlLikgJwooVGhhbmsgeW91LCkgJwooQmVyZWwgVGVzdCkgJwpFVAplbmRzdHJlYW0KZW5kb2JqCjUgMCBvYmoKPDwgL1R5cGUgL0ZvbnQgL1N1YnR5cGUgL1R5cGUxIC9CYXNlRm9udCAvSGVsdmV0aWNhID4+CmVuZG9iagp4cmVmCjAgNgowMDAwMDAwMDAwIDY1NTM1IGYgCjAwMDAwMDAwMDkgMDAwMDAgbiAKMDAwMDAwMDA1OCAwMDAwMCBuIAowMDAwMDAwMTE1IDAwMDAwIG4gCjAwMDAwMDAyNDEgMDAwMDAgbiAKMDAwMDAwMDQ3OCAwMDAwMCBuIAp0cmFpbGVyCjw8IC9TaXplIDYgL1Jvb3QgMSAwIFIgPj4Kc3RhcnR4cmVmCjU0OAolJUVPRgo=",
+            "lastModified": 1797777600000
+          }
+        }
+      ],
+      [
+        42,
+        {
+          "id": 42,
+          "section": "",
+          "fieldType": "MultiFileUpload",
+          "fieldName": "file-upload-drop-zone",
+          "answer": [
+            {
+              "name": "Berel_Test_Resume.pdf",
+              "size": 943,
+              "type": "application/pdf",
+              "body": "data:application/pdf;base64,JVBERi0xLjQKMSAwIG9iago8PCAvVHlwZSAvQ2F0YWxvZyAvUGFnZXMgMiAwIFIgPj4KZW5kb2JqCjIgMCBvYmoKPDwgL1R5cGUgL1BhZ2VzIC9LaWRzIFszIDAgUl0gL0NvdW50IDEgPj4KZW5kb2JqCjMgMCBvYmoKPDwgL1R5cGUgL1BhZ2UgL1BhcmVudCAyIDAgUiAvTWVkaWFCb3ggWzAgMCA2MTIgNzkyXSAvQ29udGVudHMgNCAwIFIgL1Jlc291cmNlcyA8PCAvRm9udCA8PCAvRjEgNSAwIFIgPj4gPj4gPj4KZW5kb2JqCjQgMCBvYmoKPDwgL0xlbmd0aCAzOTggPj4Kc3RyZWFtCkJUIC9GMSAxMiBUZiA1MCA3NDAgVGQgMTYgVEwKKEJlcmVsIFRlc3QgLSBTb2x1dGlvbnMgRW5naW5lZXIgXChURVNUIFJFU1VNRVwpKSAnCihFbWFpbDogYmVyZWwudGVzdEBleGFtcGxlLmNvbSB8IFBob25lOiBcKDU1NVwpIDAxMC0yMDI2KSAnCihOZXcgWW9yaywgTlkgfCBsaW5rZWRpbi5jb20vaW4vYmVyZWwtdGVzdCkgJwooKSAnCihFeHBlcmllbmNlKSAnCihTb2x1dGlvbnMgRW5naW5lZXIgLSBFeGFtcGxlU2hpcCBcKEphbiAyMDI1IC0gUHJlc2VudFwpKSAnCihTb2Z0d2FyZSBFbmdpbmVlciAtIEV4YW1wbGUgTG9naXN0aWNzIENvIFwoSnVsIDIwMjEgLSBTZXAgMjAyNFwpKSAnCigpICcKKFRoaXMgaXMgc3ludGhldGljIHRlc3QgZGF0YSBmb3IgSm9iIEFwcCBGaWxsZXIgUUEuKSAnCkVUCmVuZHN0cmVhbQplbmRvYmoKNSAwIG9iago8PCAvVHlwZSAvRm9udCAvU3VidHlwZSAvVHlwZTEgL0Jhc2VGb250IC9IZWx2ZXRpY2EgPj4KZW5kb2JqCnhyZWYKMCA2CjAwMDAwMDAwMDAgNjU1MzUgZiAKMDAwMDAwMDAwOSAwMDAwMCBuIAowMDAwMDAwMDU4IDAwMDAwIG4gCjAwMDAwMDAxMTUgMDAwMDAgbiAKMDAwMDAwMDI0MSAwMDAwMCBuIAowMDAwMDAwNjkwIDAwMDAwIG4gCnRyYWlsZXIKPDwgL1NpemUgNiAvUm9vdCAxIDAgUiA+PgpzdGFydHhyZWYKNzYwCiUlRU9GCg==",
+              "lastModified": 1797777600000
+            },
+            {
+              "name": "Berel_Test_Cover_Letter.pdf",
+              "size": 731,
+              "type": "application/pdf",
+              "body": "data:application/pdf;base64,JVBERi0xLjQKMSAwIG9iago8PCAvVHlwZSAvQ2F0YWxvZyAvUGFnZXMgMiAwIFIgPj4KZW5kb2JqCjIgMCBvYmoKPDwgL1R5cGUgL1BhZ2VzIC9LaWRzIFszIDAgUl0gL0NvdW50IDEgPj4KZW5kb2JqCjMgMCBvYmoKPDwgL1R5cGUgL1BhZ2UgL1BhcmVudCAyIDAgUiAvTWVkaWFCb3ggWzAgMCA2MTIgNzkyXSAvQ29udGVudHMgNCAwIFIgL1Jlc291cmNlcyA8PCAvRm9udCA8PCAvRjEgNSAwIFIgPj4gPj4gPj4KZW5kb2JqCjQgMCBvYmoKPDwgL0xlbmd0aCAxODYgPj4Kc3RyZWFtCkJUIC9GMSAxMiBUZiA1MCA3NDAgVGQgMTYgVEwKKENvdmVyIExldHRlciAtIEJlcmVsIFRlc3QgXChURVNUIERBVEFcKSkgJwooRGVhciBIaXJpbmcgVGVhbSwpICcKKEkgYW0gZXhjaXRlZCB0byBhcHBseSBmb3IgdGhlIFNvbHV0aW9ucyBFbmdpbmVlciByb2xlLikgJwooVGhhbmsgeW91LCkgJwooQmVyZWwgVGVzdCkgJwpFVAplbmRzdHJlYW0KZW5kb2JqCjUgMCBvYmoKPDwgL1R5cGUgL0ZvbnQgL1N1YnR5cGUgL1R5cGUxIC9CYXNlRm9udCAvSGVsdmV0aWNhID4+CmVuZG9iagp4cmVmCjAgNgowMDAwMDAwMDAwIDY1NTM1IGYgCjAwMDAwMDAwMDkgMDAwMDAgbiAKMDAwMDAwMDA1OCAwMDAwMCBuIAowMDAwMDAwMTE1IDAwMDAwIG4gCjAwMDAwMDAyNDEgMDAwMDAgbiAKMDAwMDAwMDQ3OCAwMDAwMCBuIAp0cmFpbGVyCjw8IC9TaXplIDYgL1Jvb3QgMSAwIFIgPj4Kc3RhcnR4cmVmCjU0OAolJUVPRgo=",
+              "lastModified": 1797777600000
+            }
+          ],
+          "page": "My Experience"
+        }
+      ],
+      [
+        43,
+        {
+          "id": 43,
+          "section": "Work Experience 1",
+          "fieldType": "TextInput",
+          "fieldName": "Job Title",
+          "answer": "Solutions Engineer (Pre-Sales)",
+          "page": "My Experience"
+        }
+      ],
+      [
+        44,
+        {
+          "id": 44,
+          "section": "Work Experience 1",
+          "fieldType": "TextInput",
+          "fieldName": "Company",
+          "answer": "ExampleShip",
+          "page": "My Experience"
+        }
+      ],
+      [
+        45,
+        {
+          "id": 45,
+          "section": "Work Experience 1",
+          "fieldType": "TextInput",
+          "fieldName": "Location",
+          "answer": "New York, NY",
+          "page": "My Experience"
+        }
+      ],
+      [
+        46,
+        {
+          "id": 46,
+          "section": "Work Experience 1",
+          "fieldType": "SingleCheckbox",
+          "fieldName": "I currently work here",
+          "answer": true,
+          "page": "My Experience"
+        }
+      ],
+      [
+        47,
+        {
+          "id": 47,
+          "section": "Work Experience 1",
+          "fieldType": "MonthYear",
+          "fieldName": "From",
+          "answer": [
+            "1",
+            "2025"
+          ],
+          "page": "My Experience"
+        }
+      ],
+      [
+        48,
+        {
+          "id": 48,
+          "section": "Work Experience 1",
+          "fieldType": "TextInput",
+          "fieldName": "Role Description",
+          "answer": "Lead discovery with executive and technical stakeholders; design warehouse, logistics and integration workflows; serve as ERP integration subject-matter expert.",
+          "page": "My Experience"
+        }
+      ],
+      [
+        49,
+        {
+          "id": 49,
+          "section": "employment 1",
+          "fieldType": "TextInput",
+          "fieldName": "Company Name",
+          "answer": "ExampleShip"
+        }
+      ],
+      [
+        50,
+        {
+          "id": 50,
+          "section": "employment 1",
+          "fieldType": "TextInput",
+          "fieldName": "Title",
+          "answer": "Solutions Engineer (Pre-Sales)"
+        }
+      ],
+      [
+        51,
+        {
+          "id": 51,
+          "section": "employment 1",
+          "fieldType": "MonthYear",
+          "fieldName": "Start Date",
+          "answer": [
+            "1",
+            "2025"
+          ]
+        }
+      ],
+      [
+        52,
+        {
+          "id": 52,
+          "section": "Work Experience 2",
+          "fieldType": "TextInput",
+          "fieldName": "Job Title",
+          "answer": "Software Engineer",
+          "page": "My Experience"
+        }
+      ],
+      [
+        53,
+        {
+          "id": 53,
+          "section": "Work Experience 2",
+          "fieldType": "TextInput",
+          "fieldName": "Company",
+          "answer": "Example Logistics Co",
+          "page": "My Experience"
+        }
+      ],
+      [
+        54,
+        {
+          "id": 54,
+          "section": "Work Experience 2",
+          "fieldType": "TextInput",
+          "fieldName": "Location",
+          "answer": "New York, NY",
+          "page": "My Experience"
+        }
+      ],
+      [
+        55,
+        {
+          "id": 55,
+          "section": "Work Experience 2",
+          "fieldType": "SingleCheckbox",
+          "fieldName": "I currently work here",
+          "answer": false,
+          "page": "My Experience"
+        }
+      ],
+      [
+        56,
+        {
+          "id": 56,
+          "section": "Work Experience 2",
+          "fieldType": "MonthYear",
+          "fieldName": "From",
+          "answer": [
+            "7",
+            "2021"
+          ],
+          "page": "My Experience"
+        }
+      ],
+      [
+        57,
+        {
+          "id": 57,
+          "section": "Work Experience 2",
+          "fieldType": "MonthYear",
+          "fieldName": "To",
+          "answer": [
+            "9",
+            "2024"
+          ],
+          "page": "My Experience"
+        }
+      ],
+      [
+        58,
+        {
+          "id": 58,
+          "section": "Work Experience 2",
+          "fieldType": "TextInput",
+          "fieldName": "Role Description",
+          "answer": "Built a shipping quote and labeling API (FastAPI, Nginx, MySQL) returning printable labels in <200 ms; migrated internal tooling to Django + React with no downtime.",
+          "page": "My Experience"
+        }
+      ],
+      [
+        59,
+        {
+          "id": 59,
+          "section": "employment 2",
+          "fieldType": "TextInput",
+          "fieldName": "Company Name",
+          "answer": "Example Logistics Co"
+        }
+      ],
+      [
+        60,
+        {
+          "id": 60,
+          "section": "employment 2",
+          "fieldType": "TextInput",
+          "fieldName": "Title",
+          "answer": "Software Engineer"
+        }
+      ],
+      [
+        61,
+        {
+          "id": 61,
+          "section": "employment 2",
+          "fieldType": "MonthYear",
+          "fieldName": "Start Date",
+          "answer": [
+            "7",
+            "2021"
+          ]
+        }
+      ],
+      [
+        62,
+        {
+          "id": 62,
+          "section": "employment 2",
+          "fieldType": "MonthYear",
+          "fieldName": "End Date",
+          "answer": [
+            "9",
+            "2024"
+          ]
+        }
+      ],
+      [
+        63,
+        {
+          "id": 63,
+          "section": "Work Experience 3",
+          "fieldType": "TextInput",
+          "fieldName": "Job Title",
+          "answer": "Data Engineer",
+          "page": "My Experience"
+        }
+      ],
+      [
+        64,
+        {
+          "id": 64,
+          "section": "Work Experience 3",
+          "fieldType": "TextInput",
+          "fieldName": "Company",
+          "answer": "Example Door & Hardware",
+          "page": "My Experience"
+        }
+      ],
+      [
+        65,
+        {
+          "id": 65,
+          "section": "Work Experience 3",
+          "fieldType": "TextInput",
+          "fieldName": "Location",
+          "answer": "New York, NY",
+          "page": "My Experience"
+        }
+      ],
+      [
+        66,
+        {
+          "id": 66,
+          "section": "Work Experience 3",
+          "fieldType": "SingleCheckbox",
+          "fieldName": "I currently work here",
+          "answer": false,
+          "page": "My Experience"
+        }
+      ],
+      [
+        67,
+        {
+          "id": 67,
+          "section": "Work Experience 3",
+          "fieldType": "MonthYear",
+          "fieldName": "From",
+          "answer": [
+            "12",
+            "2020"
+          ],
+          "page": "My Experience"
+        }
+      ],
+      [
+        68,
+        {
+          "id": 68,
+          "section": "Work Experience 3",
+          "fieldType": "MonthYear",
+          "fieldName": "To",
+          "answer": [
+            "6",
+            "2021"
+          ],
+          "page": "My Experience"
+        }
+      ],
+      [
+        69,
+        {
+          "id": 69,
+          "section": "Work Experience 3",
+          "fieldType": "TextInput",
+          "fieldName": "Role Description",
+          "answer": "Built an end-to-end sales intelligence platform with Python, BigQuery and Power BI.",
+          "page": "My Experience"
+        }
+      ],
+      [
+        70,
+        {
+          "id": 70,
+          "section": "employment 3",
+          "fieldType": "TextInput",
+          "fieldName": "Company Name",
+          "answer": "Example Door & Hardware"
+        }
+      ],
+      [
+        71,
+        {
+          "id": 71,
+          "section": "employment 3",
+          "fieldType": "TextInput",
+          "fieldName": "Title",
+          "answer": "Data Engineer"
+        }
+      ],
+      [
+        72,
+        {
+          "id": 72,
+          "section": "employment 3",
+          "fieldType": "MonthYear",
+          "fieldName": "Start Date",
+          "answer": [
+            "12",
+            "2020"
+          ]
+        }
+      ],
+      [
+        73,
+        {
+          "id": 73,
+          "section": "employment 3",
+          "fieldType": "MonthYear",
+          "fieldName": "End Date",
+          "answer": [
+            "6",
+            "2021"
+          ]
+        }
+      ],
+      [
+        74,
+        {
+          "id": 74,
+          "section": "",
+          "fieldType": "TextInput",
+          "fieldName": "Current company",
+          "answer": "ExampleShip"
+        }
+      ],
+      [
+        75,
+        {
+          "id": 75,
+          "section": "",
+          "fieldType": "TextInput",
+          "fieldName": "Current Company",
+          "answer": "ExampleShip"
+        }
+      ],
+      [
+        76,
+        {
+          "id": 76,
+          "section": "",
+          "fieldType": "TextInput",
+          "fieldName": "Years of experience",
+          "answer": "6"
+        }
+      ],
+      [
+        77,
+        {
+          "id": 77,
+          "section": "",
+          "fieldType": "TextInput",
+          "fieldName": "Please choose your current level of experience for the role - Junior/Intermediate/Senior",
+          "answer": "Senior"
+        }
+      ],
+      [
+        78,
+        {
+          "id": 78,
+          "section": "",
+          "fieldType": "SimpleDropdown",
+          "fieldName": "Please select what type of industry experience you have?",
+          "answer": [
+            "General Logistics / Supply Chain",
+            "Shippers",
+            "Freight forwarding"
+          ]
+        }
+      ],
+      [
+        79,
+        {
+          "id": 79,
+          "section": "",
+          "fieldType": "SimpleDropdown",
+          "fieldName": "Which best describes your main role in your last position?",
+          "answer": [
+            "Solutions Engineer",
+            "Sales Engineer",
+            "Pre-Sales"
+          ]
+        }
+      ],
+      [
+        80,
+        {
+          "id": 80,
+          "section": "Education 1",
+          "fieldType": "SimpleDropdown",
+          "fieldName": "School or University",
+          "answer": [
+            "Example Coding School"
+          ],
+          "page": "My Experience"
+        }
+      ],
+      [
+        81,
+        {
+          "id": 81,
+          "section": "Education 1",
+          "fieldType": "SimpleDropdown",
+          "fieldName": "Degree",
+          "answer": [
+            "Certificate"
+          ],
+          "page": "My Experience"
+        }
+      ],
+      [
+        82,
+        {
+          "id": 82,
+          "section": "Education 1",
+          "fieldType": "SimpleDropdown",
+          "fieldName": "Field of Study",
+          "answer": [
+            "Full Stack Web Development"
+          ],
+          "page": "My Experience"
+        }
+      ],
+      [
+        83,
+        {
+          "id": 83,
+          "section": "education 1",
+          "fieldType": "TextInput",
+          "fieldName": "School",
+          "answer": "Example Coding School"
+        }
+      ],
+      [
+        84,
+        {
+          "id": 84,
+          "section": "education 1",
+          "fieldType": "SimpleDropdown",
+          "fieldName": "Degree",
+          "answer": [
+            "Certificate"
+          ]
+        }
+      ],
+      [
+        85,
+        {
+          "id": 85,
+          "section": "education 1",
+          "fieldType": "SimpleDropdown",
+          "fieldName": "Discipline",
+          "answer": [
+            "Full Stack Web Development"
+          ]
+        }
+      ],
+      [
+        86,
+        {
+          "id": 86,
+          "section": "education 1",
+          "fieldType": "MonthYear",
+          "fieldName": "Start Date",
+          "answer": [
+            "1",
+            "2020"
+          ]
+        }
+      ],
+      [
+        87,
+        {
+          "id": 87,
+          "section": "education 1",
+          "fieldType": "MonthYear",
+          "fieldName": "End Date",
+          "answer": [
+            "6",
+            "2020"
+          ]
+        }
+      ],
+      [
+        88,
+        {
+          "id": 88,
+          "section": "education 1",
+          "fieldType": "Year",
+          "fieldName": "End Date Year",
+          "answer": "2020"
+        }
+      ],
+      [
+        89,
+        {
+          "id": 89,
+          "section": "",
+          "fieldType": "SimpleDropdown",
+          "fieldName": "Institution",
+          "answer": [
+            "Example Coding School"
+          ]
+        }
+      ],
+      [
+        90,
+        {
+          "id": 90,
+          "section": "",
+          "fieldType": "TextInput",
+          "fieldName": "Major",
+          "answer": "Full Stack Web Development"
+        }
+      ],
+      [
+        91,
+        {
+          "id": 91,
+          "section": "",
+          "fieldType": "TextInput",
+          "fieldName": "Degree",
+          "answer": "Certificate"
+        }
+      ],
+      [
+        92,
+        {
+          "id": 92,
+          "section": "",
+          "fieldType": "SimpleDropdown",
+          "fieldName": "Are you legally authorized to work in the United States?",
+          "answer": [
+            "Yes"
+          ]
+        }
+      ],
+      [
+        93,
+        {
+          "id": 93,
+          "section": "",
+          "fieldType": "SimpleDropdown",
+          "fieldName": "Are you authorized to work lawfully in the United States for our company?",
+          "answer": [
+            "Yes"
+          ]
+        }
+      ],
+      [
+        94,
+        {
+          "id": 94,
+          "section": "",
+          "fieldType": "SimpleDropdown",
+          "fieldName": "Are you legally authorized to work in the United States for any employer?",
+          "answer": [
+            "Yes"
+          ]
+        }
+      ],
+      [
+        95,
+        {
+          "id": 95,
+          "section": "",
+          "fieldType": "BooleanRadio",
+          "fieldName": "Do you have full working rights in the US?",
+          "answer": "Yes"
+        }
+      ],
+      [
+        96,
+        {
+          "id": 96,
+          "section": "",
+          "fieldType": "SimpleDropdown",
+          "fieldName": "Will you now or in the future require employer sponsorship for employment visa status (e.g., H-1B, O-1, TN)?",
+          "answer": [
+            "No"
+          ]
+        }
+      ],
+      [
+        97,
+        {
+          "id": 97,
+          "section": "",
+          "fieldType": "SimpleDropdown",
+          "fieldName": "Will you now or in the future require the company to sponsor an immigration case in order to employ you (for example, H-1B, STEM-OPT or other employment-based immigration case)?",
+          "answer": [
+            "No"
+          ]
+        }
+      ],
+      [
+        98,
+        {
+          "id": 98,
+          "section": "",
+          "fieldType": "BooleanRadio",
+          "fieldName": "Will you now or in the future require visa sponsorship?",
+          "answer": "No"
+        }
+      ],
+      [
+        99,
+        {
+          "id": 99,
+          "section": "",
+          "fieldType": "BooleanRadio",
+          "fieldName": "Will you now or in the future require sponsorship for employment visa status (i.e. H-1B visa)?",
+          "answer": "No"
+        }
+      ],
+      [
+        100,
+        {
+          "id": 100,
+          "section": "",
+          "fieldType": "BooleanRadio",
+          "fieldName": "Would you require any form of immigration sponsorship/support?",
+          "answer": "No"
+        }
+      ],
+      [
+        101,
+        {
+          "id": 101,
+          "section": "",
+          "fieldType": "SimpleDropdown",
+          "fieldName": "Are you legally authorized to work in the US without sponsorship, now or in the future?",
+          "answer": [
+            "Yes"
+          ]
+        }
+      ],
+      [
+        102,
+        {
+          "id": 102,
+          "section": "",
+          "fieldType": "SimpleDropdown",
+          "fieldName": "Please select your current work status for Canada:",
+          "answer": [
+            "Not applicable - I am applying for a US-based role",
+            "Other"
+          ]
+        }
+      ],
+      [
+        103,
+        {
+          "id": 103,
+          "section": "",
+          "fieldType": "SimpleDropdown",
+          "fieldName": "Gender",
+          "answer": [
+            "Decline To Self Identify",
+            "I don't wish to answer"
+          ]
+        }
+      ],
+      [
+        104,
+        {
+          "id": 104,
+          "section": "",
+          "fieldType": "SimpleDropdown",
+          "fieldName": "Race",
+          "answer": [
+            "Decline To Self Identify",
+            "I don't wish to answer"
+          ]
+        }
+      ],
+      [
+        105,
+        {
+          "id": 105,
+          "section": "",
+          "fieldType": "SimpleDropdown",
+          "fieldName": "Veteran Status",
+          "answer": [
+            "I don't wish to answer"
+          ]
+        }
+      ],
+      [
+        106,
+        {
+          "id": 106,
+          "section": "",
+          "fieldType": "SimpleDropdown",
+          "fieldName": "Are you Hispanic/Latino?",
+          "answer": [
+            "Decline To Self Identify",
+            "I don't wish to answer"
+          ]
+        }
+      ],
+      [
+        107,
+        {
+          "id": 107,
+          "section": "",
+          "fieldType": "SimpleDropdown",
+          "fieldName": "Please identify your race",
+          "answer": [
+            "Decline To Self Identify",
+            "I don't wish to answer"
+          ]
+        }
+      ],
+      [
+        108,
+        {
+          "id": 108,
+          "section": "",
+          "fieldType": "SimpleDropdown",
+          "fieldName": "How do you currently describe your gender identity?",
+          "answer": [
+            "Decline To Self Identify",
+            "I don't wish to answer"
+          ]
+        }
+      ],
+      [
+        109,
+        {
+          "id": 109,
+          "section": "",
+          "fieldType": "SimpleDropdown",
+          "fieldName": "Which categories describe you? Select all that apply to you:",
+          "answer": [
+            "I don't wish to answer"
+          ]
+        }
+      ],
+      [
+        110,
+        {
+          "id": 110,
+          "section": "",
+          "fieldType": "SimpleDropdown",
+          "fieldName": "Do you consider yourself a member of the LGBTQIA+ community?",
+          "answer": [
+            "I don't wish to answer"
+          ]
+        }
+      ],
+      [
+        111,
+        {
+          "id": 111,
+          "section": "",
+          "fieldType": "SimpleDropdown",
+          "fieldName": "Do you identify as a military veteran or service member?",
+          "answer": [
+            "I don't wish to answer"
+          ]
+        }
+      ],
+      [
+        112,
+        {
+          "id": 112,
+          "section": "",
+          "fieldType": "SimpleDropdown",
+          "fieldName": "Are you a person living with a disability?",
+          "answer": [
+            "I don't wish to answer",
+            "None of these apply"
+          ]
+        }
+      ],
+      [
+        113,
+        {
+          "id": 113,
+          "section": "",
+          "fieldType": "SimpleDropdown",
+          "fieldName": "How would you describe your gender identity? (mark all that apply)",
+          "answer": [
+            "Decline To Self Identify",
+            "I don't wish to answer"
+          ]
+        }
+      ],
+      [
+        114,
+        {
+          "id": 114,
+          "section": "",
+          "fieldType": "SimpleDropdown",
+          "fieldName": "How would you describe your racial/ethnic background? (mark all that apply)",
+          "answer": [
+            "I don't wish to answer"
+          ]
+        }
+      ],
+      [
+        115,
+        {
+          "id": 115,
+          "section": "Self Identify",
+          "fieldType": "SimpleDropdown",
+          "fieldName": "Please check one of the boxes below:",
+          "answer": [
+            "I do not want to answer",
+            "I don't wish to answer"
+          ]
+        }
+      ],
+      [
+        116,
+        {
+          "id": 116,
+          "section": "Self Identify",
+          "fieldType": "MultiCheckbox",
+          "fieldName": "disability",
+          "answer": [
+            "I do not want to answer",
+            "I don't wish to answer"
+          ]
+        }
+      ],
+      [
+        117,
+        {
+          "id": 117,
+          "section": "Self Identify",
+          "fieldType": "TextInput",
+          "fieldName": "Name",
+          "answer": "Berel Test"
+        }
+      ],
+      [
+        118,
+        {
+          "id": 118,
+          "section": "Self Identify",
+          "fieldType": "MonthDayYear",
+          "fieldName": "Date",
+          "answer": {
+            "relative": true,
+            "value": "today"
+          }
+        }
+      ],
+      [
+        119,
+        {
+          "id": 119,
+          "section": "",
+          "fieldType": "SimpleDropdown",
+          "fieldName": "How Did You Hear About Us?",
+          "answer": [
+            "LinkedIn",
+            "Job Board",
+            "Company Website"
+          ]
+        }
+      ],
+      [
+        120,
+        {
+          "id": 120,
+          "section": "",
+          "fieldType": "SimpleDropdown",
+          "fieldName": "How did you hear about Faire? (Select all that apply)",
+          "answer": [
+            "Job posting on LinkedIn, Indeed, or other job board"
+          ]
+        }
+      ],
+      [
+        121,
+        {
+          "id": 121,
+          "section": "",
+          "fieldType": "MultiCheckbox",
+          "fieldName": "How did you hear about Faire? (Select all that apply)",
+          "answer": [
+            "Job posting on LinkedIn, Indeed, or other job board"
+          ]
+        }
+      ],
+      [
+        122,
+        {
+          "id": 122,
+          "section": "",
+          "fieldType": "SimpleDropdown",
+          "fieldName": "Before seeing this job posting, how familiar were you with Faire as a company? (Your response will not impact your application)",
+          "answer": [
+            "Somewhat familiar",
+            "Very familiar"
+          ]
+        }
+      ],
+      [
+        123,
+        {
+          "id": 123,
+          "section": "",
+          "fieldType": "TextInput",
+          "fieldName": "Who referred you for this position?",
+          "answer": "N/A"
+        }
+      ],
+      [
+        124,
+        {
+          "id": 124,
+          "section": "",
+          "fieldType": "TextInput",
+          "fieldName": "What is your desired salary?",
+          "answer": "$180,000 - $210,000 base"
+        }
+      ],
+      [
+        125,
+        {
+          "id": 125,
+          "section": "",
+          "fieldType": "TextInput",
+          "fieldName": "Desired Pay",
+          "answer": "$180,000 - $210,000 base"
+        }
+      ],
+      [
+        126,
+        {
+          "id": 126,
+          "section": "",
+          "fieldType": "TextInput",
+          "fieldName": "What are you compensation expectations for this role?",
+          "answer": "$180,000 - $210,000 base"
+        }
+      ],
+      [
+        127,
+        {
+          "id": 127,
+          "section": "",
+          "fieldType": "TextInput",
+          "fieldName": "Salary Expectations",
+          "answer": "$180,000 - $210,000 base"
+        }
+      ],
+      [
+        128,
+        {
+          "id": 128,
+          "section": "",
+          "fieldType": "SimpleDropdown",
+          "fieldName": "Where would you ideally like to work?",
+          "answer": [
+            "New York Office",
+            "Remote"
+          ]
+        }
+      ],
+      [
+        129,
+        {
+          "id": 129,
+          "section": "",
+          "fieldType": "SimpleDropdown",
+          "fieldName": "Are you comfortable with 25-30% domestic travel per year?",
+          "answer": [
+            "Yes"
+          ]
+        }
+      ],
+      [
+        130,
+        {
+          "id": 130,
+          "section": "",
+          "fieldType": "SimpleDropdown",
+          "fieldName": "This role involves 40-50% travel to customer sites within the United States. Are you able to do that?",
+          "answer": [
+            "Yes"
+          ]
+        }
+      ],
+      [
+        131,
+        {
+          "id": 131,
+          "section": "",
+          "fieldType": "SimpleDropdown",
+          "fieldName": "This role will be in-office on a hybrid schedule, can you commit to being in-office three days per week at the location where this position is posted?",
+          "answer": [
+            "Yes"
+          ]
+        }
+      ],
+      [
+        132,
+        {
+          "id": 132,
+          "section": "",
+          "fieldType": "BooleanRadio",
+          "fieldName": "We are a fully in-office culture (5 days a week) and recognize this workplace environment isn't for everyone. Would you be open to being in office every day?",
+          "answer": "No"
+        }
+      ],
+      [
+        133,
+        {
+          "id": 133,
+          "section": "",
+          "fieldType": "BooleanRadio",
+          "fieldName": "Are you currently located in New York or commutable to New York for meetings?",
+          "answer": "Yes"
+        }
+      ],
+      [
+        134,
+        {
+          "id": 134,
+          "section": "",
+          "fieldType": "TextInput",
+          "fieldName": "Are you willing to relocate to work onsite in Springville, Utah, or do you already live nearby?",
+          "answer": "I am open to relocating for the right role; I currently live in New York, NY."
+        }
+      ],
+      [
+        135,
+        {
+          "id": 135,
+          "section": "",
+          "fieldType": "BooleanRadio",
+          "fieldName": "Will you be able to attend 2 in person offsites each year?",
+          "answer": "Yes"
+        }
+      ],
+      [
+        136,
+        {
+          "id": 136,
+          "section": "",
+          "fieldType": "TextInput",
+          "fieldName": "Notice Period",
+          "answer": "2 weeks"
+        }
+      ],
+      [
+        137,
+        {
+          "id": 137,
+          "section": "",
+          "fieldType": "TextInput",
+          "fieldName": "Date Available",
+          "answer": "{{today+14d}}"
+        }
+      ],
+      [
+        138,
+        {
+          "id": 138,
+          "section": "",
+          "fieldType": "MonthDayYear",
+          "fieldName": "Available Start Date",
+          "answer": {
+            "relative": true,
+            "value": "today"
+          }
+        }
+      ],
+      [
+        139,
+        {
+          "id": 139,
+          "section": "",
+          "fieldType": "MonthDayYear",
+          "fieldName": "What is your earliest start date?",
+          "answer": [
+            "1",
+            "4",
+            "2027"
+          ]
+        }
+      ],
+      [
+        140,
+        {
+          "id": 140,
+          "section": "",
+          "fieldType": "MonthDayYear",
+          "fieldName": "Today's Date",
+          "answer": {
+            "relative": true,
+            "value": "today"
+          }
+        }
+      ],
+      [
+        141,
+        {
+          "id": 141,
+          "section": "",
+          "fieldType": "MonthDayYear",
+          "fieldName": "Signature Date",
+          "answer": {
+            "relative": false,
+            "value": [
+              "12",
+              "20",
+              "2026"
+            ]
+          }
+        }
+      ],
+      [
+        142,
+        {
+          "id": 142,
+          "section": "",
+          "fieldType": "MonthDayYear",
+          "fieldName": "Legacy Absolute Date",
+          "answer": [
+            "3",
+            "15",
+            "2026"
+          ]
+        }
+      ],
+      [
+        143,
+        {
+          "id": 143,
+          "section": "",
+          "fieldType": "TextInput",
+          "fieldName": "Date",
+          "answer": "{{today}}"
+        }
+      ],
+      [
+        144,
+        {
+          "id": 144,
+          "section": "",
+          "fieldType": "TextInput",
+          "fieldName": "Cover Letter Text",
+          "answer": "Dear {{company}} Hiring Team,\n\nI am applying for the {{jobTitle}} role. I am available to start on {{today+14d}}.\n\nBest,\n{{firstName}} {{lastName}}"
+        }
+      ],
+      [
+        145,
+        {
+          "id": 145,
+          "section": "",
+          "fieldType": "TextInput",
+          "fieldName": "What are you looking for in a new role? What do you think your decision is most likely to come down to?",
+          "answer": "A Solutions Engineering role where I own technical discovery and demos end to end, work closely with Product and Engineering, and help customers get integrations live. My decision comes down to the team, the technical depth of the product, and how much customer impact the role has."
+        }
+      ],
+      [
+        146,
+        {
+          "id": 146,
+          "section": "",
+          "fieldType": "TextInput",
+          "fieldName": "Imagine you could snap your fingers and have the perfect job. What does it look like, and what would you do every day?",
+          "answer": "Meeting customers to map their workflows, building tailored demos and proof-of-concept integrations against real APIs, and feeding what I learn back to Product. I would spend most days with customers and the rest building reusable demo tooling."
+        }
+      ],
+      [
+        147,
+        {
+          "id": 147,
+          "section": "",
+          "fieldType": "TextInput",
+          "fieldName": "Have you built anything with AI? Tell us about it.",
+          "answer": "Yes. I built an AI workflow that turns recorded video demos into complete how-to articles by capturing screenshots and having AI mark up the images and describe each step, and I used AI to build the training site that hosts them."
+        }
+      ],
+      [
+        148,
+        {
+          "id": 148,
+          "section": "",
+          "fieldType": "TextInput",
+          "fieldName": "What interests you about Care Weather and this job?",
+          "answer": "The mix of hands-on engineering and customer-facing problem solving, and the chance to help a small team ship quickly."
+        }
+      ],
+      [
+        149,
+        {
+          "id": 149,
+          "section": "",
+          "fieldType": "TextInput",
+          "fieldName": "Why do you want to work here?",
+          "answer": "I like products that solve real operational problems for logistics and e-commerce teams, and I enjoy being the technical partner who gets customers from evaluation to go-live."
+        }
+      ],
+      [
+        150,
+        {
+          "id": 150,
+          "section": "",
+          "fieldType": "TextInput",
+          "fieldName": "Tell us about a complex integration you delivered.",
+          "answer": "I drove an inventory sync feature inside an existing integration with a partner platform, where both sides were waiting on the other. I kept both teams moving, cleared up misunderstandings, and the inventory sync went live."
+        }
+      ],
+      [
+        151,
+        {
+          "id": 151,
+          "section": "",
+          "fieldType": "PasswordInput",
+          "fieldName": "Password",
+          "answer": "JafTest!Passw0rd-2026",
+          "page": "Create Account"
+        }
+      ],
+      [
+        152,
+        {
+          "id": 152,
+          "section": "",
+          "fieldType": "PasswordInput",
+          "fieldName": "Verify New Password",
+          "answer": "JafTest!Passw0rd-2026",
+          "page": "Create Account"
+        }
+      ],
+      [
+        153,
+        {
+          "id": 153,
+          "section": "",
+          "fieldType": "BooleanRadio",
+          "fieldName": "previousWorker",
+          "answer": "No",
+          "page": "My Information"
+        }
+      ],
+      [
+        154,
+        {
+          "id": 154,
+          "section": "",
+          "fieldType": "SimpleDropdown",
+          "fieldName": "I certify that the information provided in this application is true and complete to the best of my knowledge.",
+          "answer": [
+            "Yes"
+          ]
+        }
+      ],
+      [
+        155,
+        {
+          "id": 155,
+          "section": "",
+          "fieldType": "SimpleDropdown",
+          "fieldName": "By selecting YES, I consent to receive recruiting SMS messages from Eve at the phone number provided on my job application.",
+          "answer": [
+            "No"
+          ]
+        }
+      ],
+      [
+        156,
+        {
+          "id": 156,
+          "section": "",
+          "fieldType": "BooleanRadio",
+          "fieldName": "Yes - I consent to receiving text messages",
+          "answer": "No"
+        }
+      ],
+      [
+        157,
+        {
+          "id": 157,
+          "section": "",
+          "fieldType": "SingleCheckbox",
+          "fieldName": "Yes, I have read and consent to the terms and conditions",
+          "answer": true,
+          "page": "Voluntary Disclosures"
+        }
+      ],
+      [
+        158,
+        {
+          "id": 158,
+          "section": "",
+          "fieldType": "TextInput",
+          "fieldName": "Let the company know about your interest working there",
+          "answer": "I enjoy turning messy customer workflows into working integrations and demos, and I would love to bring that to your team."
+        }
+      ],
+      [
+        159,
+        {
+          "id": 159,
+          "section": "",
+          "fieldType": "TextInput",
+          "fieldName": "Anything else we should know? :)",
+          "answer": "I enjoy turning messy customer workflows into working integrations and demos, and I would love to bring that to your team."
+        }
+      ],
+      [
+        160,
+        {
+          "id": 160,
+          "section": "",
+          "fieldType": "TextInput",
+          "fieldName": "Do you like wearing many hats?",
+          "answer": "Yes. In Solutions Engineering I move between discovery, demo building, API prototyping and internal enablement every week."
+        }
+      ]
+    ],
+    "autoIncrement": 161
+  }
+}

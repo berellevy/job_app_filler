@@ -1,0 +1,557 @@
+[
+  {
+    "site": "https://jobs.smartrecruiters.com/WesternDigital/744000166746394",
+    "ats": "unknown",
+    "inputUrl": "https://jobs.smartrecruiters.com/WesternDigital/744000166746394",
+    "status": "ok",
+    "error": null,
+    "url": "https://jobs.smartrecruiters.com/oneclick-ui/company/WesternDigital/publication/d145afc4-2717-4006-be6e-5a66ffe2d178?dcr_ci=WesternDigital",
+    "title": "Easy apply - Field Applications (Sales) Engineering - Western Digital",
+    "shadowHosts": [
+      "spl-icon.spl-me-05.topbar-location-icon",
+      "spl-wrapper",
+      "spl-context-provider",
+      "spl-typography-title[data-testid=\"section-title\"]",
+      "spl-typography-body.spl-mt-1",
+      "spl-form-field",
+      "spl-internal-form-field",
+      "spl-typography-body",
+      "spl-dropzone[data-testid=\"apply-with-resume-container\"]",
+      "spl-divider"
+    ],
+    "visibleIframes": [
+      {
+        "src": "about:blank",
+        "id": "{\"xdOrigin\":\"https://jobs.smartrecruiters.com\",\"xdChannel\":\"43493088-8aa4-4474-805c-4fd450e5bbc3\",\"framework\":\"@linkedin/xdoor-sdk\",\"version\":\"0.2.23\",\"debug\":false}",
+        "title": "LinkedIn Embedded Content",
+        "visible": true
+      },
+      {
+        "src": "https://eu.winstonchat.smartrecruiters.com/v2?options=%7B%22config%22%3A%7B%22botId%22%3A%22c1520691-e647-40a5-afdb-84221094dbaa%22%2C%22clientId%22%3A%220p8hq45j5f3n2%22%2C%22partnerId%22%3A%220kgt8ffpqsb3v%22%2C%22hostUrl%22%3A%22https%3A%2F%2Feu.winstonchat.smartrecruiters.com%22%2C%22mode%22%3A%22published%22%2C%22juid%22%3Anull%2C%22parentUrl%22%3A%22https%3A%2F%2Fjobs.smartrecruiters.com%2Foneclick-ui%2Fcompany%2FWesternDigital%2Fpublication%2Fd145afc4-2717-4006-be6e-5a66ffe2d178%3Fdcr_ci%3DWesternDigital%22%2C%22browserLanguages%22%3A%5B%22en-US%22%2C%22en%22%5D%2C%22deviceContext%22%3A%7B%22screenWidth%22%3A1280%2C%22screenHeight%22%3A900%2C%22actualScreenWidth%22%3A1280%2C%22actualScreenHeight%22%3A900%2C%22userAgent%22%3A%22Mozilla%2F5.0%20(X11%3B%20Linux%20x86_64)%20AppleWebKit%2F537.36%20(KHTML%2C%20like%20Gecko)%20Chrome%2F131.0.0.0%20Safari%2F537.36%22%7D%7D%7D",
+        "id": "joveo-web-widget",
+        "title": "Chatbot",
+        "visible": true
+      }
+    ],
+    "methodA": {
+      "count": 0,
+      "fields": []
+    },
+    "methodB": {
+      "count": 0,
+      "fields": []
+    },
+    "methodC": {
+      "formRootSelector": "main",
+      "widgetLibraries": [
+        "smartrecruiters-shadow-wc"
+      ],
+      "count": 14,
+      "fields": [
+        {
+          "fieldName": "Choose a file or drop it here",
+          "titleSource": "label[for]",
+          "confidence": 0.98,
+          "fieldType": "SingleFileUpload",
+          "widgetKind": "custom-file-dropzone",
+          "section": "",
+          "required": false,
+          "inShadowDom": true,
+          "containerSelector": "div.c-spl-dropzone-wrapper.c-spl-dropzone",
+          "controlSelector": "input#spl-dropzone-file-input-2",
+          "anomalies": [
+            "hidden-file-input",
+            "inside-shadow-dom"
+          ]
+        },
+        {
+          "fieldName": "First name",
+          "titleSource": "explicit-label-wrapper",
+          "confidence": 0.95,
+          "fieldType": "TextInput",
+          "widgetKind": "native-text",
+          "section": "",
+          "required": true,
+          "inShadowDom": true,
+          "containerSelector": "spl-internal-form-field",
+          "controlSelector": "input.c-spl-input",
+          "anomalies": [
+            "inside-shadow-dom"
+          ]
+        },
+        {
+          "fieldName": "Last name",
+          "titleSource": "explicit-label-wrapper",
+          "confidence": 0.95,
+          "fieldType": "TextInput",
+          "widgetKind": "native-text",
+          "section": "",
+          "required": true,
+          "inShadowDom": true,
+          "containerSelector": "spl-internal-form-field",
+          "controlSelector": "input.c-spl-input",
+          "anomalies": [
+            "inside-shadow-dom"
+          ]
+        },
+        {
+          "fieldName": "Email",
+          "titleSource": "explicit-label-wrapper",
+          "confidence": 0.95,
+          "fieldType": "TextInput",
+          "widgetKind": "native-email",
+          "section": "",
+          "required": true,
+          "inShadowDom": true,
+          "containerSelector": "spl-internal-form-field",
+          "controlSelector": "input.c-spl-input",
+          "anomalies": [
+            "inside-shadow-dom"
+          ]
+        },
+        {
+          "fieldName": "Confirm your email",
+          "titleSource": "explicit-label-wrapper",
+          "confidence": 0.95,
+          "fieldType": "TextInput",
+          "widgetKind": "native-email",
+          "section": "",
+          "required": true,
+          "inShadowDom": true,
+          "containerSelector": "spl-internal-form-field",
+          "controlSelector": "input.c-spl-input",
+          "anomalies": [
+            "inside-shadow-dom"
+          ]
+        },
+        {
+          "fieldName": "City",
+          "titleSource": "explicit-label-wrapper",
+          "confidence": 0.95,
+          "fieldType": "SimpleDropdown",
+          "widgetKind": "aria-combobox",
+          "section": "",
+          "required": false,
+          "inShadowDom": true,
+          "containerSelector": "spl-internal-form-field",
+          "controlSelector": "input.c-spl-input",
+          "anomalies": [
+            "custom-dropdown-requires-click-or-type",
+            "inside-shadow-dom"
+          ]
+        },
+        {
+          "fieldName": "Country code",
+          "titleSource": "aria-label",
+          "confidence": 0.8,
+          "fieldType": "SimpleDropdown",
+          "widgetKind": "aria-combobox",
+          "section": "",
+          "required": false,
+          "inShadowDom": true,
+          "containerSelector": "spl-internal-form-field",
+          "controlSelector": "button.c-spl-select-field",
+          "anomalies": [
+            "custom-dropdown-requires-click-or-type",
+            "inside-shadow-dom"
+          ]
+        },
+        {
+          "fieldName": "Phone number",
+          "titleSource": "aria-label",
+          "confidence": 0.8,
+          "fieldType": "TextInput",
+          "widgetKind": "native-tel",
+          "section": "",
+          "required": false,
+          "inShadowDom": true,
+          "containerSelector": "spl-internal-form-field",
+          "controlSelector": "input.c-spl-input",
+          "anomalies": [
+            "inside-shadow-dom"
+          ]
+        },
+        {
+          "fieldName": "LinkedIn",
+          "titleSource": "explicit-label-wrapper",
+          "confidence": 0.95,
+          "fieldType": "TextInput",
+          "widgetKind": "native-text",
+          "section": "",
+          "required": false,
+          "inShadowDom": true,
+          "containerSelector": "spl-internal-form-field",
+          "controlSelector": "input.c-spl-input",
+          "anomalies": [
+            "inside-shadow-dom"
+          ]
+        },
+        {
+          "fieldName": "Facebook",
+          "titleSource": "explicit-label-wrapper",
+          "confidence": 0.95,
+          "fieldType": "TextInput",
+          "widgetKind": "native-text",
+          "section": "",
+          "required": false,
+          "inShadowDom": true,
+          "containerSelector": "spl-internal-form-field",
+          "controlSelector": "input.c-spl-input",
+          "anomalies": [
+            "inside-shadow-dom"
+          ]
+        },
+        {
+          "fieldName": "X (fka Twitter)",
+          "titleSource": "explicit-label-wrapper",
+          "confidence": 0.95,
+          "fieldType": "TextInput",
+          "widgetKind": "native-text",
+          "section": "",
+          "required": false,
+          "inShadowDom": true,
+          "containerSelector": "spl-internal-form-field",
+          "controlSelector": "input.c-spl-input",
+          "anomalies": [
+            "inside-shadow-dom"
+          ]
+        },
+        {
+          "fieldName": "Website",
+          "titleSource": "explicit-label-wrapper",
+          "confidence": 0.95,
+          "fieldType": "TextInput",
+          "widgetKind": "native-text",
+          "section": "",
+          "required": false,
+          "inShadowDom": true,
+          "containerSelector": "spl-internal-form-field",
+          "controlSelector": "input.c-spl-input",
+          "anomalies": [
+            "inside-shadow-dom"
+          ]
+        },
+        {
+          "fieldName": "Choose a file or drop it here",
+          "titleSource": "label[for]",
+          "confidence": 0.98,
+          "fieldType": "SingleFileUpload",
+          "widgetKind": "custom-file-dropzone",
+          "section": "",
+          "required": false,
+          "inShadowDom": true,
+          "containerSelector": "div.c-spl-dropzone-wrapper.c-spl-dropzone",
+          "controlSelector": "input#spl-dropzone-file-input-1",
+          "anomalies": [
+            "hidden-file-input",
+            "inside-shadow-dom"
+          ]
+        },
+        {
+          "fieldName": "Let the company know about your interest working there",
+          "titleSource": "explicit-label-wrapper",
+          "confidence": 0.95,
+          "fieldType": "TextInput",
+          "widgetKind": "native-textarea",
+          "section": "",
+          "required": false,
+          "inShadowDom": true,
+          "containerSelector": "spl-internal-form-field",
+          "controlSelector": "textarea.c-spl-textarea.c-spl-textarea--none.c-spl-textarea--default",
+          "anomalies": [
+            "inside-shadow-dom"
+          ]
+        }
+      ]
+    },
+    "methodD": {
+      "url": "https://jobs.smartrecruiters.com/oneclick-ui/company/WesternDigital/publication/d145afc4-2717-4006-be6e-5a66ffe2d178?dcr_ci=WesternDigital",
+      "host": "jobs.smartrecruiters.com",
+      "title": "Easy apply - Field Applications (Sales) Engineering - Western Digital",
+      "formRootSelector": "main",
+      "widgetLibraries": [
+        "smartrecruiters-shadow-wc"
+      ],
+      "usesShadowDom": true,
+      "shadowHosts": [
+        "spl-icon.spl-me-05.topbar-location-icon",
+        "spl-wrapper",
+        "spl-context-provider",
+        "spl-typography-title[data-testid=\"section-title\"]",
+        "spl-typography-body.spl-mt-1",
+        "spl-form-field",
+        "spl-internal-form-field",
+        "spl-typography-body",
+        "spl-dropzone[data-testid=\"apply-with-resume-container\"]",
+        "spl-divider"
+      ],
+      "visibleIframes": [
+        {
+          "src": "about:blank",
+          "id": "{\"xdOrigin\":\"https://jobs.smartrecruiters.com\",\"xdChannel\":\"43493088-8aa4-4474-805c-4fd450e5bbc3\",\"framework\":\"@linkedin/xdoor-sdk\",\"version\":\"0.2.23\",\"debug\":false}",
+          "title": "LinkedIn Embedded Content",
+          "visible": true
+        },
+        {
+          "src": "https://eu.winstonchat.smartrecruiters.com/v2?options=%7B%22config%22%3A%7B%22botId%22%3A%22c1520691-e647-40a5-afdb-84221094dbaa%22%2C%22clientId%22%3A%220p8hq45j5f3n2%22%2C%22partnerId%22%3A%220kgt8ffpqsb3v%22%2C%22hostUrl%22%3A%22https%3A%2F%2Feu.winstonchat.smartrecruiters.com%22%2C%22mode%22%3A%22published%22%2C%22juid%22%3Anull%2C%22parentUrl%22%3A%22https%3A%2F%2Fjobs.smartrecruiters.com%2Foneclick-ui%2Fcompany%2FWesternDigital%2Fpublication%2Fd145afc4-2717-4006-be6e-5a66ffe2d178%3Fdcr_ci%3DWesternDigital%22%2C%22browserLanguages%22%3A%5B%22en-US%22%2C%22en%22%5D%2C%22deviceContext%22%3A%7B%22screenWidth%22%3A1280%2C%22screenHeight%22%3A900%2C%22actualScreenWidth%22%3A1280%2C%22actualScreenHeight%22%3A900%2C%22userAgent%22%3A%22Mozilla%2F5.0%20(X11%3B%20Linux%20x86_64)%20AppleWebKit%2F537.36%20(KHTML%2C%20like%20Gecko)%20Chrome%2F131.0.0.0%20Safari%2F537.36%22%7D%7D%7D",
+          "id": "joveo-web-widget",
+          "title": "Chatbot",
+          "visible": true
+        }
+      ],
+      "containerPatterns": [
+        {
+          "selector": "spl-internal-form-field",
+          "count": 12
+        },
+        {
+          "selector": "div.c-spl-dropzone-wrapper.c-spl-dropzone",
+          "count": 2
+        }
+      ],
+      "summary": {
+        "totalFields": 14,
+        "highConfidenceTitles": 12,
+        "customWidgetCount": 4,
+        "missingTitles": 0,
+        "inShadowCount": 14,
+        "recommendedAdapterMode": "thin-custom-adapter"
+      },
+      "anomalies": [
+        "shadow-dom-hosts:1811",
+        "fields-in-shadow-dom:14",
+        "visible-iframes:2"
+      ],
+      "fields": [
+        {
+          "fieldName": "Choose a file or drop it here",
+          "titleSource": "label[for]",
+          "confidence": 0.98,
+          "fieldType": "SingleFileUpload",
+          "widgetKind": "custom-file-dropzone",
+          "section": "",
+          "required": false,
+          "inShadowDom": true,
+          "containerSelector": "div.c-spl-dropzone-wrapper.c-spl-dropzone",
+          "controlSelector": "input#spl-dropzone-file-input-2",
+          "anomalies": [
+            "hidden-file-input",
+            "inside-shadow-dom"
+          ],
+          "ariaConfirmed": false
+        },
+        {
+          "fieldName": "First name",
+          "titleSource": "explicit-label-wrapper",
+          "confidence": 0.95,
+          "fieldType": "TextInput",
+          "widgetKind": "native-text",
+          "section": "",
+          "required": true,
+          "inShadowDom": true,
+          "containerSelector": "spl-internal-form-field",
+          "controlSelector": "input.c-spl-input",
+          "anomalies": [
+            "inside-shadow-dom"
+          ],
+          "ariaConfirmed": false
+        },
+        {
+          "fieldName": "Last name",
+          "titleSource": "explicit-label-wrapper",
+          "confidence": 0.95,
+          "fieldType": "TextInput",
+          "widgetKind": "native-text",
+          "section": "",
+          "required": true,
+          "inShadowDom": true,
+          "containerSelector": "spl-internal-form-field",
+          "controlSelector": "input.c-spl-input",
+          "anomalies": [
+            "inside-shadow-dom"
+          ],
+          "ariaConfirmed": false
+        },
+        {
+          "fieldName": "Email",
+          "titleSource": "explicit-label-wrapper",
+          "confidence": 0.95,
+          "fieldType": "TextInput",
+          "widgetKind": "native-email",
+          "section": "",
+          "required": true,
+          "inShadowDom": true,
+          "containerSelector": "spl-internal-form-field",
+          "controlSelector": "input.c-spl-input",
+          "anomalies": [
+            "inside-shadow-dom"
+          ],
+          "ariaConfirmed": false
+        },
+        {
+          "fieldName": "Confirm your email",
+          "titleSource": "explicit-label-wrapper",
+          "confidence": 0.95,
+          "fieldType": "TextInput",
+          "widgetKind": "native-email",
+          "section": "",
+          "required": true,
+          "inShadowDom": true,
+          "containerSelector": "spl-internal-form-field",
+          "controlSelector": "input.c-spl-input",
+          "anomalies": [
+            "inside-shadow-dom"
+          ],
+          "ariaConfirmed": false
+        },
+        {
+          "fieldName": "City",
+          "titleSource": "explicit-label-wrapper",
+          "confidence": 0.95,
+          "fieldType": "SimpleDropdown",
+          "widgetKind": "aria-combobox",
+          "section": "",
+          "required": false,
+          "inShadowDom": true,
+          "containerSelector": "spl-internal-form-field",
+          "controlSelector": "input.c-spl-input",
+          "anomalies": [
+            "custom-dropdown-requires-click-or-type",
+            "inside-shadow-dom"
+          ],
+          "ariaConfirmed": false
+        },
+        {
+          "fieldName": "Country code",
+          "titleSource": "aria-label",
+          "confidence": 0.8,
+          "fieldType": "SimpleDropdown",
+          "widgetKind": "aria-combobox",
+          "section": "",
+          "required": false,
+          "inShadowDom": true,
+          "containerSelector": "spl-internal-form-field",
+          "controlSelector": "button.c-spl-select-field",
+          "anomalies": [
+            "custom-dropdown-requires-click-or-type",
+            "inside-shadow-dom"
+          ],
+          "ariaConfirmed": false
+        },
+        {
+          "fieldName": "Phone number",
+          "titleSource": "aria-label",
+          "confidence": 0.8,
+          "fieldType": "TextInput",
+          "widgetKind": "native-tel",
+          "section": "",
+          "required": false,
+          "inShadowDom": true,
+          "containerSelector": "spl-internal-form-field",
+          "controlSelector": "input.c-spl-input",
+          "anomalies": [
+            "inside-shadow-dom"
+          ],
+          "ariaConfirmed": false
+        },
+        {
+          "fieldName": "LinkedIn",
+          "titleSource": "explicit-label-wrapper",
+          "confidence": 0.95,
+          "fieldType": "TextInput",
+          "widgetKind": "native-text",
+          "section": "",
+          "required": false,
+          "inShadowDom": true,
+          "containerSelector": "spl-internal-form-field",
+          "controlSelector": "input.c-spl-input",
+          "anomalies": [
+            "inside-shadow-dom"
+          ],
+          "ariaConfirmed": false
+        },
+        {
+          "fieldName": "Facebook",
+          "titleSource": "explicit-label-wrapper",
+          "confidence": 0.95,
+          "fieldType": "TextInput",
+          "widgetKind": "native-text",
+          "section": "",
+          "required": false,
+          "inShadowDom": true,
+          "containerSelector": "spl-internal-form-field",
+          "controlSelector": "input.c-spl-input",
+          "anomalies": [
+            "inside-shadow-dom"
+          ],
+          "ariaConfirmed": false
+        },
+        {
+          "fieldName": "X (fka Twitter)",
+          "titleSource": "explicit-label-wrapper",
+          "confidence": 0.95,
+          "fieldType": "TextInput",
+          "widgetKind": "native-text",
+          "section": "",
+          "required": false,
+          "inShadowDom": true,
+          "containerSelector": "spl-internal-form-field",
+          "controlSelector": "input.c-spl-input",
+          "anomalies": [
+            "inside-shadow-dom"
+          ],
+          "ariaConfirmed": false
+        },
+        {
+          "fieldName": "Website",
+          "titleSource": "explicit-label-wrapper",
+          "confidence": 0.95,
+          "fieldType": "TextInput",
+          "widgetKind": "native-text",
+          "section": "",
+          "required": false,
+          "inShadowDom": true,
+          "containerSelector": "spl-internal-form-field",
+          "controlSelector": "input.c-spl-input",
+          "anomalies": [
+            "inside-shadow-dom"
+          ],
+          "ariaConfirmed": false
+        },
+        {
+          "fieldName": "Choose a file or drop it here",
+          "titleSource": "label[for]",
+          "confidence": 0.98,
+          "fieldType": "SingleFileUpload",
+          "widgetKind": "custom-file-dropzone",
+          "section": "",
+          "required": false,
+          "inShadowDom": true,
+          "containerSelector": "div.c-spl-dropzone-wrapper.c-spl-dropzone",
+          "controlSelector": "input#spl-dropzone-file-input-1",
+          "anomalies": [
+            "hidden-file-input",
+            "inside-shadow-dom"
+          ],
+          "ariaConfirmed": false
+        },
+        {
+          "fieldName": "Let the company know about your interest working there",
+          "titleSource": "explicit-label-wrapper",
+          "confidence": 0.95,
+          "fieldType": "TextInput",
+          "widgetKind": "native-textarea",
+          "section": "",
+          "required": false,
+          "inShadowDom": true,
+          "containerSelector": "spl-internal-form-field",
+          "controlSelector": "textarea.c-spl-textarea.c-spl-textarea--none.c-spl-textarea--default",
+          "anomalies": [
+            "inside-shadow-dom"
+          ],
+          "ariaConfirmed": false
+        }
+      ]
+    }
+  }
+]

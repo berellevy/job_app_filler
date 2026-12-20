@@ -1,0 +1,594 @@
+{
+  "_meta": {
+    "description": "Sample JAF Application History (Track 5) records for History UI + storage migration tests. Synthetic data only.",
+    "schemaStatus": "PROPOSED - Track 5 history schema was not present on the box; align keys with the real implementation when it lands.",
+    "model": "Two levels: postings (company-level, keyed by ATS + company + ATS job ID) and sessions (fill-session snapshots, keyed by application URL + timestamp)."
+  },
+  "applicationHistory": {
+    "schemaVersion": 1,
+    "postings": [
+      {
+        "postingId": "greenhouse:pallet:5308992007",
+        "company": "Pallet",
+        "ats": "greenhouse",
+        "atsJobId": "5308992007",
+        "title": "Sales Engineer - Ocean Carriers Industry (Remote)",
+        "location": "San Francisco, New York or Remote",
+        "postingUrl": "https://job-boards.greenhouse.io/pallet/jobs/5308992007",
+        "firstSeenAt": "2026-12-18T14:05:00-05:00",
+        "lastSeenAt": "2026-12-20T09:31:00-05:00",
+        "sessionIds": [
+          "sess-pallet-20261220T0931",
+          "sess-pallet-20261220T1015"
+        ]
+      },
+      {
+        "postingId": "greenhouse:faire:8872787002",
+        "company": "Faire",
+        "ats": "greenhouse",
+        "atsJobId": "8872787002",
+        "title": "Solutions Engineer",
+        "location": "New York City, NY; San Francisco, CA",
+        "postingUrl": "https://job-boards.greenhouse.io/faire/jobs/8872787002",
+        "firstSeenAt": "2026-12-19T11:20:00-05:00",
+        "lastSeenAt": "2026-12-19T11:20:00-05:00",
+        "sessionIds": [
+          "sess-faire-20261219T1120"
+        ]
+      },
+      {
+        "postingId": "greenhouse:eve:4204352009",
+        "company": "Eve",
+        "ats": "greenhouse",
+        "atsJobId": "4204352009",
+        "title": "Solutions Engineer",
+        "location": "Remote - US",
+        "postingUrl": "https://job-boards.greenhouse.io/eve/jobs/4204352009",
+        "firstSeenAt": "2026-12-17T16:40:00-05:00",
+        "lastSeenAt": "2026-12-17T16:40:00-05:00",
+        "sessionIds": [
+          "sess-eve-20261217T1640"
+        ]
+      }
+    ],
+    "sessions": [
+      {
+        "sessionId": "sess-pallet-20261220T0931",
+        "postingId": "greenhouse:pallet:5308992007",
+        "applicationUrl": "https://job-boards.greenhouse.io/pallet/jobs/5308992007",
+        "startedAt": "2026-12-20T09:31:00-05:00",
+        "endedAt": "2026-12-20T09:31:42-05:00",
+        "outcome": "stopped-before-submit",
+        "submitted": false,
+        "pageTitle": "Job Application for Sales Engineer - Ocean Carriers Industry (Remote) at Pallet",
+        "jobDescriptionMarkdown": "## About the opportunity\n\nWe're hiring a Sales Engineer— a hybrid technical and customer-facing role that connects our AI platform to the real workflows of the world's largest logistics companies.\n\nYou'll own technical validation and custom demos, work directly with Sales, Product, and Engineering, and drive proofs of concept that show customers what's possible when AI meets logistics.\n\n### How you will make an impact\n\n- Own and deliver technical demos that accelerate deals.\n- Map and reason through data flows across TMS, WMS, and CRM systems — understanding APIs, schemas, and webhooks.\n- Partner with Sales on proofs of concept and technical validation throughout the deal cycle.\n\n### Preferred experience\n\n- 5+ years in a Sales Engineer, Solutions Engineer, or Forward Deployed Engineer role.\n- Strong technical fluency — able to reason about APIs, data schemas (JSON), and system integrations.",
+        "counts": {
+          "total": 10,
+          "filled": 3,
+          "skipped": 1,
+          "unmatched": 6,
+          "error": 0
+        },
+        "qaLog": [
+          {
+            "fieldName": "First Name",
+            "section": "",
+            "fieldType": "TextInput",
+            "status": "filled",
+            "answer": "Berel",
+            "answerDisplay": "Berel",
+            "answerId": 0
+          },
+          {
+            "fieldName": "Last Name",
+            "section": "",
+            "fieldType": "TextInput",
+            "status": "filled",
+            "answer": "Test",
+            "answerDisplay": "Test",
+            "answerId": 2
+          },
+          {
+            "fieldName": "Email",
+            "section": "",
+            "fieldType": "TextInput",
+            "status": "filled",
+            "answer": "berel.test@example.com",
+            "answerDisplay": "berel.test@example.com",
+            "answerId": 7
+          },
+          {
+            "fieldName": "Country",
+            "section": "",
+            "fieldType": "SimpleDropdown",
+            "status": "unmatched",
+            "answer": null,
+            "answerDisplay": "",
+            "answerId": null
+          },
+          {
+            "fieldName": "Phone",
+            "section": "",
+            "fieldType": "TextInput",
+            "status": "unmatched",
+            "answer": null,
+            "answerDisplay": "",
+            "answerId": null
+          },
+          {
+            "fieldName": "Location (City)",
+            "section": "",
+            "fieldType": "TextInput",
+            "status": "unmatched",
+            "answer": null,
+            "answerDisplay": "",
+            "answerId": null
+          },
+          {
+            "fieldName": "Resume/CV",
+            "section": "",
+            "fieldType": "SingleFileUpload",
+            "status": "skipped",
+            "answer": null,
+            "answerDisplay": "",
+            "answerId": null
+          },
+          {
+            "fieldName": "LinkedIn Profile",
+            "section": "",
+            "fieldType": "TextInput",
+            "status": "unmatched",
+            "answer": null,
+            "answerDisplay": "",
+            "answerId": null
+          },
+          {
+            "fieldName": "Please select what type of industry experience you have?",
+            "section": "",
+            "fieldType": "SimpleDropdown",
+            "status": "unmatched",
+            "answer": null,
+            "answerDisplay": "",
+            "answerId": null
+          },
+          {
+            "fieldName": "Where would you ideally like to work?",
+            "section": "",
+            "fieldType": "SimpleDropdown",
+            "status": "unmatched",
+            "answer": null,
+            "answerDisplay": "",
+            "answerId": null
+          }
+        ]
+      },
+      {
+        "sessionId": "sess-pallet-20261220T1015",
+        "postingId": "greenhouse:pallet:5308992007",
+        "applicationUrl": "https://job-boards.greenhouse.io/pallet/jobs/5308992007",
+        "startedAt": "2026-12-20T10:15:00-05:00",
+        "endedAt": "2026-12-20T10:16:10-05:00",
+        "outcome": "completed-stopped-before-submit",
+        "submitted": false,
+        "pageTitle": "Job Application for Sales Engineer - Ocean Carriers Industry (Remote) at Pallet",
+        "jobDescriptionMarkdown": "## About the opportunity\n\nWe're hiring a Sales Engineer— a hybrid technical and customer-facing role that connects our AI platform to the real workflows of the world's largest logistics companies.\n\nYou'll own technical validation and custom demos, work directly with Sales, Product, and Engineering, and drive proofs of concept that show customers what's possible when AI meets logistics.\n\n### How you will make an impact\n\n- Own and deliver technical demos that accelerate deals.\n- Map and reason through data flows across TMS, WMS, and CRM systems — understanding APIs, schemas, and webhooks.\n- Partner with Sales on proofs of concept and technical validation throughout the deal cycle.\n\n### Preferred experience\n\n- 5+ years in a Sales Engineer, Solutions Engineer, or Forward Deployed Engineer role.\n- Strong technical fluency — able to reason about APIs, data schemas (JSON), and system integrations.",
+        "counts": {
+          "total": 13,
+          "filled": 13,
+          "skipped": 0,
+          "unmatched": 0,
+          "error": 0
+        },
+        "qaLog": [
+          {
+            "fieldName": "First Name",
+            "section": "",
+            "fieldType": "TextInput",
+            "status": "filled",
+            "answer": "Berel",
+            "answerDisplay": "Berel",
+            "answerId": 0
+          },
+          {
+            "fieldName": "Last Name",
+            "section": "",
+            "fieldType": "TextInput",
+            "status": "filled",
+            "answer": "Test",
+            "answerDisplay": "Test",
+            "answerId": 2
+          },
+          {
+            "fieldName": "Email",
+            "section": "",
+            "fieldType": "TextInput",
+            "status": "filled",
+            "answer": "berel.test@example.com",
+            "answerDisplay": "berel.test@example.com",
+            "answerId": 7
+          },
+          {
+            "fieldName": "Country",
+            "section": "",
+            "fieldType": "SimpleDropdown",
+            "status": "filled",
+            "answer": [
+              "United States of America",
+              "United States"
+            ],
+            "answerDisplay": "United States of America; United States",
+            "answerId": 13
+          },
+          {
+            "fieldName": "Phone",
+            "section": "",
+            "fieldType": "TextInput",
+            "status": "filled",
+            "answer": "(555) 010-2026",
+            "answerDisplay": "(555) 010-2026",
+            "answerId": 10
+          },
+          {
+            "fieldName": "Location (City)",
+            "section": "",
+            "fieldType": "TextInput",
+            "status": "filled",
+            "answer": "New York, NY",
+            "answerDisplay": "New York, NY",
+            "answerId": 19
+          },
+          {
+            "fieldName": "Resume/CV",
+            "section": "",
+            "fieldType": "SingleFileUpload",
+            "status": "filled",
+            "answer": {
+              "name": "Berel_Test_Resume.pdf",
+              "size": 943,
+              "type": "application/pdf",
+              "body": "data:application/pdf;base64,JVBERi0xLjQKMSAwIG9iago8PCAvVHlwZSAvQ2F0YWxvZyAvUGFnZXMgMiAwIFIgPj4KZW5kb2JqCjIgMCBvYmoKPDwgL1R5cGUgL1BhZ2VzIC9LaWRzIFszIDAgUl0gL0NvdW50IDEgPj4KZW5kb2JqCjMgMCBvYmoKPDwgL1R5cGUgL1BhZ2UgL1BhcmVudCAyIDAgUiAvTWVkaWFCb3ggWzAgMCA2MTIgNzkyXSAvQ29udGVudHMgNCAwIFIgL1Jlc291cmNlcyA8PCAvRm9udCA8PCAvRjEgNSAwIFIgPj4gPj4gPj4KZW5kb2JqCjQgMCBvYmoKPDwgL0xlbmd0aCAzOTggPj4Kc3RyZWFtCkJUIC9GMSAxMiBUZiA1MCA3NDAgVGQgMTYgVEwKKEJlcmVsIFRlc3QgLSBTb2x1dGlvbnMgRW5naW5lZXIgXChURVNUIFJFU1VNRVwpKSAnCihFbWFpbDogYmVyZWwudGVzdEBleGFtcGxlLmNvbSB8IFBob25lOiBcKDU1NVwpIDAxMC0yMDI2KSAnCihOZXcgWW9yaywgTlkgfCBsaW5rZWRpbi5jb20vaW4vYmVyZWwtdGVzdCkgJwooKSAnCihFeHBlcmllbmNlKSAnCihTb2x1dGlvbnMgRW5naW5lZXIgLSBFeGFtcGxlU2hpcCBcKEphbiAyMDI1IC0gUHJlc2VudFwpKSAnCihTb2Z0d2FyZSBFbmdpbmVlciAtIEV4YW1wbGUgTG9naXN0aWNzIENvIFwoSnVsIDIwMjEgLSBTZXAgMjAyNFwpKSAnCigpICcKKFRoaXMgaXMgc3ludGhldGljIHRlc3QgZGF0YSBmb3IgSm9iIEFwcCBGaWxsZXIgUUEuKSAnCkVUCmVuZHN0cmVhbQplbmRvYmoKNSAwIG9iago8PCAvVHlwZSAvRm9udCAvU3VidHlwZSAvVHlwZTEgL0Jhc2VGb250IC9IZWx2ZXRpY2EgPj4KZW5kb2JqCnhyZWYKMCA2CjAwMDAwMDAwMDAgNjU1MzUgZiAKMDAwMDAwMDAwOSAwMDAwMCBuIAowMDAwMDAwMDU4IDAwMDAwIG4gCjAwMDAwMDAxMTUgMDAwMDAgbiAKMDAwMDAwMDI0MSAwMDAwMCBuIAowMDAwMDAwNjkwIDAwMDAwIG4gCnRyYWlsZXIKPDwgL1NpemUgNiAvUm9vdCAxIDAgUiA+PgpzdGFydHhyZWYKNzYwCiUlRU9GCg==",
+              "lastModified": 1797777600000
+            },
+            "answerDisplay": "Berel_Test_Resume.pdf",
+            "answerId": 39
+          },
+          {
+            "fieldName": "LinkedIn Profile",
+            "section": "",
+            "fieldType": "TextInput",
+            "status": "filled",
+            "answer": "https://linkedin.com/in/berel-test",
+            "answerDisplay": "https://linkedin.com/in/berel-test",
+            "answerId": 29
+          },
+          {
+            "fieldName": "Please select what type of industry experience you have?",
+            "section": "",
+            "fieldType": "SimpleDropdown",
+            "status": "filled",
+            "answer": [
+              "General Logistics / Supply Chain",
+              "Shippers",
+              "Freight forwarding"
+            ],
+            "answerDisplay": "General Logistics / Supply Chain; Shippers; Freight forwarding",
+            "answerId": 78
+          },
+          {
+            "fieldName": "Where would you ideally like to work?",
+            "section": "",
+            "fieldType": "SimpleDropdown",
+            "status": "filled",
+            "answer": [
+              "New York Office",
+              "Remote"
+            ],
+            "answerDisplay": "New York Office; Remote",
+            "answerId": 128
+          },
+          {
+            "fieldName": "Are you comfortable with 25-30% domestic travel per year?",
+            "section": "",
+            "fieldType": "SimpleDropdown",
+            "status": "filled",
+            "answer": [
+              "Yes"
+            ],
+            "answerDisplay": "Yes",
+            "answerId": 129
+          },
+          {
+            "fieldName": "Are you authorized to work lawfully in the United States for our company?",
+            "section": "",
+            "fieldType": "SimpleDropdown",
+            "status": "filled",
+            "answer": [
+              "Yes"
+            ],
+            "answerDisplay": "Yes",
+            "answerId": 93
+          },
+          {
+            "fieldName": "Will you now or in the future require the company to sponsor an immigration case in order to employ you (for example, H-1B, STEM-OPT or other employment-based immigration case)?",
+            "section": "",
+            "fieldType": "SimpleDropdown",
+            "status": "filled",
+            "answer": [
+              "No"
+            ],
+            "answerDisplay": "No",
+            "answerId": 97
+          }
+        ]
+      },
+      {
+        "sessionId": "sess-faire-20261219T1120",
+        "postingId": "greenhouse:faire:8872787002",
+        "applicationUrl": "https://job-boards.greenhouse.io/faire/jobs/8872787002",
+        "startedAt": "2026-12-19T11:20:00-05:00",
+        "endedAt": "2026-12-19T11:21:05-05:00",
+        "outcome": "completed-stopped-before-submit",
+        "submitted": false,
+        "pageTitle": "Job Application for Solutions Engineer at Faire",
+        "jobDescriptionMarkdown": "## About this role\n\nFaire's Brand Partnerships team brings the most sought-after brands onto Faire. For many of these brands, the deal is won or lost on the technical sale: whether their catalog, inventory, pricing, and orders can flow cleanly between their systems and Faire.\n\nAs our Solutions Engineer, you'll be the technical counterpart to our Enterprise Account Executives across NAM and EU.\n\n### What you'll do\n\n- Qualify for technical feasibility early - run technical discovery with Enterprise AEs.\n- Map the brand's stack: commerce platform, ERP, WMS/3PL, shipping and label tools, and any existing EDI or middleware.\n- Design the solution - recommend the right path for each brand: a native app, a middleware or EDI partner, or a custom build on Faire's public API.",
+        "counts": {
+          "total": 15,
+          "filled": 15,
+          "skipped": 0,
+          "unmatched": 0,
+          "error": 0
+        },
+        "qaLog": [
+          {
+            "fieldName": "First Name",
+            "section": "",
+            "fieldType": "TextInput",
+            "status": "filled",
+            "answer": "Berel",
+            "answerDisplay": "Berel",
+            "answerId": 0
+          },
+          {
+            "fieldName": "Last Name",
+            "section": "",
+            "fieldType": "TextInput",
+            "status": "filled",
+            "answer": "Test",
+            "answerDisplay": "Test",
+            "answerId": 2
+          },
+          {
+            "fieldName": "Preferred First Name",
+            "section": "",
+            "fieldType": "TextInput",
+            "status": "filled",
+            "answer": "Berel",
+            "answerDisplay": "Berel",
+            "answerId": 4
+          },
+          {
+            "fieldName": "Email",
+            "section": "",
+            "fieldType": "TextInput",
+            "status": "filled",
+            "answer": "berel.test@example.com",
+            "answerDisplay": "berel.test@example.com",
+            "answerId": 7
+          },
+          {
+            "fieldName": "Country",
+            "section": "",
+            "fieldType": "SimpleDropdown",
+            "status": "filled",
+            "answer": [
+              "United States of America",
+              "United States"
+            ],
+            "answerDisplay": "United States of America; United States",
+            "answerId": 13
+          },
+          {
+            "fieldName": "Phone",
+            "section": "",
+            "fieldType": "TextInput",
+            "status": "filled",
+            "answer": "(555) 010-2026",
+            "answerDisplay": "(555) 010-2026",
+            "answerId": 10
+          },
+          {
+            "fieldName": "Location (City)",
+            "section": "",
+            "fieldType": "TextInput",
+            "status": "filled",
+            "answer": "New York, NY",
+            "answerDisplay": "New York, NY",
+            "answerId": 19
+          },
+          {
+            "fieldName": "Resume/CV",
+            "section": "",
+            "fieldType": "SingleFileUpload",
+            "status": "filled",
+            "answer": {
+              "name": "Berel_Test_Resume.pdf",
+              "size": 943,
+              "type": "application/pdf",
+              "body": "data:application/pdf;base64,JVBERi0xLjQKMSAwIG9iago8PCAvVHlwZSAvQ2F0YWxvZyAvUGFnZXMgMiAwIFIgPj4KZW5kb2JqCjIgMCBvYmoKPDwgL1R5cGUgL1BhZ2VzIC9LaWRzIFszIDAgUl0gL0NvdW50IDEgPj4KZW5kb2JqCjMgMCBvYmoKPDwgL1R5cGUgL1BhZ2UgL1BhcmVudCAyIDAgUiAvTWVkaWFCb3ggWzAgMCA2MTIgNzkyXSAvQ29udGVudHMgNCAwIFIgL1Jlc291cmNlcyA8PCAvRm9udCA8PCAvRjEgNSAwIFIgPj4gPj4gPj4KZW5kb2JqCjQgMCBvYmoKPDwgL0xlbmd0aCAzOTggPj4Kc3RyZWFtCkJUIC9GMSAxMiBUZiA1MCA3NDAgVGQgMTYgVEwKKEJlcmVsIFRlc3QgLSBTb2x1dGlvbnMgRW5naW5lZXIgXChURVNUIFJFU1VNRVwpKSAnCihFbWFpbDogYmVyZWwudGVzdEBleGFtcGxlLmNvbSB8IFBob25lOiBcKDU1NVwpIDAxMC0yMDI2KSAnCihOZXcgWW9yaywgTlkgfCBsaW5rZWRpbi5jb20vaW4vYmVyZWwtdGVzdCkgJwooKSAnCihFeHBlcmllbmNlKSAnCihTb2x1dGlvbnMgRW5naW5lZXIgLSBFeGFtcGxlU2hpcCBcKEphbiAyMDI1IC0gUHJlc2VudFwpKSAnCihTb2Z0d2FyZSBFbmdpbmVlciAtIEV4YW1wbGUgTG9naXN0aWNzIENvIFwoSnVsIDIwMjEgLSBTZXAgMjAyNFwpKSAnCigpICcKKFRoaXMgaXMgc3ludGhldGljIHRlc3QgZGF0YSBmb3IgSm9iIEFwcCBGaWxsZXIgUUEuKSAnCkVUCmVuZHN0cmVhbQplbmRvYmoKNSAwIG9iago8PCAvVHlwZSAvRm9udCAvU3VidHlwZSAvVHlwZTEgL0Jhc2VGb250IC9IZWx2ZXRpY2EgPj4KZW5kb2JqCnhyZWYKMCA2CjAwMDAwMDAwMDAgNjU1MzUgZiAKMDAwMDAwMDAwOSAwMDAwMCBuIAowMDAwMDAwMDU4IDAwMDAwIG4gCjAwMDAwMDAxMTUgMDAwMDAgbiAKMDAwMDAwMDI0MSAwMDAwMCBuIAowMDAwMDAwNjkwIDAwMDAwIG4gCnRyYWlsZXIKPDwgL1NpemUgNiAvUm9vdCAxIDAgUiA+PgpzdGFydHhyZWYKNzYwCiUlRU9GCg==",
+              "lastModified": 1797777600000
+            },
+            "answerDisplay": "Berel_Test_Resume.pdf",
+            "answerId": 39
+          },
+          {
+            "fieldName": "LinkedIn Profile",
+            "section": "",
+            "fieldType": "TextInput",
+            "status": "filled",
+            "answer": "https://linkedin.com/in/berel-test",
+            "answerDisplay": "https://linkedin.com/in/berel-test",
+            "answerId": 29
+          },
+          {
+            "fieldName": "Website",
+            "section": "",
+            "fieldType": "TextInput",
+            "status": "filled",
+            "answer": "https://berel-test.example.com",
+            "answerDisplay": "https://berel-test.example.com",
+            "answerId": 34
+          },
+          {
+            "fieldName": "Please select your current state of residence. Select “Not in the US” if you reside outside the United States. This information helps us understand our talent pool and ensures we provide accurate resources throughout the hiring process.",
+            "section": "",
+            "fieldType": "SimpleDropdown",
+            "status": "filled",
+            "answer": [
+              "New York"
+            ],
+            "answerDisplay": "New York",
+            "answerId": 28
+          },
+          {
+            "fieldName": "This role will be in-office on a hybrid schedule, can you commit to being in-office three days per week at the location where this position is posted?",
+            "section": "",
+            "fieldType": "SimpleDropdown",
+            "status": "filled",
+            "answer": [
+              "Yes"
+            ],
+            "answerDisplay": "Yes",
+            "answerId": 131
+          },
+          {
+            "fieldName": "Before seeing this job posting, how familiar were you with Faire as a company? (Your response will not impact your application)",
+            "section": "",
+            "fieldType": "SimpleDropdown",
+            "status": "filled",
+            "answer": [
+              "Somewhat familiar",
+              "Very familiar"
+            ],
+            "answerDisplay": "Somewhat familiar; Very familiar",
+            "answerId": 122
+          },
+          {
+            "fieldName": "How did you hear about Faire? (Select all that apply)",
+            "section": "",
+            "fieldType": "SimpleDropdown",
+            "status": "filled",
+            "answer": [
+              "Job posting on LinkedIn, Indeed, or other job board"
+            ],
+            "answerDisplay": "Job posting on LinkedIn, Indeed, or other job board",
+            "answerId": 120
+          },
+          {
+            "fieldName": "How do you currently describe your gender identity?",
+            "section": "",
+            "fieldType": "SimpleDropdown",
+            "status": "filled",
+            "answer": [
+              "Decline To Self Identify",
+              "I don't wish to answer"
+            ],
+            "answerDisplay": "Decline To Self Identify; I don't wish to answer",
+            "answerId": 108
+          }
+        ]
+      },
+      {
+        "sessionId": "sess-eve-20261217T1640",
+        "postingId": "greenhouse:eve:4204352009",
+        "applicationUrl": "https://job-boards.greenhouse.io/eve/jobs/4204352009",
+        "startedAt": "2026-12-17T16:40:00-05:00",
+        "endedAt": "2026-12-17T16:40:50-05:00",
+        "outcome": "paused-tab-in-background",
+        "submitted": false,
+        "pageTitle": "Job Application for Solutions Engineer at Eve",
+        "jobDescriptionMarkdown": "## What You'll Do\n\n- **Solution Design:** Collaborate with Eve's Sales and Success teams to understand customer needs and design tailored solutions.\n- **Pilot Strategy & Execution:** Co-own product and technical evaluations with sales, define scope, environments, dependencies, and success criteria.\n- **Technical Liaison:** Translate customer workflows into scalable integration designs, define data mappings and API strategies.\n- **Security & Enterprise Readiness:** Guide customers through enterprise-grade reviews, security questionnaires, and compliance alignment.\n\n### What We're Looking For\n\n- Strong command of SaaS architectures, APIs, authentication models, and data integration patterns.\n- Experienced in technical discovery, pilots, and evaluations that drive deal success.",
+        "counts": {
+          "total": 8,
+          "filled": 4,
+          "skipped": 0,
+          "unmatched": 4,
+          "error": 0
+        },
+        "qaLog": [
+          {
+            "fieldName": "First Name",
+            "section": "",
+            "fieldType": "TextInput",
+            "status": "filled",
+            "answer": "Berel",
+            "answerDisplay": "Berel",
+            "answerId": 0
+          },
+          {
+            "fieldName": "Last Name",
+            "section": "",
+            "fieldType": "TextInput",
+            "status": "filled",
+            "answer": "Test",
+            "answerDisplay": "Test",
+            "answerId": 2
+          },
+          {
+            "fieldName": "Email",
+            "section": "",
+            "fieldType": "TextInput",
+            "status": "filled",
+            "answer": "berel.test@example.com",
+            "answerDisplay": "berel.test@example.com",
+            "answerId": 7
+          },
+          {
+            "fieldName": "Phone",
+            "section": "",
+            "fieldType": "TextInput",
+            "status": "filled",
+            "answer": "(555) 010-2026",
+            "answerDisplay": "(555) 010-2026",
+            "answerId": 10
+          },
+          {
+            "fieldName": "Resume/CV",
+            "section": "",
+            "fieldType": "SingleFileUpload",
+            "status": "unmatched",
+            "answer": null,
+            "answerDisplay": "",
+            "answerId": null
+          },
+          {
+            "fieldName": "LinkedIn Profile",
+            "section": "",
+            "fieldType": "TextInput",
+            "status": "unmatched",
+            "answer": null,
+            "answerDisplay": "",
+            "answerId": null
+          },
+          {
+            "fieldName": "What is your desired salary?",
+            "section": "",
+            "fieldType": "TextInput",
+            "status": "unmatched",
+            "answer": null,
+            "answerDisplay": "",
+            "answerId": null
+          },
+          {
+            "fieldName": "Are you legally authorized to work in the United States?",
+            "section": "",
+            "fieldType": "SimpleDropdown",
+            "status": "unmatched",
+            "answer": null,
+            "answerDisplay": "",
+            "answerId": null
+          }
+        ]
+      }
+    ]
+  }
+}

@@ -1,0 +1,683 @@
+[
+  {
+    "site": "https://ats.rippling.com/loop/jobs/1ab08408-a5a3-4020-af4d-c2c20706fa0d",
+    "ats": "unknown",
+    "inputUrl": "https://ats.rippling.com/loop/jobs/1ab08408-a5a3-4020-af4d-c2c20706fa0d",
+    "status": "ok",
+    "error": null,
+    "url": "https://ats.rippling.com/loop/jobs/1ab08408-a5a3-4020-af4d-c2c20706fa0d/apply?jobBoardSlug=loop&jobId=1ab08408-a5a3-4020-af4d-c2c20706fa0d&step=application",
+    "title": "Apply - Client Operations Associate I",
+    "shadowHosts": [],
+    "visibleIframes": [],
+    "methodA": {
+      "count": 0,
+      "fields": []
+    },
+    "methodB": {
+      "count": 17,
+      "fields": [
+        {
+          "fieldName": "",
+          "via": "none",
+          "fieldType": "SingleFileUpload",
+          "control": "input[data-testid=\"input-resume\"]"
+        },
+        {
+          "fieldName": "First name",
+          "via": "aria-labelledby",
+          "fieldType": "TextInput",
+          "control": "input[data-testid=\"input-first_name\"]"
+        },
+        {
+          "fieldName": "Last name",
+          "via": "aria-labelledby",
+          "fieldType": "TextInput",
+          "control": "input[data-testid=\"input-last_name\"]"
+        },
+        {
+          "fieldName": "Email",
+          "via": "aria-labelledby",
+          "fieldType": "TextInput",
+          "control": "input[data-testid=\"input-email\"]"
+        },
+        {
+          "fieldName": "Pronouns",
+          "via": "aria-labelledby",
+          "fieldType": "SimpleDropdown",
+          "control": "input[data-testid=\"input-select-search-input\"]"
+        },
+        {
+          "fieldName": "Current company",
+          "via": "aria-labelledby",
+          "fieldType": "TextInput",
+          "control": "input[data-testid=\"input-current_company\"]"
+        },
+        {
+          "fieldName": "Search",
+          "via": "aria-label",
+          "fieldType": "SimpleDropdown",
+          "control": "input[data-testid=\"input-select-search-input\"]"
+        },
+        {
+          "fieldName": "Phone number",
+          "via": "aria-labelledby",
+          "fieldType": "TextInput",
+          "control": "input[data-testid=\"input-phone_number\"]"
+        },
+        {
+          "fieldName": "Location",
+          "via": "aria-labelledby",
+          "fieldType": "TextInput",
+          "control": "input[data-testid=\"input-undefined\"]"
+        },
+        {
+          "fieldName": "LinkedIn Link",
+          "via": "aria-labelledby",
+          "fieldType": "TextInput",
+          "control": "input[data-testid=\"input-linkedin_link\"]"
+        },
+        {
+          "fieldName": "Website link",
+          "via": "aria-labelledby",
+          "fieldType": "TextInput",
+          "control": "input[data-testid=\"input-website_link\"]"
+        },
+        {
+          "fieldName": "",
+          "via": "none",
+          "fieldType": "SingleFileUpload",
+          "control": "input[data-testid=\"input-cover_letter\"]"
+        },
+        {
+          "fieldName": "Gender",
+          "via": "aria-labelledby",
+          "fieldType": "SimpleDropdown",
+          "control": "div.etc2niq6"
+        },
+        {
+          "fieldName": "Please identify your race",
+          "via": "aria-labelledby",
+          "fieldType": "SimpleDropdown",
+          "control": "input[data-testid=\"input-select-search-input\"]"
+        },
+        {
+          "fieldName": "Are you Hispanic/Latino?",
+          "via": "aria-labelledby",
+          "fieldType": "SimpleDropdown",
+          "control": "div.etc2niq6"
+        },
+        {
+          "fieldName": "Veteran Status",
+          "via": "aria-labelledby",
+          "fieldType": "SimpleDropdown",
+          "control": "div.etc2niq6"
+        },
+        {
+          "fieldName": "",
+          "via": "none",
+          "fieldType": "BooleanRadio",
+          "control": "div[data-testid=\"sms_opt_in\"]"
+        }
+      ]
+    },
+    "methodC": {
+      "formRootSelector": "form",
+      "widgetLibraries": [
+        "rippling-ui"
+      ],
+      "count": 17,
+      "fields": [
+        {
+          "fieldName": "The résumé will be parsed to fill in the application details",
+          "titleSource": "structural-label-el",
+          "confidence": 0.86,
+          "fieldType": "SingleFileUpload",
+          "widgetKind": "custom-file-dropzone",
+          "section": "",
+          "required": false,
+          "inShadowDom": false,
+          "containerSelector": "div.eun831x6",
+          "controlSelector": "input[data-testid=\"input-resume\"]",
+          "anomalies": [
+            "hidden-file-input"
+          ]
+        },
+        {
+          "fieldName": "First name",
+          "titleSource": "aria-labelledby",
+          "confidence": 0.95,
+          "fieldType": "TextInput",
+          "widgetKind": "native-text",
+          "section": "",
+          "required": true,
+          "inShadowDom": false,
+          "containerSelector": "div[data-testid=\"field\"]",
+          "controlSelector": "input[data-testid=\"input-first_name\"]",
+          "anomalies": []
+        },
+        {
+          "fieldName": "Last name",
+          "titleSource": "aria-labelledby",
+          "confidence": 0.95,
+          "fieldType": "TextInput",
+          "widgetKind": "native-text",
+          "section": "",
+          "required": true,
+          "inShadowDom": false,
+          "containerSelector": "div[data-testid=\"field\"]",
+          "controlSelector": "input[data-testid=\"input-last_name\"]",
+          "anomalies": []
+        },
+        {
+          "fieldName": "Email",
+          "titleSource": "aria-labelledby",
+          "confidence": 0.95,
+          "fieldType": "TextInput",
+          "widgetKind": "native-text",
+          "section": "",
+          "required": true,
+          "inShadowDom": false,
+          "containerSelector": "div[data-testid=\"field\"]",
+          "controlSelector": "input[data-testid=\"input-email\"]",
+          "anomalies": []
+        },
+        {
+          "fieldName": "Pronouns",
+          "titleSource": "aria-labelledby",
+          "confidence": 0.95,
+          "fieldType": "SimpleDropdown",
+          "widgetKind": "aria-combobox",
+          "section": "",
+          "required": false,
+          "inShadowDom": false,
+          "containerSelector": "div[data-testid=\"pronouns_strategy\"]",
+          "controlSelector": "input[data-testid=\"input-select-search-input\"]",
+          "anomalies": [
+            "custom-dropdown-requires-click-or-type"
+          ]
+        },
+        {
+          "fieldName": "Current company",
+          "titleSource": "aria-labelledby",
+          "confidence": 0.95,
+          "fieldType": "TextInput",
+          "widgetKind": "native-text",
+          "section": "",
+          "required": false,
+          "inShadowDom": false,
+          "containerSelector": "div[data-testid=\"field\"]",
+          "controlSelector": "input[data-testid=\"input-current_company\"]",
+          "anomalies": []
+        },
+        {
+          "fieldName": "iHZ0GM bKv",
+          "titleSource": "name-attr",
+          "confidence": 0.5,
+          "fieldType": "SimpleDropdown",
+          "widgetKind": "aria-combobox",
+          "section": "",
+          "required": true,
+          "inShadowDom": false,
+          "containerSelector": "div[data-testid=\"phone_number-code\"]",
+          "controlSelector": "input[data-testid=\"input-select-search-input\"]",
+          "anomalies": [
+            "low-confidence-title",
+            "custom-dropdown-requires-click-or-type"
+          ]
+        },
+        {
+          "fieldName": "Phone number",
+          "titleSource": "structural-label-el",
+          "confidence": 0.86,
+          "fieldType": "SimpleDropdown",
+          "widgetKind": "aria-combobox",
+          "section": "",
+          "required": true,
+          "inShadowDom": false,
+          "containerSelector": "div[data-testid=\"field\"]",
+          "controlSelector": "input[data-testid=\"input-select-search-input\"]",
+          "anomalies": [
+            "custom-dropdown-requires-click-or-type"
+          ]
+        },
+        {
+          "fieldName": "Location",
+          "titleSource": "aria-labelledby",
+          "confidence": 0.95,
+          "fieldType": "SimpleDropdown",
+          "widgetKind": "aria-combobox",
+          "section": "",
+          "required": true,
+          "inShadowDom": false,
+          "containerSelector": "div[data-testid=\"field\"]",
+          "controlSelector": "input[data-testid=\"input-undefined\"]",
+          "anomalies": [
+            "custom-dropdown-requires-click-or-type"
+          ]
+        },
+        {
+          "fieldName": "LinkedIn Link",
+          "titleSource": "aria-labelledby",
+          "confidence": 0.95,
+          "fieldType": "TextInput",
+          "widgetKind": "native-text",
+          "section": "",
+          "required": false,
+          "inShadowDom": false,
+          "containerSelector": "div[data-testid=\"field\"]",
+          "controlSelector": "input[data-testid=\"input-linkedin_link\"]",
+          "anomalies": []
+        },
+        {
+          "fieldName": "Website link",
+          "titleSource": "aria-labelledby",
+          "confidence": 0.95,
+          "fieldType": "TextInput",
+          "widgetKind": "native-text",
+          "section": "",
+          "required": false,
+          "inShadowDom": false,
+          "containerSelector": "div[data-testid=\"field\"]",
+          "controlSelector": "input[data-testid=\"input-website_link\"]",
+          "anomalies": []
+        },
+        {
+          "fieldName": "Cover letter",
+          "titleSource": "preceding-sibling",
+          "confidence": 0.78,
+          "fieldType": "SingleFileUpload",
+          "widgetKind": "custom-file-dropzone",
+          "section": "",
+          "required": false,
+          "inShadowDom": false,
+          "containerSelector": "div.eun831x6",
+          "controlSelector": "input[data-testid=\"input-cover_letter\"]",
+          "anomalies": [
+            "hidden-file-input"
+          ]
+        },
+        {
+          "fieldName": "Gender",
+          "titleSource": "aria-labelledby",
+          "confidence": 0.95,
+          "fieldType": "SimpleDropdown",
+          "widgetKind": "aria-combobox",
+          "section": "",
+          "required": false,
+          "inShadowDom": false,
+          "containerSelector": "div[data-testid=\"field\"]",
+          "controlSelector": "div.etc2niq6",
+          "anomalies": [
+            "custom-dropdown-requires-click-or-type"
+          ]
+        },
+        {
+          "fieldName": "Please identify your race",
+          "titleSource": "aria-labelledby",
+          "confidence": 0.95,
+          "fieldType": "SimpleDropdown",
+          "widgetKind": "aria-combobox",
+          "section": "",
+          "required": false,
+          "inShadowDom": false,
+          "containerSelector": "div[data-testid=\"eeoc.race\"]",
+          "controlSelector": "input[data-testid=\"input-select-search-input\"]",
+          "anomalies": [
+            "custom-dropdown-requires-click-or-type"
+          ]
+        },
+        {
+          "fieldName": "Are you Hispanic/Latino?",
+          "titleSource": "aria-labelledby",
+          "confidence": 0.95,
+          "fieldType": "SimpleDropdown",
+          "widgetKind": "aria-combobox",
+          "section": "",
+          "required": false,
+          "inShadowDom": false,
+          "containerSelector": "div[data-testid=\"field\"]",
+          "controlSelector": "div.etc2niq6",
+          "anomalies": [
+            "custom-dropdown-requires-click-or-type"
+          ]
+        },
+        {
+          "fieldName": "Veteran Status",
+          "titleSource": "aria-labelledby",
+          "confidence": 0.95,
+          "fieldType": "SimpleDropdown",
+          "widgetKind": "aria-combobox",
+          "section": "",
+          "required": false,
+          "inShadowDom": false,
+          "containerSelector": "div[data-testid=\"field\"]",
+          "controlSelector": "div.etc2niq6",
+          "anomalies": [
+            "custom-dropdown-requires-click-or-type"
+          ]
+        },
+        {
+          "fieldName": "Yes - I consent to receiving text messages",
+          "titleSource": "structural-label-el",
+          "confidence": 0.86,
+          "fieldType": "BooleanRadio",
+          "widgetKind": "radio-boolean",
+          "section": "",
+          "required": false,
+          "inShadowDom": false,
+          "containerSelector": "div.paddingX--16",
+          "controlSelector": "input[data-testid=\"radio-sms_opt_in\"]",
+          "anomalies": []
+        }
+      ]
+    },
+    "methodD": {
+      "url": "https://ats.rippling.com/loop/jobs/1ab08408-a5a3-4020-af4d-c2c20706fa0d/apply?jobBoardSlug=loop&jobId=1ab08408-a5a3-4020-af4d-c2c20706fa0d&step=application",
+      "host": "ats.rippling.com",
+      "title": "Apply - Client Operations Associate I",
+      "formRootSelector": "form",
+      "widgetLibraries": [
+        "rippling-ui"
+      ],
+      "usesShadowDom": false,
+      "shadowHosts": [],
+      "visibleIframes": [],
+      "containerPatterns": [
+        {
+          "selector": "div[data-testid=\"field\"]",
+          "count": 11
+        },
+        {
+          "selector": "div.eun831x6",
+          "count": 2
+        },
+        {
+          "selector": "div[data-testid=\"pronouns_strategy\"]",
+          "count": 1
+        },
+        {
+          "selector": "div[data-testid=\"phone_number-code\"]",
+          "count": 1
+        },
+        {
+          "selector": "div[data-testid=\"eeoc.race\"]",
+          "count": 1
+        },
+        {
+          "selector": "div.paddingX--16",
+          "count": 1
+        }
+      ],
+      "summary": {
+        "totalFields": 17,
+        "highConfidenceTitles": 15,
+        "customWidgetCount": 10,
+        "missingTitles": 0,
+        "inShadowCount": 0,
+        "recommendedAdapterMode": "thin-custom-adapter"
+      },
+      "anomalies": [],
+      "fields": [
+        {
+          "fieldName": "The résumé will be parsed to fill in the application details",
+          "titleSource": "structural-label-el",
+          "confidence": 0.86,
+          "fieldType": "SingleFileUpload",
+          "widgetKind": "custom-file-dropzone",
+          "section": "",
+          "required": false,
+          "inShadowDom": false,
+          "containerSelector": "div.eun831x6",
+          "controlSelector": "input[data-testid=\"input-resume\"]",
+          "anomalies": [
+            "hidden-file-input"
+          ],
+          "ariaConfirmed": false
+        },
+        {
+          "fieldName": "First name",
+          "titleSource": "aria-labelledby",
+          "confidence": 0.99,
+          "fieldType": "TextInput",
+          "widgetKind": "native-text",
+          "section": "",
+          "required": true,
+          "inShadowDom": false,
+          "containerSelector": "div[data-testid=\"field\"]",
+          "controlSelector": "input[data-testid=\"input-first_name\"]",
+          "anomalies": [],
+          "ariaConfirmed": true
+        },
+        {
+          "fieldName": "Last name",
+          "titleSource": "aria-labelledby",
+          "confidence": 0.99,
+          "fieldType": "TextInput",
+          "widgetKind": "native-text",
+          "section": "",
+          "required": true,
+          "inShadowDom": false,
+          "containerSelector": "div[data-testid=\"field\"]",
+          "controlSelector": "input[data-testid=\"input-last_name\"]",
+          "anomalies": [],
+          "ariaConfirmed": true
+        },
+        {
+          "fieldName": "Email",
+          "titleSource": "aria-labelledby",
+          "confidence": 0.99,
+          "fieldType": "TextInput",
+          "widgetKind": "native-text",
+          "section": "",
+          "required": true,
+          "inShadowDom": false,
+          "containerSelector": "div[data-testid=\"field\"]",
+          "controlSelector": "input[data-testid=\"input-email\"]",
+          "anomalies": [],
+          "ariaConfirmed": true
+        },
+        {
+          "fieldName": "Pronouns",
+          "titleSource": "aria-labelledby",
+          "confidence": 0.99,
+          "fieldType": "SimpleDropdown",
+          "widgetKind": "aria-combobox",
+          "section": "",
+          "required": false,
+          "inShadowDom": false,
+          "containerSelector": "div[data-testid=\"pronouns_strategy\"]",
+          "controlSelector": "input[data-testid=\"input-select-search-input\"]",
+          "anomalies": [
+            "custom-dropdown-requires-click-or-type"
+          ],
+          "ariaConfirmed": true
+        },
+        {
+          "fieldName": "Current company",
+          "titleSource": "aria-labelledby",
+          "confidence": 0.99,
+          "fieldType": "TextInput",
+          "widgetKind": "native-text",
+          "section": "",
+          "required": false,
+          "inShadowDom": false,
+          "containerSelector": "div[data-testid=\"field\"]",
+          "controlSelector": "input[data-testid=\"input-current_company\"]",
+          "anomalies": [],
+          "ariaConfirmed": true
+        },
+        {
+          "fieldName": "iHZ0GM bKv",
+          "titleSource": "name-attr",
+          "confidence": 0.5,
+          "fieldType": "SimpleDropdown",
+          "widgetKind": "aria-combobox",
+          "section": "",
+          "required": true,
+          "inShadowDom": false,
+          "containerSelector": "div[data-testid=\"phone_number-code\"]",
+          "controlSelector": "input[data-testid=\"input-select-search-input\"]",
+          "anomalies": [
+            "low-confidence-title",
+            "custom-dropdown-requires-click-or-type"
+          ],
+          "ariaConfirmed": false
+        },
+        {
+          "fieldName": "Phone number",
+          "titleSource": "structural-label-el",
+          "confidence": 0.9,
+          "fieldType": "SimpleDropdown",
+          "widgetKind": "aria-combobox",
+          "section": "",
+          "required": true,
+          "inShadowDom": false,
+          "containerSelector": "div[data-testid=\"field\"]",
+          "controlSelector": "input[data-testid=\"input-select-search-input\"]",
+          "anomalies": [
+            "custom-dropdown-requires-click-or-type"
+          ],
+          "ariaConfirmed": true
+        },
+        {
+          "fieldName": "Location",
+          "titleSource": "aria-labelledby",
+          "confidence": 0.99,
+          "fieldType": "SimpleDropdown",
+          "widgetKind": "aria-combobox",
+          "section": "",
+          "required": true,
+          "inShadowDom": false,
+          "containerSelector": "div[data-testid=\"field\"]",
+          "controlSelector": "input[data-testid=\"input-undefined\"]",
+          "anomalies": [
+            "custom-dropdown-requires-click-or-type"
+          ],
+          "ariaConfirmed": true
+        },
+        {
+          "fieldName": "LinkedIn Link",
+          "titleSource": "aria-labelledby",
+          "confidence": 0.99,
+          "fieldType": "TextInput",
+          "widgetKind": "native-text",
+          "section": "",
+          "required": false,
+          "inShadowDom": false,
+          "containerSelector": "div[data-testid=\"field\"]",
+          "controlSelector": "input[data-testid=\"input-linkedin_link\"]",
+          "anomalies": [],
+          "ariaConfirmed": true
+        },
+        {
+          "fieldName": "Website link",
+          "titleSource": "aria-labelledby",
+          "confidence": 0.99,
+          "fieldType": "TextInput",
+          "widgetKind": "native-text",
+          "section": "",
+          "required": false,
+          "inShadowDom": false,
+          "containerSelector": "div[data-testid=\"field\"]",
+          "controlSelector": "input[data-testid=\"input-website_link\"]",
+          "anomalies": [],
+          "ariaConfirmed": true
+        },
+        {
+          "fieldName": "Cover letter",
+          "titleSource": "preceding-sibling",
+          "confidence": 0.78,
+          "fieldType": "SingleFileUpload",
+          "widgetKind": "custom-file-dropzone",
+          "section": "",
+          "required": false,
+          "inShadowDom": false,
+          "containerSelector": "div.eun831x6",
+          "controlSelector": "input[data-testid=\"input-cover_letter\"]",
+          "anomalies": [
+            "hidden-file-input"
+          ],
+          "ariaConfirmed": false
+        },
+        {
+          "fieldName": "Gender",
+          "titleSource": "aria-labelledby",
+          "confidence": 0.99,
+          "fieldType": "SimpleDropdown",
+          "widgetKind": "aria-combobox",
+          "section": "",
+          "required": false,
+          "inShadowDom": false,
+          "containerSelector": "div[data-testid=\"field\"]",
+          "controlSelector": "div.etc2niq6",
+          "anomalies": [
+            "custom-dropdown-requires-click-or-type"
+          ],
+          "ariaConfirmed": true
+        },
+        {
+          "fieldName": "Please identify your race",
+          "titleSource": "aria-labelledby",
+          "confidence": 0.99,
+          "fieldType": "SimpleDropdown",
+          "widgetKind": "aria-combobox",
+          "section": "",
+          "required": false,
+          "inShadowDom": false,
+          "containerSelector": "div[data-testid=\"eeoc.race\"]",
+          "controlSelector": "input[data-testid=\"input-select-search-input\"]",
+          "anomalies": [
+            "custom-dropdown-requires-click-or-type"
+          ],
+          "ariaConfirmed": true
+        },
+        {
+          "fieldName": "Are you Hispanic/Latino?",
+          "titleSource": "aria-labelledby",
+          "confidence": 0.99,
+          "fieldType": "SimpleDropdown",
+          "widgetKind": "aria-combobox",
+          "section": "",
+          "required": false,
+          "inShadowDom": false,
+          "containerSelector": "div[data-testid=\"field\"]",
+          "controlSelector": "div.etc2niq6",
+          "anomalies": [
+            "custom-dropdown-requires-click-or-type"
+          ],
+          "ariaConfirmed": true
+        },
+        {
+          "fieldName": "Veteran Status",
+          "titleSource": "aria-labelledby",
+          "confidence": 0.99,
+          "fieldType": "SimpleDropdown",
+          "widgetKind": "aria-combobox",
+          "section": "",
+          "required": false,
+          "inShadowDom": false,
+          "containerSelector": "div[data-testid=\"field\"]",
+          "controlSelector": "div.etc2niq6",
+          "anomalies": [
+            "custom-dropdown-requires-click-or-type"
+          ],
+          "ariaConfirmed": true
+        },
+        {
+          "fieldName": "Yes - I consent to receiving text messages",
+          "titleSource": "structural-label-el",
+          "confidence": 0.86,
+          "fieldType": "BooleanRadio",
+          "widgetKind": "radio-boolean",
+          "section": "",
+          "required": false,
+          "inShadowDom": false,
+          "containerSelector": "div.paddingX--16",
+          "controlSelector": "input[data-testid=\"radio-sms_opt_in\"]",
+          "anomalies": [],
+          "ariaConfirmed": false
+        }
+      ]
+    }
+  }
+]
