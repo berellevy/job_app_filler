@@ -103,11 +103,21 @@ export function scanGenericFields(
 ): InternalField[] {
   const drafts: DraftField[] = []
   const claimed = new Set<HTMLElement>()
+  const forms = applicationForms(documentRef)
+  if (adapterName === 'generic' && forms.length === 0) {
+    return []
+  }
+  const roots: ParentNode[] =
+    adapterName === 'generic' ? forms : [documentRef]
+  const queryScoped = <T extends Element>(selector: string): T[] =>
+    roots.flatMap((root) => queryAll<T>(root, selector))
+  const allowed = (element: HTMLElement): boolean =>
+    !isHiddenControl(element) &&
+    (adapterName !== 'generic' || !isExcludedGenericControl(element))
 
-  const radios = queryAll<HTMLInputElement>(
-    documentRef,
+  const radios = queryScoped<HTMLInputElement>(
     'input[type="radio"]'
-  ).filter((input) => !isHiddenControl(input))
+  ).filter((input) => allowed(input))
   const radioGroups = new Map<string, HTMLInputElement[]>()
   for (const radio of radios) {
     const key = groupKey(radio)
@@ -136,10 +146,9 @@ export function scanGenericFields(
     })
   }
 
-  const checkboxes = queryAll<HTMLInputElement>(
-    documentRef,
+  const checkboxes = queryScoped<HTMLInputElement>(
     'input[type="checkbox"]'
-  ).filter((input) => !isHiddenControl(input) && input.tabIndex !== -1)
+  ).filter((input) => allowed(input) && input.tabIndex !== -1)
   const checkboxGroups = new Map<string, HTMLInputElement[]>()
   for (const checkbox of checkboxes) {
     const key = checkbox.name && checkbox.name.length > 0 ? checkbox.name : ''
@@ -201,8 +210,8 @@ export function scanGenericFields(
     })
   }
 
-  for (const select of queryAll<HTMLSelectElement>(documentRef, 'select')) {
-    if (isHiddenControl(select) || claimed.has(select)) {
+  for (const select of queryScoped<HTMLSelectElement>('select')) {
+    if (!allowed(select) || claimed.has(select)) {
       continue
     }
     claimed.add(select)
@@ -229,8 +238,8 @@ export function scanGenericFields(
     })
   }
 
-  for (const textarea of queryAll<HTMLTextAreaElement>(documentRef, 'textarea')) {
-    if (isHiddenControl(textarea) || claimed.has(textarea)) {
+  for (const textarea of queryScoped<HTMLTextAreaElement>('textarea')) {
+    if (!allowed(textarea) || claimed.has(textarea)) {
       continue
     }
     claimed.add(textarea)
@@ -247,11 +256,11 @@ export function scanGenericFields(
     })
   }
 
-  for (const input of queryAll<HTMLInputElement>(documentRef, 'input')) {
+  for (const input of queryScoped<HTMLInputElement>('input')) {
     const type = (input.getAttribute('type') || 'text').toLowerCase()
     if (
       SKIP_INPUT_TYPES.has(type) ||
-      isHiddenControl(input) ||
+      !allowed(input) ||
       isInternalDropdownSearch(input) ||
       claimed.has(input) ||
       type === 'radio' ||
@@ -285,13 +294,12 @@ export function scanGenericFields(
     })
   }
 
-  for (const combo of queryAll<HTMLElement>(
-    documentRef,
-    '[role="combobox"], [aria-haspopup="listbox"]'
+  for (const combo of roots.flatMap((root) =>
+    queryAll<HTMLElement>(root, '[role="combobox"], [aria-haspopup="listbox"]')
   )) {
     if (
       claimed.has(combo) ||
-      isHiddenControl(combo) ||
+      !allowed(combo) ||
       isInternalDropdownSearch(combo)
     ) {
       continue
@@ -318,6 +326,9 @@ export function scanGenericFields(
   }
 
   const ordered = sortByDomOrder(drafts)
+  if (adapterName === 'generic' && ordered.length < 3) {
+    return []
+  }
   return assignStableIds(adapterName, ordered).map((draft) => ({
     id: draft.id,
     label: draft.label,
@@ -331,14 +342,63 @@ export function scanGenericFields(
   }))
 }
 
+const APPLICATION_HINT =
+  /\b(name|email|phone|resume|cv|cover.?letter|linkedin|portfolio|application|apply)\b/i
+
+function isExcludedGenericControl(element: HTMLElement): boolean {
+  if (
+    element.closest(
+      'nav, header, footer, [role="search"], [role="navigation"], [role="banner"], [role="contentinfo"]'
+    )
+  ) {
+    return true
+  }
+  const type = (element.getAttribute('type') || '').toLowerCase()
+  if (type === 'search') {
+    return true
+  }
+  const haystack = [
+    element.getAttribute('name') || '',
+    element.id || '',
+    element.getAttribute('placeholder') || '',
+    element.getAttribute('aria-label') || '',
+    element.className.toString(),
+  ]
+    .join(' ')
+    .toLowerCase()
+  return /\b(newsletter|subscribe|cookie|consent|login|signin|sign-in|password-reset)\b/.test(
+    haystack
+  )
+}
+
+function isApplicationForm(form: HTMLFormElement): boolean {
+  const context = `${form.id} ${form.className} ${form.getAttribute('action') || ''} ${form.getAttribute('aria-label') || ''}`
+  if (/\b(apply|application|job)\b/i.test(context)) {
+    return true
+  }
+  if (form.querySelector('input[type="file"]')) {
+    return true
+  }
+  const labels = Array.from(form.querySelectorAll('label, legend, input, textarea, select'))
+    .map((node) =>
+      [
+        node.getAttribute('name') || '',
+        node.getAttribute('aria-label') || '',
+        node.textContent || '',
+      ].join(' ')
+    )
+    .join(' ')
+  return APPLICATION_HINT.test(labels)
+}
+
+function applicationForms(documentRef: Document): HTMLFormElement[] {
+  return Array.from(documentRef.querySelectorAll('form')).filter(isApplicationForm)
+}
+
 export function hasMeaningfulGenericFields(
   documentRef: Document = document
 ): boolean {
-  const fields = scanGenericFields(documentRef)
-  if (fields.length >= 2) {
-    return true
-  }
-  return Boolean(documentRef.querySelector('form')) && fields.length >= 1
+  return scanGenericFields(documentRef).length >= 3
 }
 
 export const genericAdapter: SiteAdapter = {

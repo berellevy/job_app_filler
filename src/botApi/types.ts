@@ -67,6 +67,9 @@ export interface JafFieldFillOutcome {
 
 export interface JafFillResult {
   adapter: JafAdapterName
+  status?: 'ok' | 'blocked' | 'error'
+  error?: string
+  bridgeError?: string
   filledCount: number
   unfilledCount: number
   errorCount: number
@@ -92,6 +95,8 @@ export interface JafStatusResult {
   adapter: JafAdapterName
   url: string
   isFilling: boolean
+  isActiveTab: boolean
+  bridgeError?: string
   totalFields: number
   filledCount: number
   unfilledCount: number
@@ -130,6 +135,7 @@ export interface AnswerLookupHit {
   matchedScore?: number
   answer?: JafFieldValue
 }
+
 
 export type AnswerLookupFn = (
   queries: AnswerLookupQuery[]

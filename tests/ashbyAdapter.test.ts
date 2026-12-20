@@ -2,9 +2,30 @@ import { beforeEach, describe, expect, it } from 'vitest'
 import { scanAshbyFields } from '../src/botApi/adapters/ashby'
 import { mountFixture } from './helpers'
 
+function enableAshbyYesNoState(): void {
+  document
+    .querySelectorAll<HTMLButtonElement>(
+      '.ashby-application-form-input-yesno-option'
+    )
+    .forEach((button) => {
+      button.addEventListener('click', () => {
+        const group = button.closest('.ashby-application-form-input-yesno')
+        group
+          ?.querySelectorAll('.ashby-application-form-input-yesno-option')
+          .forEach((option) => {
+            option.setAttribute(
+              'aria-pressed',
+              option === button ? 'true' : 'false'
+            )
+          })
+      })
+    })
+}
+
 describe('Ashby adapter', () => {
   beforeEach(() => {
     mountFixture('ashby.html')
+    enableAshbyYesNoState()
   })
 
   it('scans Ashby React application fields including Yes/No toggles', () => {

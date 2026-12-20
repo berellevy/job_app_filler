@@ -1,12 +1,11 @@
-const REQUIRED_MARKERS = /[*✱]|required/gi
-
 export function normalizeText(value: string | null | undefined): string {
   return (value || '').replace(/\s+/g, ' ').trim()
 }
 
 export function normalizeLabel(value: string | null | undefined): string {
   return normalizeText(value)
-    .replace(REQUIRED_MARKERS, '')
+    .replace(/[*✱]/g, '')
+    .replace(/\brequired\b\s*$/i, '')
     .replace(/[:：]\s*$/, '')
     .trim()
 }

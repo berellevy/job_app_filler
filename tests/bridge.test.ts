@@ -11,24 +11,36 @@ describe('MAIN world <-> isolated bridge', () => {
     stop = undefined
   })
 
-  it('round-trips ping and lookupAnswers with correlation IDs', async () => {
+  it('round-trips ping and metadata over the private bridge', async () => {
     stop = startIsolatedBridge({
       ping: async () => ({ ready: true }),
-      lookupAnswers: async (queries) =>
+      matchMetadata: async (queries) =>
         lookupStoredAnswers(queries, [
           { fieldName: 'Email', answer: 'bridge@example.com' },
         ]),
+      fillKnown: async () => ({
+        adapter: 'generic',
+        filledCount: 0,
+        unfilledCount: 0,
+        errorCount: 0,
+        results: [],
+        fields: [],
+        filled: [],
+        unmatched: [],
+        failed: [],
+      }),
     })
 
+    await new Promise((resolve) => setTimeout(resolve, 20))
     const client = new MainWorldBridgeClient(1000)
     await expect(client.send('ping')).resolves.toEqual({ ready: true })
     const hits = await client.send<
       Array<{ id: string; hasStoredAnswer: boolean; answer?: unknown }>
-    >('lookupAnswers', [
+    >('matchMetadata', [
       { id: 'email-1', label: 'Email', fieldType: 'email' },
     ])
     expect(hits[0]?.hasStoredAnswer).toBe(true)
-    expect(hits[0]?.answer).toBe('bridge@example.com')
+    expect(hits[0]?.answer).toBeUndefined()
   })
 
   it('times out when the isolated bridge is not listening', async () => {

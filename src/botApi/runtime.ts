@@ -1,4 +1,5 @@
 import { sleep } from '@src/shared/utils/async'
+import { HIDDEN_TAB_FILL_ERROR, isActiveTab } from './activeTab'
 import { resolveAdapter } from './adapters/registry'
 import { fieldIdStableKey } from './fieldId'
 import { isEmptyValue, normalizeLabel } from './text'
@@ -63,6 +64,7 @@ function summarizeFill(
   const failed = results.filter((result) => result.status === 'error')
   return {
     adapter,
+    status: 'ok',
     filledCount: filled.length,
     unfilledCount: fields.filter((field) => field.status === 'unfilled').length,
     errorCount: failed.length,
@@ -91,6 +93,7 @@ function normalizeFillInput(
 export function createJafRuntime(options: JafRuntimeOptions): JafBotApi {
   const errorIds = new Set<string>()
   let isFilling = false
+  let bridgeError: string | undefined
 
   const documentRef = () => options.documentRef || document
   const currentUrl = () => options.url || window.location.href
@@ -107,16 +110,42 @@ export function createJafRuntime(options: JafRuntimeOptions): JafBotApi {
   }
 
   const annotate = async (fields: InternalField[]): Promise<JafField[]> => {
-    const hits = await options.lookupAnswers(
-      fields.map((field) => ({
-        id: field.id,
-        label: field.label,
-        section: field.section,
-        fieldType: field.fieldType,
-      }))
-    )
-    const byId = new Map(hits.map((hit) => [hit.id, hit]))
-    return fields.map((field) => toPublicField(field, byId.get(field.id), errorIds))
+    try {
+      const hits = await options.lookupAnswers(
+        fields.map((field) => ({
+          id: field.id,
+          label: field.label,
+          section: field.section,
+          fieldType: field.fieldType,
+        }))
+      )
+      bridgeError = undefined
+      const byId = new Map(hits.map((hit) => [hit.id, hit]))
+      return fields.map((field) => toPublicField(field, byId.get(field.id), errorIds))
+    } catch (error) {
+      bridgeError = error instanceof Error ? error.message : String(error)
+      return fields.map((field) => toPublicField(field, undefined, errorIds))
+    }
+  }
+
+  const blockedFillResult = async (
+    adapter: JafFillResult['adapter'],
+    error: string
+  ): Promise<JafFillResult> => {
+    const fields = await refreshPublicFields().catch(() => [])
+    return {
+      adapter,
+      status: error === HIDDEN_TAB_FILL_ERROR ? 'blocked' : 'error',
+      error,
+      filledCount: 0,
+      unfilledCount: fields.filter((field) => field.status === 'unfilled').length,
+      errorCount: 0,
+      results: [],
+      fields,
+      filled: [],
+      unmatched: [],
+      failed: [],
+    }
   }
 
   const refreshPublicFields = async (): Promise<JafField[]> => {
@@ -162,25 +191,45 @@ export function createJafRuntime(options: JafRuntimeOptions): JafBotApi {
       const overwrite = Boolean(fillOptions.overwrite)
       const includeDynamic = fillOptions.includeDynamic !== false
       const adapter = resolveAdapter(currentHost(), documentRef())
+      if (!isActiveTab(documentRef())) {
+        return blockedFillResult(adapter.name, HIDDEN_TAB_FILL_ERROR)
+      }
+      if (isFilling) {
+        return blockedFillResult(adapter.name, 'fill in progress')
+      }
       const results: JafFieldFillOutcome[] = []
       isFilling = true
       try {
         const attempted = new Set<string>()
         const maxIterations = includeDynamic ? DYNAMIC_FILL_MAX_ITERATIONS : 1
         for (let iteration = 0; iteration < maxIterations; iteration += 1) {
+          if (!isActiveTab(documentRef())) {
+            return blockedFillResult(adapter.name, HIDDEN_TAB_FILL_ERROR)
+          }
           const internal = scanInternal()
-          const hits = await options.lookupAnswers(
-            internal.map((field) => ({
-              id: field.id,
-              label: field.label,
-              section: field.section,
-              fieldType: field.fieldType,
-            }))
-          )
+          let hits: AnswerLookupHit[]
+          try {
+            hits = await options.lookupAnswers(
+              internal.map((field) => ({
+                id: field.id,
+                label: field.label,
+                section: field.section,
+                fieldType: field.fieldType,
+              }))
+            )
+          } catch (error) {
+            const message = error instanceof Error ? error.message : String(error)
+            bridgeError = message
+            const blocked = await blockedFillResult(adapter.name, message)
+            return { ...blocked, bridgeError: message, status: 'error' }
+          }
           const byId = new Map(hits.map((hit) => [hit.id, hit]))
           let filledThisPass = 0
 
           for (const field of internal) {
+            if (!isActiveTab(documentRef())) {
+              return blockedFillResult(adapter.name, HIDDEN_TAB_FILL_ERROR)
+            }
             if (attempted.has(field.id) && !includeDynamic) {
               continue
             }
@@ -213,15 +262,27 @@ export function createJafRuntime(options: JafRuntimeOptions): JafBotApi {
               continue
             }
             try {
+              if (hit.answer === undefined) {
+                throw new Error('Stored answer was not available to the fill engine')
+              }
               await field.fill(hit.answer ?? null)
               const refreshed = scanInternal().find((item) => item.id === field.id)
+              const filledValue = refreshed?.currentValue ?? field.currentValue
+              if (
+                !isEmptyValue(
+                  typeof hit.answer === 'number' ? String(hit.answer) : hit.answer
+                ) &&
+                isEmptyValue(filledValue)
+              ) {
+                throw new Error('Fill did not change the stored field value')
+              }
               errorIds.delete(field.id)
               results.push({
                 id: field.id,
                 fieldId: field.id,
                 label: field.label,
                 status: 'filled',
-                currentValue: refreshed?.currentValue ?? field.currentValue,
+                currentValue: filledValue,
               })
               filledThisPass += 1
             } catch (error) {
@@ -260,11 +321,20 @@ export function createJafRuntime(options: JafRuntimeOptions): JafBotApi {
 
     async fillFields(input: JafFillFieldsInput): Promise<JafFillResult> {
       const adapter = resolveAdapter(currentHost(), documentRef())
+      if (!isActiveTab(documentRef())) {
+        return blockedFillResult(adapter.name, HIDDEN_TAB_FILL_ERROR)
+      }
+      if (isFilling) {
+        return blockedFillResult(adapter.name, 'fill in progress')
+      }
       const targets = normalizeFillInput(input)
       const results: JafFieldFillOutcome[] = []
       isFilling = true
       try {
         for (const target of targets) {
+          if (!isActiveTab(documentRef())) {
+            return blockedFillResult(adapter.name, HIDDEN_TAB_FILL_ERROR)
+          }
           const field = findFieldById(scanInternal(), target.id)
           if (!field) {
             results.push({
@@ -322,6 +392,8 @@ export function createJafRuntime(options: JafRuntimeOptions): JafBotApi {
         adapter: adapter.name,
         url: currentUrl(),
         isFilling,
+        isActiveTab: isActiveTab(documentRef()),
+        bridgeError,
         totalFields: fields.length,
         filledCount,
         unfilledCount,

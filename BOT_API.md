@@ -6,6 +6,8 @@ The API is local-first: saved answers stay in the extension's Chrome storage. No
 
 **Hard safety rule:** no Bot API method clicks Next, Continue, or Submit.
 
+**Active-tab rule:** `fillKnown()` and `fillFields()` run only when `document.visibilityState === 'visible'` and `document.hidden` is false. Hidden tabs can still call `scanFields()`. A hidden-tab fill returns `status: "blocked"` and `filledCount: 0`.
+
 ## Availability
 
 After the extension loads on a supported page, wait until `window.__jaf?.ready === true`.
@@ -18,7 +20,7 @@ Supported adapters:
 | `greenhouse` | `*.greenhouse.io` |
 | `lever` | `jobs.lever.co`, `*.lever.co` |
 | `ashby` | `jobs.ashbyhq.com`, `*.ashbyhq.com` |
-| `generic` | other `https://` pages that contain a meaningful HTML form |
+| `generic` | known ATS hosts only when a job-application form is present; arbitrary sites are not injected |
 
 On generic pages with no meaningful form fields, `scanFields()` returns an empty `fields` list and does not alter the page.
 
@@ -78,7 +80,7 @@ File inputs cannot be populated from a string because of browser security rules;
 
 ### `getStatus()`
 
-Returns adapter, URL, `isFilling`, field counts, `fillProgress`, the current field list, and `remainingEmptyRequiredFields` (required fields that are still empty).
+Returns adapter, URL, `isFilling`, `isActiveTab`, field counts, `fillProgress`, the current field list, and `remainingEmptyRequiredFields` (required fields that are still empty).
 
 ## Example: Playwright / Puppeteer
 
@@ -113,11 +115,8 @@ await window.__jaf.getStatus()
 
 1. A MAIN-world content script (`botApiMain.js`, `"world": "MAIN"`) installs `window.__jaf`.
 2. The isolated content script owns Chrome storage and answers Q&A lookups.
-3. The two worlds talk over `window.postMessage` with:
-   - a fixed source tag (`jaf-bot-api`)
-   - origin checks
-   - correlation IDs
-   - timeouts
+3. The two worlds talk over a private `MessageChannel` established at startup. Raw stored answers never cross `window.postMessage`. `scanFields()` only receives `hasStoredAnswer` and `matchedScore`. `fillKnown()` runs inside the isolated content script. Forged `window.postMessage` lookup requests are ignored.
+
 
 This reuses the same MAIN-world vs isolated split as the existing injected UI script, which already needs page JS access to fill React-controlled inputs.
 

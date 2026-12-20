@@ -215,20 +215,48 @@ export async function fillYesNoButtons(
     throw new Error(`No matching Yes/No option for "${value}"`)
   }
   safeClick(match)
-  match.dispatchEvent(new MouseEvent('mousedown', { bubbles: true }))
-  match.dispatchEvent(new MouseEvent('mouseup', { bubbles: true }))
   await sleep(30)
-  const pressed = buttons.some(
-    (button) =>
-      button === match &&
-      (button.getAttribute('aria-pressed') === 'true' ||
-        button.getAttribute('aria-checked') === 'true')
-  )
-  if (!pressed) {
-    for (const button of buttons) {
-      button.setAttribute('aria-pressed', button === match ? 'true' : 'false')
-    }
+  if (!yesNoSelectionMatches(buttons, match)) {
+    throw new Error(
+      `Yes/No selection did not change to "${normalizeLabel(match.textContent) || value}"`
+    )
   }
+}
+
+function yesNoSelectionMatches(
+  buttons: HTMLElement[],
+  expected: HTMLElement
+): boolean {
+  const selected = buttons.find((button) => {
+    const className = button.className.toString().toLowerCase()
+    return (
+      button.getAttribute('aria-pressed') === 'true' ||
+      button.getAttribute('aria-checked') === 'true' ||
+      className.includes('selected') ||
+      className.includes('active')
+    )
+  })
+  if (selected === expected) {
+    return true
+  }
+  const hidden = expected
+    .closest('.ashby-application-form-input-yesno, [data-field-path]')
+    ?.querySelector<HTMLInputElement>(
+      'input[type="checkbox"][tabindex="-1"], input[type="radio"][tabindex="-1"]'
+    )
+  if (!hidden) {
+    return false
+  }
+  const wanted = (expected.getAttribute('data-option') || expected.textContent || '')
+    .trim()
+    .toLowerCase()
+  if (wanted === 'yes' || wanted === 'true') {
+    return hidden.checked
+  }
+  if (wanted === 'no' || wanted === 'false') {
+    return !hidden.checked && Boolean(selected === expected || hidden.dataset.jafNo === '1')
+  }
+  return hidden.checked
 }
 
 function visibleOptions(root: ParentNode): HTMLElement[] {

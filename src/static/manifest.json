@@ -21,8 +21,7 @@
         "https://jobs.lever.co/*",
         "https://*.lever.co/*",
         "https://jobs.ashbyhq.com/*",
-        "https://*.ashbyhq.com/*",
-        "https://*/*"
+        "https://*.ashbyhq.com/*"
       ],
       "all_frames": true
     },
@@ -37,8 +36,7 @@
         "https://jobs.lever.co/*",
         "https://*.lever.co/*",
         "https://jobs.ashbyhq.com/*",
-        "https://*.ashbyhq.com/*",
-        "https://*/*"
+        "https://*.ashbyhq.com/*"
       ],
       "all_frames": true,
       "world": "MAIN",

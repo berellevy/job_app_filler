@@ -4,6 +4,7 @@ import {
   fillCheckbox,
   fillCheckboxGroup,
   fillNativeSelect,
+  fillNativeSelectMultiple,
   fillNativeText,
   fillRadioGroup,
   optionLabel,
@@ -172,11 +173,21 @@ export function scanLeverFields(documentRef: Document = document): InternalField
         section,
         fieldType: select.multiple ? 'multiselect' : 'select',
         required: required || select.required,
-        currentValue: selected || null,
+        currentValue: select.multiple
+          ? Array.from(select.selectedOptions).map((option) =>
+              normalizeLabel(option.label || option.text)
+            )
+          : selected || null,
         options: selectOptions(select),
         elements: [select],
         name: select.name || select.getAttribute('data-qa') || select.id,
-        fill: async (value) => fillNativeSelect(select, valueToString(value)),
+        fill: async (value) => {
+          if (select.multiple) {
+            await fillNativeSelectMultiple(select, valueToStringArray(value))
+            return
+          }
+          await fillNativeSelect(select, valueToString(value))
+        },
       })
       continue
     }

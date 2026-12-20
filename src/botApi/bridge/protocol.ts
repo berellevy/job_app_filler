@@ -1,9 +1,11 @@
 export const JAF_BRIDGE_SOURCE = 'jaf-bot-api'
 export const JAF_BRIDGE_TIMEOUT_MS = 8000
+export const JAF_BRIDGE_MAX_QUERIES = 100
+export const JAF_BRIDGE_MAX_LABEL_LENGTH = 500
 
 export type JafBridgeDirection = 'main-to-isolated' | 'isolated-to-main'
 
-export type JafBridgeMethod = 'ping' | 'lookupAnswers'
+export type JafBridgeMethod = 'ping' | 'matchMetadata' | 'fillKnown'
 
 export interface JafBridgeRequest {
   source: typeof JAF_BRIDGE_SOURCE
@@ -22,6 +24,12 @@ export interface JafBridgeResponse {
   error?: string
 }
 
+export interface JafBridgeHandshake {
+  source: typeof JAF_BRIDGE_SOURCE
+  direction: 'main-to-isolated'
+  type: 'connect'
+}
+
 export function isBridgeRequest(value: unknown): value is JafBridgeRequest {
   if (!value || typeof value !== 'object') {
     return false
@@ -32,6 +40,18 @@ export function isBridgeRequest(value: unknown): value is JafBridgeRequest {
     message.direction === 'main-to-isolated' &&
     typeof message.requestId === 'string' &&
     typeof message.method === 'string'
+  )
+}
+
+export function isBridgeHandshake(value: unknown): value is JafBridgeHandshake {
+  if (!value || typeof value !== 'object') {
+    return false
+  }
+  const message = value as Partial<JafBridgeHandshake>
+  return (
+    message.source === JAF_BRIDGE_SOURCE &&
+    message.direction === 'main-to-isolated' &&
+    message.type === 'connect'
   )
 }
 
@@ -67,4 +87,27 @@ export function createRequestId(): string {
     return crypto.randomUUID()
   }
   return `jaf-${Date.now()}-${Math.random().toString(16).slice(2)}`
+}
+
+export function sanitizeAnswerQueries(data: unknown): unknown[] {
+  if (!Array.isArray(data)) {
+    return []
+  }
+  return data.slice(0, JAF_BRIDGE_MAX_QUERIES).map((item) => {
+    if (!item || typeof item !== 'object') {
+      return item
+    }
+    const query = item as { label?: unknown; section?: unknown }
+    return {
+      ...query,
+      label:
+        typeof query.label === 'string'
+          ? query.label.slice(0, JAF_BRIDGE_MAX_LABEL_LENGTH)
+          : query.label,
+      section:
+        typeof query.section === 'string'
+          ? query.section.slice(0, JAF_BRIDGE_MAX_LABEL_LENGTH)
+          : query.section,
+    }
+  })
 }

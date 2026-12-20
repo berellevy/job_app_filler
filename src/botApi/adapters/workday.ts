@@ -2,13 +2,15 @@ import { assignStableIds } from '../fieldId'
 import { extractLabel, extractSection, isRequiredControl } from '../labels'
 import {
   fillCheckbox,
+  fillCheckboxGroup,
+  fillCombobox,
   fillNativeText,
   fillRadioGroup,
   fillWorkdayDropdown,
   optionLabel,
 } from '../nativeFill'
 import { isHiddenControl } from '../safety'
-import { coerceBoolean, normalizeLabel, valueToString } from '../text'
+import { coerceBoolean, normalizeLabel, valueToString, valueToStringArray } from '../text'
 import { InternalField, JafFieldValue } from '../types'
 import { queryAll, sortByDomOrder } from '../domOrder'
 import { SiteAdapter } from './types'
@@ -67,6 +69,28 @@ export function scanWorkdayFields(
       continue
     }
 
+    const searchable = container.querySelector<HTMLElement>(
+      '[data-automation-id="multiSelectContainer"], input[aria-autocomplete="list"], [role="combobox"]'
+    )
+    if (searchable && !container.querySelector('button[aria-haspopup="listbox"]')) {
+      const selectedItem = container.querySelector(
+        '[data-automation-id="selectedItemList"] li, [data-automation-id="promptOption"]'
+      )
+      drafts.push({
+        label,
+        section,
+        fieldType: 'combobox',
+        required,
+        currentValue:
+          normalizeLabel(selectedItem?.textContent) ||
+          (searchable instanceof HTMLInputElement ? searchable.value || null : null),
+        elements: [container],
+        name: container.getAttribute('data-automation-id') || undefined,
+        fill: async (value) => fillCombobox(searchable, valueToString(value)),
+      })
+      continue
+    }
+
     const radios = queryAll<HTMLInputElement>(
       container,
       'input[type="radio"]'
@@ -96,6 +120,27 @@ export function scanWorkdayFields(
       container,
       'input[type="checkbox"]'
     ).filter((input) => !isHiddenControl(input))
+    if (checkboxes.length > 1) {
+      const selected = checkboxes
+        .filter((checkbox) => checkbox.checked)
+        .map((checkbox) => optionLabel(checkbox) || checkbox.value)
+      drafts.push({
+        label,
+        section,
+        fieldType: 'checkbox',
+        required,
+        currentValue: selected,
+        options: checkboxes.map((checkbox) => ({
+          value: checkbox.value,
+          label: optionLabel(checkbox) || checkbox.value,
+        })),
+        elements: checkboxes,
+        name: checkboxes[0].name,
+        fill: async (value) =>
+          fillCheckboxGroup(checkboxes, valueToStringArray(value)),
+      })
+      continue
+    }
     if (checkboxes.length === 1) {
       const checkbox = checkboxes[0]
       drafts.push({

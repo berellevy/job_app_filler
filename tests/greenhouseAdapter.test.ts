@@ -13,10 +13,7 @@ describe('Greenhouse adapter', () => {
     expect(labels).toContain('Country')
     expect(labels).toContain('Phone')
     expect(labels).toContain('Location (City)')
-    expect(labels).toContain('Search jobs')
     expect(labels).not.toContain('Search')
-    expect(
-      fields.find((field) => field.label === 'Search jobs')?.fieldType
-    ).toBeDefined()
+    expect(labels).toContain('Search jobs')
   })
 })
