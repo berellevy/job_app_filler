@@ -30,5 +30,5 @@ export const RegisterInputs = async (node: Node = document) => {
   if (getElement(document, searchPageXpath)) {
     return
   }
-  Promise.all(inputs.map((i) => i.autoDiscover(node)))
+  await Promise.all(inputs.map((i) => i.autoDiscover(node)))
 }

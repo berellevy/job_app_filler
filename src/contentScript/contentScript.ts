@@ -28,6 +28,27 @@ server.register('deleteAnswer', async (id: number) => {
   return answers1010.delete(id)
 })
 
+const FILL_SETTINGS_KEY = 'jafFillSettings'
+
+server.register('getFillSettings', async () => {
+  const stored = await chrome.storage.local.get(FILL_SETTINGS_KEY)
+  const settings = stored[FILL_SETTINGS_KEY] || {}
+  return {
+    autoStartOnPageLoad: settings.autoStartOnPageLoad === true,
+  }
+})
+
+server.register(
+  'setFillSettings',
+  async (settings: { autoStartOnPageLoad?: boolean }) => {
+    const next = {
+      autoStartOnPageLoad: settings?.autoStartOnPageLoad === true,
+    }
+    await chrome.storage.local.set({ [FILL_SETTINGS_KEY]: next })
+    return next
+  }
+)
+
 // inject script
 function injectScript(filePath: string) {
   const script = document.createElement('script')

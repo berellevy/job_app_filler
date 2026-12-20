@@ -10,11 +10,7 @@ import { Section } from './Section'
 import { Textarea } from './Textarea'
 import { TextInput } from './TextInput'
 
-/** Not present in job search page */
-const applicationContainerElement = getElement(
-  document,
-  `.//div[@class="application--container"]`
-)
+const APPLICATION_CONTAINER_XPATH = `.//div[@class="application--container"]`
 
 const inputs = [
   TextInput,
@@ -28,9 +24,13 @@ const inputs = [
   AddressSearchable,
 ]
 
+function getApplicationContainerElement(): HTMLElement | null {
+  return getElement(document, APPLICATION_CONTAINER_XPATH)
+}
+
 export const RegisterInputs = async (node: Node = document) => {
-  if (applicationContainerElement) {
+  if (getApplicationContainerElement()) {
     await Section.autoDiscover(node)
-    Promise.all(inputs.map((i) => i.autoDiscover(node)))
+    await Promise.all(inputs.map((input) => input.autoDiscover(node)))
   }
 }
