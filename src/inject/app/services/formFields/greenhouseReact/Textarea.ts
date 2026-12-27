@@ -1,7 +1,9 @@
 import { getElement } from "@src/shared/utils/getElements";
-import { getReactProps } from "../utils";
+import { fillReactTextInput } from "../utils";
 import { GreenhouseReactBaseInput } from "./GreenhouseReactBaseInput";
 import { xpaths } from "./xpaths";
+import { sleep } from "@src/shared/utils/async";
+import fieldFillerQueue from "@src/shared/utils/fieldFillerQueue";
 
 
 
@@ -27,13 +29,22 @@ export class Textarea extends GreenhouseReactBaseInput<any> {
     return this.inputElement.value
   }
   async fill(): Promise<void> {
-    const answers = await this.answer()
-    if (answers.length > 0) {
-      const firstAnswer = answers[0]
-      this.inputElement.value = firstAnswer.answer
-      const reactProps = getReactProps(this.inputElement)
-      reactProps?.onChange({currentTarget: this.inputElement})
-    }
-
+    await fieldFillerQueue.enqueue(async () => {
+      const answers = await this.answer()
+      if (answers.length === 0) {
+        return
+      }
+      const value = String(answers[0].answer ?? '')
+      for (let attempt = 0; attempt < 8; attempt += 1) {
+        fillReactTextInput(this.inputElement, value)
+        await sleep(80)
+        if (this.inputElement.value === value) {
+          await sleep(120)
+          if (this.inputElement.value === value) {
+            return
+          }
+        }
+      }
+    })
   }
 }

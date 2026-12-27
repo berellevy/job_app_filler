@@ -153,4 +153,18 @@ describe('page context extraction', () => {
     expect(extracted.fieldLabel).toBe('Email')
     expect(extracted.domain).toBe('acme.wd1.myworkdayjobs.com')
   })
+
+  it('title-cases Greenhouse company slugs', () => {
+    const doc = {
+      title: 'Solutions Engineer',
+      location: {
+        href: 'https://job-boards.greenhouse.io/faire/jobs/8872787002',
+        hostname: 'job-boards.greenhouse.io',
+        pathname: '/faire/jobs/8872787002',
+      },
+      querySelector: () => null,
+    } as unknown as Document
+    const extracted = extractPageContext(doc, 'LinkedIn Profile', doc.location)
+    expect(extracted.company).toBe('Faire')
+  })
 })

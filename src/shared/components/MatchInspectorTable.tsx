@@ -57,7 +57,7 @@ export const MatchInspectorTable: FC<{
           Create Q&A for this question
         </Button>
       )}
-      <Paper variant="outlined" sx={{ overflow: 'auto', maxHeight: 360 }}>
+      <Paper variant="outlined" sx={{ overflow: 'auto', maxHeight: 360, maxWidth: '100%' }}>
         <Table size="small" stickyHeader>
           <TableHead>
             <TableRow>

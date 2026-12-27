@@ -2,7 +2,9 @@ import React, { FC } from 'react'
 import { createRoot } from 'react-dom/client'
 
 import { Box, Grid, ThemeProvider } from '@mui/material'
+import { CacheProvider } from '@emotion/react'
 import { theme } from '@src/shared/utils/react'
+import { getJafEmotionCache } from './jafStyleCache'
 import { ContextProvider } from './AppContext'
 
 import { BaseFormInput } from './services/formFields/baseFormInput'
@@ -11,18 +13,20 @@ import Logo from '@src/shared/components/Logo'
 
 const Main: FC = () => {
   return (
-    <ThemeProvider theme={theme}>
-      <Box my={'4px'}>
-        <Grid container spacing={1} alignItems="center">
-          <Grid item>
-            <Logo />
+    <CacheProvider value={getJafEmotionCache()}>
+      <ThemeProvider theme={theme}>
+        <Box my={'4px'}>
+          <Grid container spacing={1} alignItems="center">
+            <Grid item>
+              <Logo />
+            </Grid>
+            <Grid item>
+              <FieldWidgetButtons />
+            </Grid>
           </Grid>
-          <Grid item>
-            <FieldWidgetButtons />
-          </Grid>
-        </Grid>
-      </Box>
-    </ThemeProvider>
+        </Box>
+      </ThemeProvider>
+    </CacheProvider>
   )
 }
 

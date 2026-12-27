@@ -21,9 +21,13 @@ export const InlineMatchInspector: FC = () => {
     }
   }
 
+  const answerSignature = editableAnswerState.answers
+    .map((answer) => `${answer.id}:${String(answer.originalAnswer.answer)}`)
+    .join('|')
+
   useEffect(() => {
     refresh()
-  }, [backend.uuid])
+  }, [backend.uuid, answerSignature])
 
   const pick = async (match: RankedMatch) => {
     const context = extractPageContext(document, backend.path.fieldName)

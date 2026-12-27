@@ -36,18 +36,23 @@ const companyFromHost = (hostname: string): string => {
   return ''
 }
 
+const titleCaseSlug = (slug: string): string =>
+  slug
+    .replace(/-/g, ' ')
+    .replace(/\b\w/g, (char) => char.toUpperCase())
+
 const companyFromPath = (hostname: string, pathname: string): string => {
   const host = hostname.toLowerCase()
   if (host.includes('greenhouse.io')) {
     const slug = pathname.split('/').filter(Boolean)[0]
     if (slug && !['embed', 'v1', 'jobs'].includes(slug)) {
-      return slug.replace(/-/g, ' ')
+      return titleCaseSlug(slug)
     }
   }
   if (host.includes('lever.co') || host.includes('ashbyhq.com')) {
     const slug = pathname.split('/').filter(Boolean)[0]
     if (slug) {
-      return slug.replace(/-/g, ' ')
+      return titleCaseSlug(slug)
     }
   }
   return ''

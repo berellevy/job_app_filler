@@ -1,4 +1,4 @@
-import { applyVariantAnswer, MatchableRecord } from '../matching/ranking'
+import { applyVariantAnswer, MatchableRecord } from '../matching/variants'
 import {
   containsAiTemplate,
   datePartsArray,

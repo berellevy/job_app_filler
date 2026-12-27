@@ -1,20 +1,14 @@
 import elasticlunr from 'elasticlunr'
 import {
-  AnswerRecordExtras,
   AnswerVariant,
   MatchInspection,
   MatchingRule,
   RankedMatch,
   RankedMatchComponents,
 } from '../answers/types'
+import { MatchableRecord } from './variants'
 
-export type MatchableRecord = {
-  id: number
-  fieldName: string
-  fieldType: string
-  section: string
-  answer: unknown
-} & AnswerRecordExtras
+export type { MatchableRecord } from './variants'
 
 export type MatchQuery = {
   fieldName: string
@@ -245,49 +239,4 @@ export const rankAnswerMatches = (
   }
 }
 
-export const applyVariantAnswer = (
-  record: MatchableRecord,
-  company?: string,
-  role?: string
-): unknown => {
-  const variants = record.variants || []
-  const companyNorm = normalize(company)
-  const roleNorm = normalize(role)
-  const exact = variants.find(
-    (variant) =>
-      variant.company &&
-      variant.role &&
-      normalize(variant.company) === companyNorm &&
-      normalize(variant.role) === roleNorm
-  )
-  if (exact) return exact.answer
-  const companyOnly = variants.find(
-    (variant) =>
-      variant.company &&
-      !variant.role &&
-      normalize(variant.company) === companyNorm
-  )
-  if (companyOnly) return companyOnly.answer
-  const roleOnly = variants.find(
-    (variant) =>
-      variant.role && !variant.company && normalize(variant.role) === roleNorm
-  )
-  if (roleOnly) return roleOnly.answer
-  return record.answer
-}
-
-export const reorderList = <T>(items: T[], from: number, to: number): T[] => {
-  if (
-    from < 0 ||
-    to < 0 ||
-    from >= items.length ||
-    to >= items.length ||
-    from === to
-  ) {
-    return items.slice()
-  }
-  const next = items.slice()
-  const [moved] = next.splice(from, 1)
-  next.splice(to, 0, moved)
-  return next
-}
+export { applyVariantAnswer, reorderList } from './variants'

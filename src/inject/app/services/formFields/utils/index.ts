@@ -14,19 +14,36 @@ type fillReactTextInputOptions = { eventName?: TextFillEvent }
 const defaultOptions: fillReactTextInputOptions = {
   eventName: 'onChange',
 }
+export const setNativeInputValue = (
+  input: HTMLInputElement | HTMLTextAreaElement,
+  value: string
+): void => {
+  const proto =
+    input instanceof HTMLTextAreaElement
+      ? HTMLTextAreaElement.prototype
+      : HTMLInputElement.prototype
+  const descriptor = Object.getOwnPropertyDescriptor(proto, 'value')
+  descriptor?.set?.call(input, value)
+  input.value = value
+}
+
 export const fillReactTextInput = (
   input: HTMLInputElement,
   value: string,
   config: fillReactTextInputOptions = defaultOptions
 ): void => {
   const reactProps = getReactProps(input)
-  input.value = value
+  setNativeInputValue(input, value)
   const eventData = {
     target: input,
     currentTarget: input,
     preventDefault: () => {},
   }
-  reactProps?.[config.eventName](eventData)
+  input.dispatchEvent(new Event('input', { bubbles: true }))
+  input.dispatchEvent(new Event('change', { bubbles: true }))
+  reactProps?.[config.eventName]?.(eventData)
+  reactProps?.onChange?.(eventData)
+  reactProps?.onBlur?.(eventData)
 }
 
 

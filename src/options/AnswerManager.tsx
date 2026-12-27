@@ -19,7 +19,7 @@ import {
   parseCsvList,
 } from '@src/shared/answers/recordEditor'
 import { MatchingRule, MatchingRuleType } from '@src/shared/answers/types'
-import { reorderList } from '@src/shared/matching/ranking'
+import { reorderList } from '@src/shared/matching/variants'
 import { TemplateContext } from '@src/shared/templates/types'
 import { DeleteIcon } from '@src/shared/utils/icons'
 
