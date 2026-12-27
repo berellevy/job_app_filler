@@ -18,6 +18,8 @@ import { v4 as uuid4 } from 'uuid'
 import { releases, ReleaseComponent } from './Releases'
 import { LogoTitleBar } from '@src/shared/components/LogoTitleBar'
 import { theme, joinComponents } from '@src/shared/utils/react'
+import { CacheProvider } from '@emotion/react'
+import { getJafEmotionCache } from '@src/inject/app/jafStyleCache'
 
 
 
@@ -47,6 +49,7 @@ const ContentApp: FC = () => {
   }, [open])
 
   return (
+    <CacheProvider value={getJafEmotionCache()}>
     <ThemeProvider theme={theme}>
       <Dialog
         open={open}
@@ -79,6 +82,7 @@ const ContentApp: FC = () => {
         </DialogActions>
       </Dialog>
     </ThemeProvider>
+    </CacheProvider>
   )
 }
 

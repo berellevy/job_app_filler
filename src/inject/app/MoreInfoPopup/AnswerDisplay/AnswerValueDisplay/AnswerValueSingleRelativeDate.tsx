@@ -12,6 +12,8 @@ import { joinComponents } from '@src/shared/utils/react'
 import { CloseIcon, EditIcon, InputIcon } from '@src/shared/utils/icons'
 import { AbsoluteRelativeSwitch } from '../../../components/AbsoluteRelativeSwitch'
 import { useAppContext } from '../../../AppContext'
+import { TemplatePreview } from '@src/shared/components/TemplatePreview'
+import { extractPageContext } from '@src/shared/templates/context'
 
 /**
  * The Value is stored as an array of strings.
@@ -99,6 +101,12 @@ export const AnswerValueSingleRelativeDate: FC<{ id: number }> = ({ id }) => {
               ? value.relativeValue
               : value.absoluteValue.join('/')}
           </Typography>
+          {value.relative && (
+            <TemplatePreview
+              value={`{{${value.relativeValue}}}`}
+              context={extractPageContext(document, backend.path.fieldName)}
+            />
+          )}
           <IconButton onClick={() => setEditable(id, true)}>
             <EditIcon />
           </IconButton>

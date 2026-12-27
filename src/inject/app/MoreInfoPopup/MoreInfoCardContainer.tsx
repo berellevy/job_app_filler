@@ -2,6 +2,7 @@ import {
   Avatar,
   Box,
   Breadcrumbs,
+  Button,
   Card,
   CardContent,
   Chip,
@@ -16,6 +17,8 @@ import { MoreInfoHeader } from './MoreInfoHeader'
 import { FieldNotice, Item } from './components'
 import { AnswersSection } from './AnswerSection'
 import { FieldInfo } from './FieldInfo'
+import { InlineMatchInspector } from '../answerInspector/InlineMatchInspector'
+import { contentScriptAPI } from '../services/contentScriptApi'
 
 const MoreInfoCardContainer: FC = () => {
   const { currentValue, fieldNotice } = useAppContext()
@@ -27,9 +30,9 @@ const MoreInfoCardContainer: FC = () => {
         <Box
           padding={1}
           sx={{
-            maxWidth: 'calc(45vw)',
-            maxHeight: 380,
-            overflow: 'scroll',
+            maxWidth: 'min(640px, 90vw)',
+            maxHeight: 560,
+            overflow: 'auto',
           }}
         >
           <Stack spacing={2}>
@@ -41,6 +44,17 @@ const MoreInfoCardContainer: FC = () => {
 
             <Item>
               <AnswersSection />
+            </Item>
+            <Item>
+              <InlineMatchInspector />
+            </Item>
+            <Item>
+              <Button
+                size="small"
+                onClick={() => contentScriptAPI.send('openOptionsPage')}
+              >
+                Open Answer Manager
+              </Button>
             </Item>
             <Item>
               <Typography variant="h6">Current Value</Typography>

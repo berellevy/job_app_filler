@@ -1,7 +1,7 @@
 export const answerValueInitList = (answers: string[]) => {
   return answers.map((answer: string) => [answer, false])
 }
-const relativeDateOptions = ["today",] as const
+const relativeDateOptions = ["today"] as const
 
 export type RelativeDateOptions = typeof relativeDateOptions[number]
 export type AbsoluteDateValue = [string, string, string]

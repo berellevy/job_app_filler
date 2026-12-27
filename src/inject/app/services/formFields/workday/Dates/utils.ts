@@ -6,6 +6,11 @@ import {
   RelativeDateOptions,
 } from '../../../../hooks/answerValueInit'
 import { addCharacterMutationObserver, getReactProps } from '../../utils'
+import {
+  datePartsArray,
+  resolveDateTemplate,
+  resolveLegacyRelativeDate,
+} from '@src/shared/templates'
 
 export function formatDate(date: Date): [string, string, string] {
   return [
@@ -15,16 +20,38 @@ export function formatDate(date: Date): [string, string, string] {
   ]
 }
 
-export function getAbsoluteDate(relativeDateOption: RelativeDateOptions): Date {
-  if (relativeDateOption === 'today') {
-    return new Date()
+export function getAbsoluteDate(
+  relativeDateOption: RelativeDateOptions | string
+): Date {
+  const resolved = resolveLegacyRelativeDate(String(relativeDateOption))
+  if (resolved) {
+    return resolved
   }
+  const templated = resolveDateTemplate(String(relativeDateOption))
+  if (templated) {
+    return templated.date
+  }
+  return new Date()
 }
 
-export const convertRelativeDate = ({
-  relative,
-  value,
-}: AnswerValueRelativeDate): AbsoluteDateValue => {
+export const convertRelativeDate = (
+  answer: AnswerValueRelativeDate | AbsoluteDateValue | string
+): AbsoluteDateValue => {
+  if (Array.isArray(answer)) {
+    return answer as AbsoluteDateValue
+  }
+  if (typeof answer === 'string') {
+    const templated = resolveDateTemplate(answer)
+    if (templated) {
+      return datePartsArray(templated.date, 'MonthDayYear') as AbsoluteDateValue
+    }
+    const legacy = resolveLegacyRelativeDate(answer)
+    if (legacy) {
+      return formatDate(legacy)
+    }
+    return ['', '', '']
+  }
+  const { relative, value } = answer
   if (relative) {
     const date = getAbsoluteDate(value)
     return formatDate(date)

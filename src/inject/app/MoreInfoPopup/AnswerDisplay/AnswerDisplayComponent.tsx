@@ -17,6 +17,7 @@ import { useAppContext } from '../../AppContext'
 import { SimplePopper } from '../../components/SimplePopper'
 import { DeleteIcon, EditIcon, CloseIcon } from '@src/shared/utils/icons'
 import { sentenceCase } from '@src/shared/utils/strings'
+import { AnswerExtrasEditor } from '../../answerInspector/AnswerExtrasEditor'
 
 export const AnswerDisplayComponent: FC<{ id: number }> = ({ id }) => {
   const {
@@ -138,6 +139,7 @@ export const AnswerDisplayComponent: FC<{ id: number }> = ({ id }) => {
 
         <Grid item>
           <backend.answerValue.displayComponent id={id} />
+          <AnswerExtrasEditor id={id} />
         </Grid>
       </Grid>
     </Paper>

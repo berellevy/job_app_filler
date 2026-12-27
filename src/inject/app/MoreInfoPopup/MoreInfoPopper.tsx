@@ -16,7 +16,11 @@ export const MoreInfoPopper: FC = () => {
       anchorEl={anchorEl}
       placement="right-end"
       transition
-      sx={{ zIndex: 100 }}
+      modifiers={[
+        { name: 'preventOverflow', options: { boundary: 'viewport', padding: 8 } },
+        { name: 'flip', options: { fallbackPlacements: ['left-end', 'bottom'] } },
+      ]}
+      sx={{ zIndex: 1400, maxWidth: 'min(680px, 94vw)' }}
     >
       {({ TransitionProps }) => (
         <Fade {...TransitionProps} timeout={350}>
